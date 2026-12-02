@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import {pageLayout,bannerVideo,bannerFocus} from '../../lib/page-layout.js';
 import {videoFigure} from '../../lib/article-video.js';
-import {resolveProjectPictures} from '../../lib/project-pictures.js';
+import {resolveProjectPictures,pictureRows} from '../../lib/project-pictures.js';
 import '../../styles/page-layout.css';
 import { renderContent } from '../../lib/content.js';
 import { absUrl } from '../../lib/media-url.js';
@@ -66,14 +66,7 @@ function item(i, sizes) {
 }
 // Rows of up to three, balanced (5 pictures: 3 + 2); each row fills the width at one height
 function rows(ids) {
-  const count = Math.ceil(ids.length / 3);
-  const out = [];
-  for (let r = 0, start = 0; r < count; r++) {
-    const size = Math.ceil((ids.length - start) / (count - r));
-    out.push(`<div class="post-row">${ids.slice(start, start + size).map((i) => item(i, '(max-width: 600px) 50vw, 420px')).join('')}</div>`);
-    start += size;
-  }
-  return out.join('');
+  return pictureRows(ids).map((row) => `<div class="post-row">${row.map((i) => item(i, '(max-width: 600px) 50vw, 420px')).join('')}</div>`).join('');
 }
 function figure(indices) {
   const ids = indices.filter((i) => post.media[i]?.type === 'image' && post.media[i].duplicate_of === undefined);

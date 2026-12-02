@@ -29,9 +29,43 @@ export function appendProjectPictures(state,data,photos={}) {
   }
   return count;
 }
+// What may stand between two photos and still leave them side by side: blank lines, &nbsp; and empty paragraphs
+// (a cleared editor line is <p><br></p>). Any word, heading or video between them starts a new block.
+const NO_TEXT = String.raw`(?:\s|&nbsp;|&#160;|<p>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/p>)*`;
+const PHOTO = String.raw`<figure\s+data-(?:picture|media)="[a-z0-9,]+"\s*>\s*<\/figure>`;
+const RUN = new RegExp(PHOTO + '(?:' + NO_TEXT + PHOTO + ')+', 'gi');
+
+/**
+ * The desk's picture markers (<figure data-picture="pabc"></figure>) as the page's picture blocks
+ * (<figure data-media="3"></figure>, by the picture's index in the post's media). Photos with no text between
+ * them become one block, <figure data-media="3,4,5"></figure>, which the page lays out in balanced rows of up to
+ * three (src/pages/[portfolio]/[slug].astro). A run is joined only when it holds a picture added on the desk, so
+ * the old WordPress posts keep their blocks as they were imported. A removed picture leaves nothing behind.
+ */
 export function resolveProjectPictures(content,media) {
-  return String(content ?? '').replace(/<figure\s+data-picture="([a-z0-9]+)"\s*>\s*<\/figure>/gi,(_,id)=>{
-    const index=media.findIndex(m=>m.deskPicture===id);
-    return index<0 ? '' : '<figure data-media="'+index+'"></figure>';
-  });
+  const indexOf=(id)=>media.findIndex(m=>m.deskPicture===id);
+  const one=(figure)=>{
+    const picture=/data-picture="([a-z0-9]+)"/i.exec(figure);
+    if (!picture) return /data-media="([\d,]+)"/.exec(figure)?.[1].split(',') ?? [];
+    const index=indexOf(picture[1]);
+    return index<0 ? [] : [String(index)];
+  };
+  const block=(ids)=>ids.length ? '<figure data-media="'+ids.join(',')+'"></figure>' : '';
+  return String(content ?? '')
+    .replace(RUN,(run)=>{
+      if (!/data-picture=/i.test(run)) return run;
+      return block([...run.matchAll(new RegExp(PHOTO,'gi'))].flatMap(([figure])=>one(figure)));
+    })
+    .replace(/<figure\s+data-picture="([a-z0-9]+)"\s*>\s*<\/figure>/gi,(figure)=>block(one(figure)));
+}
+
+/** A picture block's rows: up to three a row, balanced (5 pictures: 3 + 2, 7: 3 + 2 + 2). */
+export function pictureRows(ids) {
+  const count=Math.ceil(ids.length/3), out=[];
+  for (let r=0,start=0; r<count; r++) {
+    const size=Math.ceil((ids.length-start)/(count-r));
+    out.push(ids.slice(start,start+size));
+    start+=size;
+  }
+  return out;
 }
