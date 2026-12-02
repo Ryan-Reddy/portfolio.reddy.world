@@ -186,7 +186,8 @@ const article = isPost ? { published: post.published, modified: post.modified, s
     {hero && (
       <figure class="post-hero">
         <img src={hero.src} srcset={hero.srcset} sizes="(max-width: 900px) 100vw, 852px" width={hero.width} height={hero.height} alt={hero.alt} fetchpriority="high" decoding="async" data-desk-picture={bannerImage.url}>
-        {(bannerImage.caption || bannerImage.credit?.name) && <Fragment set:html={captionHtml(bannerImage)} />}
+        {/* a banner that repeats a picture of the text leaves its caption to that picture */}
+        {!shown.has(bannerImage.url) && (bannerImage.caption || bannerImage.credit?.name) && <Fragment set:html={captionHtml(bannerImage)} />}
       </figure>
     )}
 
