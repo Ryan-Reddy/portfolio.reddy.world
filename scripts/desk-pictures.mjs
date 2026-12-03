@@ -17,6 +17,7 @@ import { readySlugs, shownPictures, deskIdOf } from './desk-articles.mjs';
 import {isPublicArchivePost} from '../src/lib/archive-curation.js';
 import { articleImages } from '../src/lib/article-kinds.js';
 import {projectPictureFolder, PICTURE_ID} from '../src/lib/project-pictures.js';
+import {editKey, cropPixels} from '../src/lib/photo-edit.js';
 
 sharp.cache(false);
 const WIDTHS = [480, 800, 1200];
@@ -29,8 +30,20 @@ const MAX = 2000;
  * @param {string} originals the folder with the originals
  * @param {string} publicDir the site's public/ folder
  */
-/** What a picture's copies are made from: its original's path (an edit, later, adds to it) */
-export const pictureSource = (picture) => picture?.path ?? '';
+/** What a picture's copies are made from: its original's path and its crop and turn (src/lib/photo-edit.js) */
+export const pictureSource = editKey;
+
+/** The original turned the way the camera held it, then by the desk's edit and cropped, at most 2000 px wide */
+async function editedWebp(original, edit, file) {
+  let image = sharp(original).rotate();
+  if (edit) {
+    image = sharp(await image.toBuffer());
+    if (edit.rotate) image = sharp(await image.rotate(edit.rotate).toBuffer());
+    const {width, height} = await image.metadata();
+    if (edit.crop) image = image.extract(cropPixels({crop: edit.crop}, width, height));
+  }
+  await image.resize({ width: MAX, withoutEnlargement: true }).webp({ quality: 82 }).toFile(file);
+}
 
 export async function makePictures(state, existing, originals, publicDir, allowedProjects = null) {
   const slugs = readySlugs(state, existing);
@@ -59,7 +72,7 @@ export async function makePictures(state, existing, originals, publicDir, allowe
         if (!original || !existsSync(original)) {if(task.project)throw new Error('Project upload is missing: '+id+'/'+pid);continue;} // not fetched: the article waits (scripts/desk-articles.mjs says so)
         mkdirSync(dir, { recursive: true });
         // turned the way the camera held it, at most 2000 px wide
-        await sharp(original).rotate().resize({ width: MAX, withoutEnlargement: true }).webp({ quality: 82 }).toFile(master);
+        await editedWebp(original, article.pictures[pid].edit, master);
         if (source) writeFileSync(sourceFile, source + '\n');
       } else if (source && !existsSync(sourceFile)) writeFileSync(sourceFile, source + '\n'); // made before the note was kept
       const { width, height } = await sharp(master).metadata();

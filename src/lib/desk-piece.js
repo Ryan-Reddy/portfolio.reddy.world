@@ -100,6 +100,8 @@ function render() {
     const thumb=make('img');thumb.src=selected.src;thumb.alt='';
     const name=selected.wordpress?.file || 'Picture '+selected.index;
     const caption=make('span','Selected image '+selected.index+' of '+piece.images.length);const filename=make('small',name);filename.title=name;caption.append(filename);$('piece-selection').append(thumb,caption);
+    // a photo uploaded on the desk can be cropped and turned (its original stays)
+    if(selected.pictureId){const edit=make('button','Crop and turn');edit.type='button';edit.addEventListener('click',()=>desk.editSelectedPhoto?.());$('piece-selection').append(edit);}
     $('piece-picture').setAttribute('aria-label','Add '+name+' to page');
   }
   const layout=pageLayout(piece.pageLayout);
