@@ -11,8 +11,11 @@
 // - No file anywhere in dist/ carries "ryanvanlil" (his former name, in the old WordPress addresses).
 // - Every page that may be indexed fits a search result: title at most 60 characters, description
 //   50 to 160, og:description the same (the numbers reddy.world's post-deploy check uses).
+// - No working note (NEEDS, TODO, WRk, ~~~) in any page's <title> or <h1>, or in a title of rss.xml,
+//   the feed the wall reads.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { isRetired } from '../src/lib/sitemap-images.js';
+import { WORKING_NOTE } from '../src/lib/archive-curation.js';
 import { TITLE_MAX, DESCRIPTION_MIN, DESCRIPTION_MAX } from '../src/lib/snippet.js';
 
 const DIST = new URL('../dist/', import.meta.url);
@@ -44,6 +47,9 @@ for (const dir of pages) {
     if (WORDPRESS.test(tag)) say(`picture loaded from WordPress: ${tag.slice(0, 160)}`);
   }
   if (/maup|kleermaeker/i.test(html) && !noindex) say('mentions Maup');
+  for (const [, heading] of html.matchAll(/<(?:title|h1)\b[^>]*>([^<]*)</g)) {
+    if (WORKING_NOTE.test(heading)) say(`a working note in a title: ${heading.trim()}`);
+  }
 
   if (isRetired(url)) {
     retired++;
@@ -70,6 +76,9 @@ for (const dir of pages) {
 if (!existsSync(new URL('image-metadata/index.html', DIST))) problems.push('the image desk /portfolio/image-metadata/ was not built');
 if (!existsSync(new URL('image-metadata/unused/index.html', DIST))) problems.push('the review page /portfolio/image-metadata/unused/ was not built');
 else if (!/<meta name="robots" content="noindex/.test(read('image-metadata/unused/index.html'))) problems.push('/portfolio/image-metadata/unused/ is not no-index');
+for (const [, title] of read('rss.xml').matchAll(/<title>([^<]*)<\/title>/g)) {
+  if (WORKING_NOTE.test(title)) problems.push(`rss.xml: a working note in a title: ${title}`);
+}
 for (const file of ['rss.xml', 'llms.txt', 'software.json', ...readdirSync(DIST).filter((f) => /^sitemap-.*\.xml$/.test(f))]) {
   if (/maup|kleermaeker/i.test(read(file))) problems.push(`${file} mentions Maup`);
 }
