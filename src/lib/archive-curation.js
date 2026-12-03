@@ -12,10 +12,8 @@ const HIDDEN = {
     '1556', // moon-clock work in progress
     '631',  // unfinished graduation proposal
     '196', '394', '90', '88', '72', '62', '48', '46', '30', '1',
-    // Half-finished (2026-10-25, PR #44): no words of their own. Back on the site once Ryan writes them.
-    '79',   // "SELECTED WORK" at /79-2/: 28 pictures, no text, a placeholder address
-    '227',  // "Materialenmix + integraal 9": 7 pictures, no text; 4 of them are also in "Designing a chair"
-    '421',  // "Georgies Wundergarten": 5 pictures, no text; 4 of them are on the ReddyMaekers page of the same name
+    // "SELECTED WORK" (79), "Materialenmix + integraal 9" (227) and "Georgies Wundergarten" (421) are back:
+    // hidden from 2026-10-25 (PR #44) for having no words; Ryan gave them text on 2026-12-03 ("sure").
   ]),
   rmaekers: new Set([
     '2070', // "PROJECTS" at /portfolio-3/: an empty WordPress page, no pictures and no text (2026-10-26)

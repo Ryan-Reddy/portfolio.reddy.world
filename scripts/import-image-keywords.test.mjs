@@ -378,10 +378,10 @@ test('the desk: a description that is only the post\'s own caption is not taken 
 
 test('the desk: an early url-only record goes to the public projects with that picture, never to a hidden one', () => {
   const data = archive();
-  const shared = data.rrproductions.posts.find((p) => String(p.id) === '229').media.find((m) => m.type === 'image' && data.rrproductions.posts.find((x) => String(x.id) === '227').media.some((y) => y.url === m.url));
+  const shared = data.rrproductions.posts.find((p) => String(p.id) === '397').media.find((m) => m.type === 'image' && data.rrproductions.posts.find((x) => String(x.id) === '46').media.some((y) => y.url === m.url));
   assert.ok(shared, 'a picture both posts hold');
   applyDesk(desk({}, { [shared.url]: { description: 'A chair connector, drawn in IronCAD' } }), data);
-  const hidden = data.rrproductions.posts.find((p) => String(p.id) === '227').media.find((m) => m.url === shared.url);
+  const hidden = data.rrproductions.posts.find((p) => String(p.id) === '46').media.find((m) => m.url === shared.url);
   assert.equal(shared.description, 'A chair connector, drawn in IronCAD');
   assert.notEqual(hidden.description, 'A chair connector, drawn in IronCAD');
 });
