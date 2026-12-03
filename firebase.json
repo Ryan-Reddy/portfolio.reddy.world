@@ -113,17 +113,17 @@
         },
         {
           "source": "/portfolio-3",
-          "destination": "https://reddy.world/portfolio/rmaekers/portfolio-3/",
+          "destination": "https://reddy.world/portfolio/rmaekers/",
           "type": 301
         },
         {
           "source": "/portfolio-3/",
-          "destination": "https://reddy.world/portfolio/rmaekers/portfolio-3/",
+          "destination": "https://reddy.world/portfolio/rmaekers/",
           "type": 301
         },
         {
           "source": "/portfolio-3/**",
-          "destination": "https://reddy.world/portfolio/rmaekers/portfolio-3/",
+          "destination": "https://reddy.world/portfolio/rmaekers/",
           "type": 301
         },
         {
@@ -728,32 +728,32 @@
         },
         {
           "source": "/clients-rm",
-          "destination": "https://reddy.world/portfolio/rmaekers/clients-rm/",
+          "destination": "https://reddy.world/friends",
           "type": 301
         },
         {
           "source": "/clients-rm/",
-          "destination": "https://reddy.world/portfolio/rmaekers/clients-rm/",
+          "destination": "https://reddy.world/friends",
           "type": 301
         },
         {
           "source": "/clients-rm/**",
-          "destination": "https://reddy.world/portfolio/rmaekers/clients-rm/",
+          "destination": "https://reddy.world/friends",
           "type": 301
         },
         {
           "source": "/contact-us",
-          "destination": "https://reddy.world/portfolio/rmaekers/contact-us/",
+          "destination": "https://reddy.world/contact",
           "type": 301
         },
         {
           "source": "/contact-us/",
-          "destination": "https://reddy.world/portfolio/rmaekers/contact-us/",
+          "destination": "https://reddy.world/contact",
           "type": 301
         },
         {
           "source": "/contact-us/**",
-          "destination": "https://reddy.world/portfolio/rmaekers/contact-us/",
+          "destination": "https://reddy.world/contact",
           "type": 301
         },
         {
@@ -1676,17 +1676,17 @@
         },
         {
           "source": "/portfolio-3",
-          "destination": "https://reddy.world/portfolio/rmaekers/portfolio-3/",
+          "destination": "https://reddy.world/portfolio/rmaekers/",
           "type": 301
         },
         {
           "source": "/portfolio-3/",
-          "destination": "https://reddy.world/portfolio/rmaekers/portfolio-3/",
+          "destination": "https://reddy.world/portfolio/rmaekers/",
           "type": 301
         },
         {
           "source": "/portfolio-3/**",
-          "destination": "https://reddy.world/portfolio/rmaekers/portfolio-3/",
+          "destination": "https://reddy.world/portfolio/rmaekers/",
           "type": 301
         },
         {
@@ -2291,32 +2291,32 @@
         },
         {
           "source": "/clients-rm",
-          "destination": "https://reddy.world/portfolio/rmaekers/clients-rm/",
+          "destination": "https://reddy.world/friends",
           "type": 301
         },
         {
           "source": "/clients-rm/",
-          "destination": "https://reddy.world/portfolio/rmaekers/clients-rm/",
+          "destination": "https://reddy.world/friends",
           "type": 301
         },
         {
           "source": "/clients-rm/**",
-          "destination": "https://reddy.world/portfolio/rmaekers/clients-rm/",
+          "destination": "https://reddy.world/friends",
           "type": 301
         },
         {
           "source": "/contact-us",
-          "destination": "https://reddy.world/portfolio/rmaekers/contact-us/",
+          "destination": "https://reddy.world/contact",
           "type": 301
         },
         {
           "source": "/contact-us/",
-          "destination": "https://reddy.world/portfolio/rmaekers/contact-us/",
+          "destination": "https://reddy.world/contact",
           "type": 301
         },
         {
           "source": "/contact-us/**",
-          "destination": "https://reddy.world/portfolio/rmaekers/contact-us/",
+          "destination": "https://reddy.world/contact",
           "type": 301
         },
         {

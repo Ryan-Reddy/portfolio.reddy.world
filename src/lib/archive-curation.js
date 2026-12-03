@@ -19,6 +19,10 @@ const HIDDEN = {
   ]),
   rmaekers: new Set([
     '2070', // "PROJECTS" at /portfolio-3/: an empty WordPress page, no pictures and no text (2026-10-26)
+    // Leftover WordPress pages of the old ReddyMaekers site, never work (2026-12-03, Ryan: "yes start on the
+    // blockers and fixes"). Their old addresses go to the page that does the job now (LEFT_FOR, below).
+    '29',   // "Drop us a mail" at /contact-us/: a raw [contact-form] shortcode and the old reddymaekers.com addresses
+    '446',  // "Clients" at /clients-rm/: the old ReddyMaekers about page, written as "we"
   ]),
   // Vaguely Vulgar is a modelling portfolio. The old performance, film and
   // business/about pages remain in the source archive but are not its public work.
@@ -31,6 +35,25 @@ const HIDDEN = {
 export const MOVED = {
   vaguelyvulgar: { '10': 'photo-cv' },
 };
+
+// Hidden pages whose job a reddy.world page does now: their old address jumps there, not to the wall
+export const LEFT_FOR = {
+  rmaekers: { '29': 'https://reddy.world/contact', '446': 'https://reddy.world/friends' },
+};
+
+// Posts whose text is in Dutch, though the page around it is English: their text is marked lang="nl"
+// and the page says "In Dutch" (reddy.world#114: Dutch posts get Dutch pages first)
+const DUTCH = {
+  rmaekers: new Set(['855', '1140']), // Doorgedraaid, Carlito's
+  rrproductions: new Set(['1719', '1430', '397']), // Water filtering, Orientatiefase Meesterstuk, the cabinet
+};
+
+/** The language of a post's text: 'nl' for the Dutch posts above, else 'en' */
+export const textLang = (portfolio, post) => (DUTCH[portfolio]?.has(String(post.id)) ? 'nl' : 'en');
+
+// A working note left in a title ("NEEDS WRk (images no work yet~~~~~)") must never reach a page:
+// scripts/archive-curation.test.mjs and scripts/check-archive.mjs fail the build on one
+export const WORKING_NOTE = /NEEDS|TODO|WRk|~~~/;
 
 // Sources that are kept in the repo but never shown: not Ryan's work (Ryan, 2026-10-24:
 // "lets drop maup de kleermaeker, thats not me so not my work"). No pages, no tab, no

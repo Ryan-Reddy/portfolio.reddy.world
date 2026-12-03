@@ -11,7 +11,7 @@
 //
 // Run `npm run build` first: the check at the end confirms each target exists in dist/.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { isPublicArchivePost, KEPT_NOT_SHOWN, MOVED } from '../src/lib/archive-curation.js';
+import { isPublicArchivePost, KEPT_NOT_SHOWN, MOVED, LEFT_FOR } from '../src/lib/archive-curation.js';
 
 const KEYS = ['rmaekers', 'rrproductions', 'maup', 'vaguelyvulgar'];
 const FINAL = 'https://reddy.world/portfolio';
@@ -36,12 +36,13 @@ for (const key of KEYS) {
     // Maup is kept in the repo but is not Ryan's work (Ryan, 2026-10-24): its old
     // links land on reddy.world's home. Retired raw/archive pages land on their
     // public collection, which hands the visitor to the wall; a post whose words moved
-    // onto another post lands there.
+    // onto another post lands there, and a page whose job reddy.world does now lands on that page.
     const moved = MOVED[key]?.[String(post.id)];
+    const leftFor = LEFT_FOR[key]?.[String(post.id)];
     const to = KEPT_NOT_SHOWN.includes(key)
       ? HOME
-      : moved ? `/${key}/${moved}/`
-      : isPublicArchivePost(key, post) ? `/${key}/${post.slug}/` : `/${key}/`;
+      : leftFor ?? (moved ? `/${key}/${moved}/`
+      : isPublicArchivePost(key, post) ? `/${key}/${post.slug}/` : `/${key}/`);
     if (from && !map.has(from)) map.set(from, to);
   }
 }
@@ -68,7 +69,7 @@ console.log(`firebase.json: ${map.size} old URLs mapped, 2 redirect-only sites`)
 
 // Check: every mapped target is a page in the build (dist/ is the reddy.world/portfolio root)
 if (existsSync(new URL('../dist/', import.meta.url))) {
-  const missing = [...map.values()].filter((to) => to !== HOME && !existsSync(new URL(`../dist${to}index.html`, import.meta.url)));
+  const missing = [...map.values()].filter((to) => !to.startsWith('https://') && !existsSync(new URL(`../dist${to}index.html`, import.meta.url)));
   if (missing.length) {
     console.error(`${missing.length} redirect targets missing from dist:\n${missing.join('\n')}`);
     process.exit(1);

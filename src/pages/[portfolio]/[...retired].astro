@@ -1,10 +1,11 @@
 ---
 // No-index pages at retired addresses, so an old link never lands on a blank page:
-// - a hidden post (archive-curation.js) hands the visitor to the wall, or to the post its words moved to;
+// - a hidden post (archive-curation.js) hands the visitor to the wall, to the post its words moved to,
+//   or to the reddy.world page that does its job now (LEFT_FOR);
 // - a source kept but not shown (Maup) has no pages: its old addresses go to reddy.world.
 // None of them is in the sitemap (sitemap-images.js isRetired) or linked from the site.
 import WallRedirect from '../../components/WallRedirect.astro';
-import { isPublicArchivePost, KEPT_NOT_SHOWN, MOVED } from '../../lib/archive-curation.js';
+import { isPublicArchivePost, KEPT_NOT_SHOWN, MOVED, LEFT_FOR } from '../../lib/archive-curation.js';
 import { portfolios } from '../../lib/portfolios.js';
 import { titleCase } from '../../lib/portfolios.js';
 import rmaekers from '../../data/rmaekers.json';
@@ -19,9 +20,13 @@ export function getStaticPaths() {
     .map((post) => {
       const moved = MOVED[data.id]?.[String(post.id)];
       const to = moved && data.posts.find((other) => other.slug === moved);
+      const leftFor = LEFT_FOR[data.id]?.[String(post.id)];
+      const page = leftFor && new URL(leftFor).pathname.slice(1).replace(/^./, (c) => c.toUpperCase());
       return {
         params: { portfolio: data.id, retired: post.slug },
-        props: to
+        props: leftFor
+          ? { moved: { target: leftFor, title: `${page} — Ryan Reddy`, link: page } }
+          : to
           ? { moved: { target: `https://reddy.world/portfolio/${data.id}/${to.slug}/`, title: `${titleCase(to.title)} — Ryan Reddy`, link: titleCase(to.title) } }
           // each old page keeps a title of its own; no words about the page itself (Ryan, 2026-10-25)
           : { label: name[data.id], title: `${titleCase(post.title.replace(/^\(untitled\)$/i, '') || post.slug)} — Ryan Reddy` },
