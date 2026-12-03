@@ -21,10 +21,12 @@ export function appendProjectPictures(state,data,photos={}) {
       if(previous)delete previous.duplicate_of;
       const made=photos[projectId][id], url=projectPictureUrl(projectId,id);
       const own=state.images?.[projectId+'::'+url] ?? {};
-      const media={type:'image',url,deskPicture:id,width:made.width,height:made.height,alt:own.description || p.alt || post.title+' — photo '+(post.media.filter(m=>m.type==='image').length+1),title:p.name ?? '',srcset:made.srcset};
+      // url stays the id's address (the desk's keys use it, and its file is kept); full and srcset are the readable files
+      const seo={...(made.full?{full:made.full}:{}),...(p.caption?{caption:p.caption}:{}),title:p.title ?? ''};
+      const media={type:'image',url,deskPicture:id,width:made.width,height:made.height,alt:own.description || p.alt || post.title+' — photo '+(post.media.filter(m=>m.type==='image').length+1),srcset:made.srcset,...seo};
       const found=post.media.find(m=>m.deskPicture===id);
       if (!found) {post.media.push(media);count++;}
-      else Object.assign(found,{width:made.width,height:made.height});
+      else {Object.assign(found,{width:made.width,height:made.height,srcset:made.srcset,...seo});if(!p.caption)delete found.caption;if(!made.full)delete found.full;}
     }
   }
   return count;
