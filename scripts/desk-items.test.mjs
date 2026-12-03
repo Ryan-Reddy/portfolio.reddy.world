@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {allDeskItems,findDeskItems} from '../src/lib/desk-items.js';
+import {allDeskItems,findDeskItems,deskCategories} from '../src/lib/desk-items.js';
 const data={projects:[{id:'rmaekers/sign',title:'Old title',content:'<figure data-media="0"></figure>',keywords:['signage'],portfolio:'RMaekers'}],
   wallArticles:[{id:'live',desk:'a1',title:'Published title',kind:'Story',href:'/portfolio/stories/live/'},{id:'manual',title:'Magazine clipping',text:'Amsterdam interview',tags:['press'],href:'/portfolio/writing/manual/'}],kinds:{story:{label:'Story'}}};
 test('one overview includes every draft and published article without duplicating its saved copy',()=>{
@@ -22,4 +22,20 @@ test('published pieces remain findable when no private saved copy exists',()=>{
   assert.equal(published.find(i=>i.id==='a1').href,'/portfolio/stories/live/');
   assert.equal(published.find(i=>i.id==='a1').editable,false);
   assert.equal(findDeskItems(items,{query:'nothing matches'}).length,0);
+});
+test('a renamed project is found by its old name, address, category and picture words',()=>{
+  const projects=[{id:'rmaekers/coupe-calorievrije-ijscobar',title:'NEEDS WRk (images no work yet) ---- KOUPE CALORIE NEUTRALE IJSBAR',portfolio:'RMaekers',
+    wordpress:{categories:['SIGNING'],tags:['amsterdam']},images:[{alt:'White Koupe lettering',keywords:['lightbox']}],content:'<p>Our sign</p>'},
+    {id:'rrproductions/chair',title:'Chair',portfolio:'RRproductions',images:[],content:''}];
+  const items=allDeskItems({projects,kinds:{story:{label:'Story'},interview:{label:'Interview'}}},{articles:{s1:{title:'Natto',kind:'story',content:'<p>x</p>'},i1:{title:'Fenne',kind:'interview',pictures:{p1:{alt:'Fenne'}}}}});
+  for (const q of ['koupe','ijsbar','coupe','signing','lightbox']) assert.deepEqual(findDeskItems(items,{query:q}).map(i=>i.id),['rmaekers/coupe-calorievrije-ijscobar'],q);
+  assert.deepEqual(findDeskItems(items,{category:'Signing'}).map(i=>i.id),['rmaekers/coupe-calorievrije-ijscobar']);
+  assert.deepEqual(findDeskItems(items,{category:'RRproductions'}).map(i=>i.id),['rrproductions/chair']);
+  assert.deepEqual(findDeskItems(items,{kind:'interview'}).map(i=>i.id),['i1']);
+  assert.deepEqual(findDeskItems(items,{kind:'archive-project',pictures:'none'}).map(i=>i.id),['rrproductions/chair']);
+  assert.deepEqual(findDeskItems(items,{type:'article',pictures:'none'}).map(i=>i.id),['s1']);
+  assert.deepEqual(deskCategories(items),['RMaekers','RRproductions','Signing']);
+  const mixed=allDeskItems({projects:[{id:'a/x',title:'X',portfolio:'RMaekers',wordpress:{categories:['FURNITURE','Geen categorie']},images:[{}]},{id:'a/y',title:'Y',portfolio:'RMaekers',wordpress:{categories:['furniture']},images:[{}]}]},{});
+  assert.deepEqual(deskCategories(mixed),['Furniture','RMaekers']);
+  assert.equal(findDeskItems(mixed,{category:'Furniture'}).length,2);
 });

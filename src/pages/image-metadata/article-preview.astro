@@ -1,0 +1,17 @@
+---
+// The frame the desk's live preview draws a draft in (src/lib/desk-preview.js): an article page as
+// src/components/Article.astro builds it (the same layout, classes and styles), with nothing in it until the
+// desk fills it. No-index, and under /image-metadata/ so the sitemap leaves it out (astro.config.mjs).
+import Base from '../../layouts/Base.astro';
+import '../../styles/page-layout.css';
+import '../../styles/software.css';
+---
+<Base title="Article preview · reddy.world" description="Preview of an article draft." theme="paper" robots="noindex, nofollow">
+  <article data-page-layout="cover" data-has-banner="false" class="case article page-layout article-story">
+    <header class="case-head">
+      <p class="eyebrow">Story</p>
+      <h1>The article's title</h1>
+    </header>
+    <div class="story"></div>
+  </article>
+</Base>

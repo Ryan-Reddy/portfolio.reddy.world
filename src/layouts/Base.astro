@@ -16,10 +16,12 @@ interface Props {
   footnote?: string;
   // the page's main language; the header and footer stay marked English (an interview in Dutch, reddy.world#176)
   lang?: string;
+  // a working page that search engines leave alone (the desk's article preview): 'noindex, nofollow'
+  robots?: string;
 }
 
 const { title, description, image, active, jsonLd, type = 'website', article, theme,
-  footnote = 'Selected work, notes and experiments by Ryan Reddy.', lang = 'en' } = Astro.props;
+  footnote = 'Selected work, notes and experiments by Ryan Reddy.', lang = 'en', robots } = Astro.props;
 const chromeLang = lang === 'en' ? undefined : 'en';
 // Astro.url includes the base, so this is the page's reddy.world/portfolio URL
 const canonical = new URL(Astro.url.pathname, ORIGIN).href;
@@ -34,6 +36,7 @@ const MAIN_PAGES = [
 <html lang={lang} class={theme}>
 <head>
   <meta charset="UTF-8">
+  {robots && <meta name="robots" content={robots}>}
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <meta name="description" content={description}>
