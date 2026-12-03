@@ -169,6 +169,24 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     details.box[data-state="done"]:not([open]), details.box[data-state="quiet"]:not([open]) { opacity: .55; }
     details.box:not([open]):hover, details.box:not([open]):focus-within { opacity: 1; }
     .box-list, .pic-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+    .library-dialog { max-width: none; width: min(72rem, calc(100vw - 2rem)); height: min(48rem, calc(100vh - 2rem)); border: 1px solid #c9bfae; border-radius: 8px; padding: 1rem 1.25rem; }
+    .library-dialog[open] { display: flex; flex-direction: column; gap: .5rem; }
+    .library-head { display: flex; justify-content: space-between; align-items: center; }
+    .library-head h2 { margin: 0; font-size: 1.15rem; }
+    .library-filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .library-filters input[type="search"] { flex: 1 1 16rem; }
+    .library-toggle { display: flex; gap: .3rem; align-items: center; font-size: .85rem; white-space: nowrap; }
+    .library-filters select { flex: 0 1 14rem; width: auto; }
+    .library-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: 1rem; min-height: 0; flex: 1; }
+    .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .5rem; overflow: auto; align-content: start; }
+    .library-tile { display: grid; gap: .25rem; padding: .3rem; text-align: left; font-size: .75rem; }
+    .library-tile img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #2a2724; border-radius: 3px; }
+    .library-tile span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .library-tile[aria-pressed="true"] { outline: 2px solid currentColor; }
+    .library-detail { overflow: auto; display: grid; gap: .45rem; align-content: start; }
+    .library-detail img { width: 100%; max-height: 16rem; object-fit: contain; background: #2a2724; border-radius: 4px; }
+    .library-detail h3 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
+    @media (max-width: 700px) { .library-body { grid-template-columns: 1fr; } }
     .pic-seo { display: grid; gap: .45rem; margin-top: .6rem; }
     .pic-seo label { display: grid; gap: .2rem; font-size: .85rem; }
     .seo-warning { color: #f0b35a; font-size: .85rem; margin: 0; }
@@ -703,6 +721,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     import {pictureHash,findPicture,putPicture,duplicateCopies,removeCopies,photoDifferenceHash,similarPicture,replacePicture} from '../lib/desk-picture-records.js';
     import {RATIOS,normalizeEdit,cropPixels,fitRatio,applyEdit,undoEdit,editKey,rotatedSize} from '../lib/photo-edit.js';
     import {readableName,slugify} from '../lib/photo-seo.js';
+    import {libraryItems,libraryEntry,libraryGroups,setLibraryField,searchLibrary,reusePicture,libraryPhoto} from '../lib/desk-library.js';
     const DATA = JSON.parse(document.querySelector('#queue-data').textContent);
     const STORE = 'reddy-world-image-metadata-v4';
     const PREVIOUS = 'reddy-world-image-metadata-v3';
@@ -2812,6 +2831,116 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
         dialog.showModal();
       });
     }
+    // ---------- the photo library: every photo on the desk once, its groups and keywords, reuse on any page ----------
+    const libraryHashes = new Map(); // path → content hash, for photos stored before hashes were kept
+    function chipEditor(list, onChange, {placeholder, suggestions = []}) {
+      const wrap = el('div', {className: 'chips'});
+      const input = el('input', {type: 'text', placeholder});
+      const options = el('datalist', {id: 'lib-' + Math.random().toString(36).slice(2)});
+      for (const value of suggestions) options.append(el('option', {value}));
+      input.setAttribute('list', options.id);
+      const draw = () => {
+        wrap.replaceChildren(...list.map((value) => {
+          const x = el('button', {type: 'button', textContent: '×', title: `Remove “${value}”`});
+          x.addEventListener('click', () => onChange(list.filter((v) => v !== value)));
+          return el('span', {className: 'chip'}, value, x);
+        }), input, options);
+      };
+      input.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ',') return;
+        event.preventDefault();
+        if (input.value.trim()) onChange([...list, input.value.trim()]);
+      });
+      input.addEventListener('change', () => { if (suggestions.includes(input.value.trim())) onChange([...list, input.value.trim()]); });
+      draw();
+      return wrap;
+    }
+    function openLibrary() {
+      const titles = {};
+      for (const project of DATA.projects) titles['project:' + project.id] = titleOf(project);
+      for (const [id, article] of Object.entries(state.articles ?? {})) titles['article:' + id] = article.title || 'Untitled article';
+      const projectTexts = Object.fromEntries(DATA.projects.map((project) => [project.id, project.content]));
+      // what the photo shows: its own record's words first, then the desk's description on any page it is on
+      const describe = (item) => [item.picture.alt, ...item.uses.map((use) => use.kind === 'project' ? state.images[`${use.id}::/portfolio/images/project-uploads/${use.id}/${use.pid}.webp`]?.description ?? state.projects[use.id]?.pictures?.[use.pid]?.alt : state.articles[use.id]?.pictures?.[use.pid]?.alt)].find((text) => String(text ?? '').trim()) ?? '';
+      const items = () => libraryItems(state, {titles, hashes: Object.fromEntries(libraryHashes), projectTexts});
+      const dialog = el('dialog', {className: 'library-dialog'});
+      const search = el('input', {type: 'search', placeholder: 'Search: name, description, keyword, group or page'});
+      search.setAttribute('aria-label', 'Search the photo library');
+      const group = el('select');
+      group.setAttribute('aria-label', 'Group');
+      const toggle = (text) => { const box = el('input', {type: 'checkbox'}); return {box, label: el('label', {className: 'library-toggle'}, box, text)}; };
+      const unplaced = toggle('Not on a page'), undescribed = toggle('No description');
+      const count = el('p', {className: 'hint'});
+      const grid = el('div', {className: 'library-grid'});
+      const detail = el('div', {className: 'library-detail'});
+      let selected = null;
+      const here = () => (openArticleRecord() ? {article: state.article, title: titles['article:' + state.article]} : {project: current().project.id, title: titleOf(current().project)});
+      const setField = (key, field, list) => { const next = setLibraryField(state, key, field, list); state.library = next.library; save(); draw(); };
+      function tile(item) {
+        const img = el('img', {alt: '', loading: 'lazy'});
+        editedPhoto(item.picture).then((src) => { if (src) img.src = src; });
+        const button = el('button', {type: 'button', className: 'library-tile'}, img, el('span', {textContent: item.picture.title || item.picture.name || 'Photo'}));
+        button.setAttribute('aria-pressed', String(item.key === selected));
+        button.addEventListener('click', () => { selected = item.key; draw(); });
+        return button;
+      }
+      function drawDetail(all) {
+        const item = all.find((entry) => entry.key === selected);
+        if (!item) { detail.replaceChildren(el('p', {className: 'hint', textContent: 'Choose a photo to see where it is used, and to give it groups and keywords.'})); return; }
+        const entry = libraryEntry(state, item.key);
+        const img = el('img', {alt: ''});
+        editedPhoto(item.picture).then((src) => { if (src) img.src = src; });
+        const target = here();
+        const onThisPage = item.uses.some((use) => (target.project ? use.kind === 'project' && use.id === target.project : use.kind === 'article' && use.id === target.article));
+        const add = el('button', {type: 'button', textContent: onThisPage ? `Already on ${target.title}` : `Add to ${target.title}`, disabled: onThisPage});
+        add.addEventListener('click', () => {
+          const id = `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+          const record = recordOf(target) ?? {};
+          const put = reusePicture(record.pictures, id, item.picture);
+          const next = {...record, pictures: put.pictures};
+          if (target.project) state.projects[target.project] = next; else state.articles[target.article] = {...next, hero: next.hero ?? put.id};
+          save(); render();
+          if (target.article) { renderPictureList(); renderReading(); }
+          $('page-note').textContent = 'Added from the library: the same photo, not a copy. Place it on the page from the images.';
+          draw();
+        });
+        const alt = describe(item);
+        detail.replaceChildren(img,
+          el('h3', {textContent: item.picture.title || item.picture.name || 'Photo'}),
+          el('p', {className: alt ? '' : 'seo-warning', textContent: alt || 'No description yet.'}),
+          el('p', {className: 'hint', textContent: 'Used in: ' + item.uses.map((use) => use.title + (use.placed ? '' : ' (not placed)')).join(', ')}),
+          el('span', {className: 'row-label', textContent: 'Groups'}),
+          chipEditor(entry.groups ?? [], (list) => setField(item.key, 'groups', list), {placeholder: 'Add a group…', suggestions: libraryGroups(state)}),
+          el('span', {className: 'row-label', textContent: 'Keywords'}),
+          chipEditor(entry.keywords ?? [], (list) => setField(item.key, 'keywords', list), {placeholder: 'Add a keyword…'}),
+          add);
+      }
+      function draw() {
+        const groups = libraryGroups(state), chosen = group.value;
+        group.replaceChildren(new Option('All groups', ''), ...groups.map((name) => new Option(name, name)));
+        group.value = groups.includes(chosen) ? chosen : '';
+        const all = items();
+        const found = searchLibrary(all, state, {query: search.value, group: group.value, unplaced: unplaced.box.checked, undescribed: undescribed.box.checked, describe});
+        count.textContent = `${found.length} of ${all.length} photos`;
+        grid.replaceChildren(...found.map(tile));
+        drawDetail(all);
+      }
+      for (const input of [search, group, unplaced.box, undescribed.box]) input.addEventListener('input', draw);
+      const close = el('button', {type: 'button', textContent: 'Close'});
+      close.addEventListener('click', () => { dialog.close(); dialog.remove(); });
+      dialog.addEventListener('close', () => dialog.remove());
+      dialog.append(
+        el('div', {className: 'library-head'}, el('h2', {textContent: 'Photo library'}), close),
+        el('div', {className: 'library-filters'}, search, group, unplaced.label, undescribed.label),
+        count,
+        el('div', {className: 'library-body'}, grid, detail));
+      document.body.append(dialog);
+      dialog.showModal();
+      draw();
+      // photos stored before hashes were kept: read them once, so a photo used on two pages shows once
+      for (const item of items()) if (item.key.startsWith('path:')) photoHash(item.picture).then((hash) => { if (hash) { libraryHashes.set(item.picture.path, hash); if (dialog.open) draw(); } });
+    }
+    $('piece-library')?.addEventListener('click', openLibrary);
     $('pic-input').addEventListener('change', async (event) => {
       const files = [...(event.target.files ?? [])];
       event.target.value = '';
@@ -2846,7 +2975,9 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
             uploadStatus(`${file.name} replaced the photo it looked like; its place and description stay.`);
             continue;
           }
-          const {path, name} = known ? {...picturesNow()[known], name: file.name} : await uploadOnce(destination, hash, file);
+          // the same photo on another page: this page points to that original, nothing is uploaded again
+          const elsewhere = known ? null : libraryPhoto(state, hash);
+          const {path, name} = known ? {...picturesNow()[known], name: file.name} : elsewhere ? {path: elsewhere.path, name: file.name} : await uploadOnce(destination, hash, file);
           if (!known) photoUrls.set(path, URL.createObjectURL(file));
           // "use the one here" counts as a new upload of that photo: same record, one version up
           const matchHash = known ? (picturesNow()[known].hash ?? hash) : hash;
@@ -2857,7 +2988,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
           }
           if (destination.project) {
             const record=state.projects[destination.project] ?? {};
-            const put=putPicture(record.pictures,newId,{path,name,hash:matchHash,phash});
+            const put=elsewhere ? reusePicture(record.pictures,newId,elsewhere) : putPicture(record.pictures,newId,{path,name,hash:matchHash,phash});
             const id=put.id;
             state.projects[destination.project]={...record,pictures:put.pictures};
             save();render();
@@ -2872,13 +3003,14 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
               showTab('picture');render();
               if(place) {showTab('project');renderReading();window.deskEditor?.insert('picture',id);}
             }
-            $('page-note').textContent=name+' uploaded. Add a description and photographer below.';
-            uploadStatus(name+' uploaded. Add a description and photographer below.');
+            const said=elsewhere ? name+' is already in your photo library: added here, not uploaded again.' : name+' uploaded. Add a description and photographer below.';
+            $('page-note').textContent=said;
+            uploadStatus(said);
             continue;
           }
           const article = state.articles[destination.article];
           if (!article || article.deleted) continue;
-          const put = putPicture(article.pictures, newId, {path, name, hash: matchHash, phash});
+          const put = elsewhere ? reusePicture(article.pictures, newId, elsewhere) : putPicture(article.pictures, newId, {path, name, hash: matchHash, phash});
           const id = put.id;
           state.articles[destination.article] = {...article, pictures: put.pictures, hero: article.hero ?? id};
           save();
@@ -3232,7 +3364,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
       <label>Type of work<select id="piece-craft"><option value="">Automatic</option></select></label>
       <label>Date shown on page<input id="piece-published" type="date" min="1900-01-01" max="2200-12-31"></label>
       <p class="hint">The date shown on its page and used to place it on the wall. Changing the date does not publish a draft.</p>
-      <div class="piece-actions"><button id="piece-wall" type="button">Arrange on the wall</button><button id="piece-video" type="button">Add video</button><button id="piece-upload" type="button">Upload images</button><button id="piece-copies" type="button" hidden>Remove extra copies</button><button id="piece-picture" type="button">Add to page</button></div>
+      <div class="piece-actions"><button id="piece-wall" type="button">Arrange on the wall</button><button id="piece-video" type="button">Add video</button><button id="piece-upload" type="button">Upload images</button><button id="piece-copies" type="button" hidden>Remove extra copies</button><button id="piece-library" type="button">Photo library</button><button id="piece-picture" type="button">Add to page</button></div>
       <div id="piece-selection" class="piece-selection"></div>
       <fieldset class="layout-choice"><legend>Opening layout</legend><div id="piece-layouts"></div><p class="hint" id="layout-description"></p></fieldset>
       <label>Banner content<select id="piece-banner-kind"><option value="image">Cover image</option><option value="video">Video</option></select></label>
