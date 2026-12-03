@@ -13,7 +13,7 @@ for (const selector of ['#project-bench .tabs', '#project-bench [data-box="summa
 document.querySelector('#project-bench [data-box="keywords"] .box-name').textContent = 'Tag ideas';
 $('project-chips').hidden = true;
 const make=(tag,text)=>{const node=document.createElement(tag);if(text)node.textContent=text;return node;};
-const mediaTools=make('div');mediaTools.className='piece-media-actions';fields.querySelector('.piece-modes').after(mediaTools);mediaTools.append($('piece-upload'),$('piece-copies'),$('piece-picture'),$('piece-selection'));
+const mediaTools=make('div');mediaTools.className='piece-media-actions';fields.querySelector('.piece-modes').after(mediaTools);mediaTools.append($('piece-upload'),$('piece-library'),$('piece-copies'),$('piece-picture'),$('piece-selection'));
 const uploadStatus=make('p');uploadStatus.id='piece-upload-status';uploadStatus.className='hint';uploadStatus.setAttribute('role','status');mediaTools.append(uploadStatus);
 const layoutBox=fields.querySelector('.layout-choice');
 const design=make('details');design.className='desk-design';
@@ -84,6 +84,7 @@ function render() {
   selectionCard.hidden=mode!=='picture' || piece.type==='article';
   previewHelp.hidden=mode!=='preview';
   $('piece-upload').hidden=mode!=='picture';
+  $('piece-library').hidden=mode!=='picture';
   $('page-add').hidden=mode!=='page';$('show-elsewhere').hidden=true;
   $('delete-article').hidden=mode!=='page';
   $('pic-input').closest('label').hidden=true;
