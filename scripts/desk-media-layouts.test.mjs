@@ -16,6 +16,7 @@ test('automatic publishing refuses code, forks, drafts and incomplete file inven
  const repo='Ryan-Reddy/portfolio.reddy.world';const pr={state:'open',draft:false,title:'Your desk changes',user:{login:'Ryan-Reddy'},base:{ref:'main'},head:{repo:{full_name:repo},ref:'desk/to-site-check'},changed_files:1};
  assert.equal(eligible(pr,repo,['src/data/wall.json']),true);assert.equal(eligible(pr,repo,['public/videos/abcdef0123456789abcdef01.mp4']),true);assert.equal(eligible(pr,repo,['public/videos/player.js']),false);
  assert.equal(eligible(pr,repo,['src/lib/desk-sync.js']),false);
+ assert.equal(eligible({...pr,changed_files:2},repo,['public/images/project-uploads/rrproductions/lovenest-first-year/pmx6muent37sf.webp','public/images/project-uploads/rrproductions/lovenest-first-year/pmx6muent37sf.source']),true);assert.equal(eligible(pr,repo,['public/images/articles/a-story/pa.source']),true);assert.equal(eligible(pr,repo,['public/images/project-uploads/rrproductions/lovenest-first-year/notes.source']),false);assert.equal(eligible(pr,repo,['public/images/rrproductions/2016/04/pa.source']),false);
  assert.equal(eligible({...pr,draft:true},repo,['src/data/wall.json']),false);
  assert.equal(eligible({...pr,changed_files:2},repo,['src/data/wall.json']),false);
  assert.equal(eligible({...pr,head:{repo:{full_name:'other/fork'},ref:'desk/to-site-check'}},repo,['src/data/wall.json']),false);
