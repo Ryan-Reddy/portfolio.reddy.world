@@ -43,9 +43,12 @@ test('the working-note rule catches the notes it is for, and not ordinary titles
   for (const t of ['Koupe: calorie-neutral ice-cream bar', 'Giant swings', 'Needs and wants']) assert.doesNotMatch(t, WORKING_NOTE);
 });
 
-test('the Koupe post has its real name', () => {
+// the wording is Ryan's to choose on the desk; what matters is that it names Koupe and has no working note left in it
+test('the Koupe post has a real name, not a working note', () => {
   const post = read('rmaekers').posts.find((p) => p.slug === 'coupe-calorievrije-ijscobar');
-  assert.equal(post.edited_title, 'Koupe: calorie-neutral ice-cream bar');
+  const title = String(post.edited_title || post.title).trim();
+  assert.match(title, /koupe/i);
+  assert.doesNotMatch(title, WORKING_NOTE);
 });
 
 test('the old ReddyMaekers contact and clients pages are not shown, and their addresses go to reddy.world', () => {
