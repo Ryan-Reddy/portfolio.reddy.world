@@ -13,7 +13,7 @@ for (const selector of ['#project-bench .tabs', '#project-bench [data-box="summa
 document.querySelector('#project-bench [data-box="keywords"] .box-name').textContent = 'Tag ideas';
 $('project-chips').hidden = true;
 const make=(tag,text)=>{const node=document.createElement(tag);if(text)node.textContent=text;return node;};
-const mediaTools=make('div');mediaTools.className='piece-media-actions';fields.querySelector('.piece-modes').after(mediaTools);mediaTools.append($('piece-upload'),$('piece-picture'),$('piece-selection'));
+const mediaTools=make('div');mediaTools.className='piece-media-actions';fields.querySelector('.piece-modes').after(mediaTools);mediaTools.append($('piece-upload'),$('piece-copies'),$('piece-picture'),$('piece-selection'));
 const uploadStatus=make('p');uploadStatus.id='piece-upload-status';uploadStatus.className='hint';uploadStatus.setAttribute('role','status');mediaTools.append(uploadStatus);
 const layoutBox=fields.querySelector('.layout-choice');
 const design=make('details');design.className='desk-design';

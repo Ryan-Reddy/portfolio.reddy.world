@@ -675,6 +675,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     import {uploadedVideoUrl,VIDEO_UPLOAD_LIMIT} from '../lib/uploaded-video.js';
     import {placeTextImages,projectEditorText} from '../lib/text-media.js';
     import {labelSourceLinks} from '../lib/source-links.js';
+    import {pictureHash,findPicture,putPicture,duplicateCopies,removeCopies} from '../lib/desk-picture-records.js';
     const DATA = JSON.parse(document.querySelector('#queue-data').textContent);
     const STORE = 'reddy-world-image-metadata-v4';
     const PREVIOUS = 'reddy-world-image-metadata-v3';
@@ -2495,6 +2496,63 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     // ＋ Picture on the page: add one from this computer and put it after the paragraph the cursor is in
     let placeAdded = false;
     $('add-picture-here').addEventListener('click', () => { placeAdded = true; $('pic-input').click(); });
+    // The same photo picked twice before its first upload has finished is uploaded once
+    const uploading = new Map();
+    function uploadOnce(destination, hash, file) {
+      if (!hash) return window.deskSync.upload(file);
+      const key = (destination.project ?? 'article:' + destination.article) + '|' + hash;
+      if (!uploading.has(key)) uploading.set(key, window.deskSync.upload(file).finally(() => setTimeout(() => uploading.delete(key), 0)));
+      return uploading.get(key);
+    }
+    // ---------- extra copies of the same photo (Lovenest had its 23 photos three times) ----------
+    // The desk reads the project's photos, finds the ones stored more than once and offers to keep one of each.
+    const hashOfPath = new Map();
+    const photoHash = (picture) => {
+      if (picture.hash) return Promise.resolve(picture.hash);
+      if (!hashOfPath.has(picture.path)) hashOfPath.set(picture.path, (async () => {
+        const src = photoUrls.get(picture.path) ?? await window.deskSync?.picture?.(picture.path);
+        return src ? pictureHash(await (await fetch(src)).blob()) : null;
+      })().catch(() => null));
+      return hashOfPath.get(picture.path);
+    };
+    let copies = {project: null, keepOf: {}, hashes: {}}, copiesChecking = null;
+    async function checkCopies() {
+      const button = $('piece-copies');
+      if (!button) return;
+      const projectId = openArticleRecord() ? null : current().project.id;
+      const record = projectId ? state.projects[projectId] : null;
+      const pictures = Object.entries(record?.pictures ?? {}).filter(([, picture]) => picture && !picture.removed && picture.path);
+      const key = projectId + '|' + pictures.map(([id]) => id).join(',');
+      if (copiesChecking === key) return;
+      copiesChecking = key;
+      button.hidden = true;
+      if (pictures.length < 2) return;
+      const hashes = Object.fromEntries(await Promise.all(pictures.map(async ([id, picture]) => [id, await photoHash(picture)])));
+      if (copiesChecking !== key) return;
+      const keepOf = duplicateCopies(record.pictures, hashes, record.content);
+      const extra = Object.keys(keepOf).length;
+      copies = {project: projectId, keepOf, hashes};
+      button.hidden = !extra;
+      button.textContent = `Remove ${extra} extra ${extra === 1 ? 'copy' : 'copies'}`;
+      button.title = `${extra} photos on this page are stored more than once. Keeps one of each; the text keeps showing them.`;
+    }
+    window.addEventListener('desk-render', () => { checkCopies(); });
+    $('piece-copies')?.addEventListener('click', () => {
+      const {project, keepOf, hashes} = copies;
+      const extra = Object.keys(keepOf).length;
+      if (!project || !extra || openArticleRecord() || current().project.id !== project) return;
+      const kept = new Set(Object.values(keepOf)).size;
+      if (!window.confirm(`${kept} photos on this page are stored more than once. Keep one of each and remove the ${extra} extra copies? Removed copies stay in your account and can be restored from an earlier version.`)) return;
+      const next = removeCopies(state, project, keepOf, hashes);
+      state.projects = next.projects;
+      state.images = next.images;
+      save();
+      copiesChecking = null;
+      shownText.key = null;
+      render();
+      renderReading();
+      $('page-note').textContent = `Removed ${extra} extra copies. One of each photo stays.`;
+    });
     $('pic-input').addEventListener('change', async (event) => {
       const files = [...(event.target.files ?? [])];
       event.target.value = '';
@@ -2503,17 +2561,28 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
       const destination=state.article ? {article:state.article} : {project:current().project.id};
       const uploadStatus=text=>{if(destination.article ? state.article===destination.article : !state.article && current().project.id===destination.project){const note=$('piece-upload-status');if(note)note.textContent=text;}};
       for (const file of files) {
-        const id = `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+        const newId = `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
         $('pic-hint').textContent = `Adding ${file.name}…`;
         uploadStatus('Uploading '+file.name+'…');
         try {
           if (!window.deskSync?.upload) throw new Error('the desk is still starting');
-          const {path, name} = await window.deskSync.upload(file);
-          photoUrls.set(path, URL.createObjectURL(file));
+          // one photo, one record: a photo already on this page is not uploaded again (desk-picture-records.js)
+          const hash = await pictureHash(file).catch(() => null);
+          const picturesNow = () => (destination.project ? state.projects[destination.project] : state.articles[destination.article])?.pictures;
+          const known = findPicture(picturesNow(), hash);
+          const {path, name} = known ? {...picturesNow()[known], name: file.name} : await uploadOnce(destination, hash, file);
+          if (!known) photoUrls.set(path, URL.createObjectURL(file));
           if (destination.project) {
             const record=state.projects[destination.project] ?? {};
-            state.projects[destination.project]={...record,pictures:{...record.pictures,[id]:{path,name,alt:''}}};
+            const put=putPicture(record.pictures,newId,{path,name,hash});
+            const id=put.id;
+            state.projects[destination.project]={...record,pictures:put.pictures};
             save();render();
+            if (!put.added) {
+              $('page-note').textContent=name+' is already on this page: updated, not added again.';
+              uploadStatus(name+' is already on this page: updated, not added again.');
+              continue;
+            }
             if (!state.article && current().project.id===destination.project) {
               const selected=flat.findIndex(item=>item.project.id===destination.project && item.image.pictureId===id);
               if(selected>=0){state.cursor=selected;save();}
@@ -2526,9 +2595,16 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
           }
           const article = state.articles[destination.article];
           if (!article || article.deleted) continue;
-          state.articles[destination.article] = {...article, pictures: {...article.pictures, [id]: {path, name, alt: ''}}, hero: article.hero ?? id};
+          const put = putPicture(article.pictures, newId, {path, name, hash});
+          const id = put.id;
+          state.articles[destination.article] = {...article, pictures: put.pictures, hero: article.hero ?? id};
           save();
           if (state.article!==destination.article) continue;
+          if (!put.added) {
+            uploadStatus(name+' is already in this article: updated, not added again.');
+            $('pic-hint').textContent = `${name} is already in this article: updated, not added again.`;
+            continue;
+          }
           if (place) placePicture(id);
           renderPictureList();
           renderReading();
@@ -2872,7 +2948,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
       <label>Type of work<select id="piece-craft"><option value="">Automatic</option></select></label>
       <label>Date shown on page<input id="piece-published" type="date" min="1900-01-01" max="2200-12-31"></label>
       <p class="hint">The date shown on its page and used to place it on the wall. Changing the date does not publish a draft.</p>
-      <div class="piece-actions"><button id="piece-wall" type="button">Arrange on the wall</button><button id="piece-video" type="button">Add video</button><button id="piece-upload" type="button">Upload images</button><button id="piece-picture" type="button">Add to page</button></div>
+      <div class="piece-actions"><button id="piece-wall" type="button">Arrange on the wall</button><button id="piece-video" type="button">Add video</button><button id="piece-upload" type="button">Upload images</button><button id="piece-copies" type="button" hidden>Remove extra copies</button><button id="piece-picture" type="button">Add to page</button></div>
       <div id="piece-selection" class="piece-selection"></div>
       <fieldset class="layout-choice"><legend>Opening layout</legend><div id="piece-layouts"></div><p class="hint" id="layout-description"></p></fieldset>
       <label>Banner content<select id="piece-banner-kind"><option value="image">Cover image</option><option value="video">Video</option></select></label>
