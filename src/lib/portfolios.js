@@ -3,7 +3,8 @@ import rrproductions from '../data/rrproductions.json';
 import vaguelyvulgar from '../data/vaguelyvulgar.json';
 import { hasResizer } from './media-url.js';
 import { BRAND } from './brands.js';
-import { publicArchivePosts, curatedPost } from './archive-curation.js';
+import { publicArchivePosts, curatedPost, textLang } from './archive-curation.js';
+import { wallCraft } from './wall-craft.js';
 
 export const ORIGIN = 'https://reddy.world';
 export const BASE = '/portfolio';
@@ -56,7 +57,7 @@ export const portfolios = [rmaekers, rrproductions, vaguelyvulgar].map((p) => ({
     const full = { ...curatedPost(p.id, post), ...(post.edited_title ? {title: post.edited_title} : {}), portfolio: p.id, path: `/${p.id}/${post.slug}/` };
     // videos another (hidden) post of the same site recorded, shown on this one: public YouTube videos only
     const films = full.films ? (p.posts.find((x) => String(x.id) === String(full.films))?.videos ?? []).filter((v) => v.kind === 'youtube' && v.status === 'public') : [];
-    return { ...full, films, kinds: kindsOf(full) };
+    return { ...full, films, kinds: kindsOf(full), lang: textLang(p.id, post), wallCraft: wallCraft(p.id, full) };
   }),
 }));
 

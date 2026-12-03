@@ -23,6 +23,12 @@ const { title, description, image, active, jsonLd, type = 'website', article, th
 const chromeLang = lang === 'en' ? undefined : 'en';
 // Astro.url includes the base, so this is the page's reddy.world/portfolio URL
 const canonical = new URL(Astro.url.pathname, ORIGIN).href;
+const MAIN_PAGES = [
+  { name: 'Work', href: `${ORIGIN}/#work` },
+  { name: 'Services', href: `${ORIGIN}/services` },
+  { name: 'CV', href: `${ORIGIN}/cv` },
+  { name: 'About', href: `${ORIGIN}/bio` },
+];
 ---
 <!doctype html>
 <html lang={lang} class={theme}>
@@ -79,14 +85,15 @@ const canonical = new URL(Astro.url.pathname, ORIGIN).href;
         <span class="brand-main">the work</span>
       </a>
 
-      <nav class="portfolio-nav" aria-label="Browse work">
-        <a href="https://reddy.world/?at=work" class="tab-btn">
-          <span class="tab-title">The wall</span>
-        </a>
+      {/* reddy.world's main pages, in its own order (src/data/nav.ts there: Work · Services · CV · About),
+          its language switch and Contact, so a visitor who lands here from a search can reach them */}
+      <nav class="portfolio-nav" aria-label="Main">
+        {MAIN_PAGES.map((page) => <a href={page.href} class="tab-btn">{page.name}</a>)}
+        <a href={`${ORIGIN}/nl`} class="tab-btn" hreflang="nl" lang="nl" title="Nederlands">NL</a>
       </nav>
 
       <div class="header-actions">
-        <a href={contactUrl()} class="btn-back">Let’s get in touch</a>
+        <a href={contactUrl()} class="btn-back">Contact</a>
       </div>
     </div>
   </header>
@@ -106,7 +113,7 @@ const canonical = new URL(Astro.url.pathname, ORIGIN).href;
         <a href={contactUrl()}>Contact</a>
         <a href="https://reddymaekers.com">ReddyMaekers</a>
         <a href="https://github.com/Ryan-Reddy">GitHub</a>
-        <a href="https://www.linkedin.com/in/ryan-reddy-productions/">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/ryan-reddy/">LinkedIn</a>
       </div>
     </div>
   </footer>

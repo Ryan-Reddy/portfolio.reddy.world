@@ -10,6 +10,7 @@ import { imageRights } from '../../lib/image-rights.js';
 import { subjectImageObject } from '../../lib/model-page.js';
 import { httpUrl } from '../../lib/safe-output.js';
 import { fitTitle, fitDescription, DESCRIPTION_MIN } from '../../lib/snippet.js';
+import { CRAFTS } from '../../lib/piece-fields.js';
 import '../../styles/video-player.css';
 import { portfolios, formatDate, photos, altFor, contextOf, picture, contactUrl, titleCase, PERSON_ID, ORIGIN, SITE, BASE, themeByTag, KIND_LABEL, portfolioLabel } from '../../lib/portfolios.js';
 
@@ -117,12 +118,17 @@ const images = [featured, ...imgs.filter((m) => m.url !== featured?.url)].filter
 // on the modelling page Ryan is in the pictures: what they are about, not who took them
 const pictureObject = (m, i) => (p.subject ? subjectImageObject(imageObject(m, i), m, PERSON_ID) : imageObject(m, i));
 
+// the breadcrumb goes to the wall, and to the wall showing this project's craft alone (src/lib/wall-craft.js)
+const workUrl = `${ORIGIN}/#work`;
+const craftUrl = `${ORIGIN}/?craft=${post.wallCraft}`;
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': isPost ? 'BlogPosting' : 'WebPage',
     '@id': `${pageUrl}#post`,
     mainEntityOfPage: pageUrl,
+    inLanguage: post.lang,
     url: pageUrl,
     headline: name.slice(0, 110),
     description,
@@ -140,8 +146,8 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Portfolio', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: p.name, item: `${SITE}/${p.id}/` },
+      { '@type': 'ListItem', position: 1, name: 'Work', item: workUrl },
+      { '@type': 'ListItem', position: 2, name: CRAFTS[post.wallCraft], item: craftUrl },
       { '@type': 'ListItem', position: 3, name, item: pageUrl },
     ],
   },
@@ -151,7 +157,7 @@ const article = isPost ? { published: post.published, modified: post.modified, s
 <Base title={fitTitle(`${name} — ${p.brand} | Ryan Reddy`, `${name} — ${p.brand}`, name)} description={description} image={shareImage} active={p.id} jsonLd={jsonLd} type={isPost ? 'article' : 'website'} article={article}>
   <article class:list={['project-page','page-layout', { 'comp-card': comp }]} data-page-layout={layout} data-has-banner={Boolean(hero || banner)} style={`--banner-focus:${bannerFocus(post.bannerFocus)}`} data-desk-project={`${p.id}/${post.slug}`}>
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href={`${BASE}/`}>Portfolio</a> <span aria-hidden="true">/</span> <a href={`${BASE}/${p.id}/`}>{p.name}</a>
+      <a href={workUrl}>Work</a> <span aria-hidden="true">/</span> <a href={craftUrl}>{CRAFTS[post.wallCraft]}</a>
     </nav>
 
     {comp && (
@@ -172,6 +178,7 @@ const article = isPost ? { published: post.published, modified: post.modified, s
       <div class="modal-meta">
         <time datetime={post.published}>{formatDate(post.date)}</time>
         {post.kinds.length > 0 && <span>&bull; {post.kinds.map((k) => KIND_LABEL[k]).join(', ')}</span>}
+        {post.lang === 'nl' && <span>&bull; In Dutch</span>}
       </div>
       <h1 class="modal-title">{post.title.trim()}</h1>
       {post.summary && <p class="post-summary">{post.summary}</p>}
@@ -191,7 +198,7 @@ const article = isPost ? { published: post.published, modified: post.modified, s
       </figure>
     )}
 
-    {body && <div class="modal-body-text" set:html={body} />}
+    {body && <div class="modal-body-text" lang={post.lang === 'en' ? undefined : post.lang} set:html={body} />}
 
     {rest.length > 0 && (
       <section class="modal-gallery-section" aria-labelledby="gallery-title">
@@ -218,13 +225,13 @@ const article = isPost ? { published: post.published, modified: post.modified, s
       </section>
     )}
 
-    <aside class="cta">
+    <section class="cta" aria-label="Contact about this project">
       <p>{p.cta.line}</p>
       <div class="cta-links">
         <a class="btn-cta" href={contactUrl({ project: post.slug })}>{p.cta.button}</a>
         <a class="door" href="/">See all my work →</a>
       </div>
-    </aside>
+    </section>
 
     {videos.length > 0 && (
       <section class="modal-gallery-section" aria-label="Videos">

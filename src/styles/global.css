@@ -851,7 +851,9 @@ body {
 
 .btn-cta {
   background: var(--gold);
-  color: #0c0e12;
+  /* the page colour on gold: dark on the light gold of dark mode, near-white on the deep gold
+     (#7a5f28) that reddy.world's shell uses in light mode, 4.5:1 or more either way */
+  color: var(--bg);
   padding: 0.65rem 1.25rem;
   border-radius: var(--border-radius);
   font-weight: 600;
