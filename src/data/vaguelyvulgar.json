@@ -106,8 +106,8 @@
       "type": "page",
       "title": "Modelling portfolio",
       "slug": "photo-cv",
-      "date": "2016-08-09 00:57:28",
-      "published": "2016-08-09T00:57:28Z",
+      "date": "2016-08-09 00:00:00",
+      "published": "2016-08-09T00:00:00Z",
       "modified": "2016-08-09T00:57:28Z",
       "status": "publish",
       "old_url": "https://vaguelyvulgar.wordpress.com/photo-cv/",
@@ -537,7 +537,11 @@
         "theatre",
         "performnce",
         "living statue"
-      ]
+      ],
+      "edited_title": "Modelling portfolio",
+      "pageLayout": "cover",
+      "bannerVideo": "",
+      "bannerFocus": "center"
     },
     {
       "id": "10",
