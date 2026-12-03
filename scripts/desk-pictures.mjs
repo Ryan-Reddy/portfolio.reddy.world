@@ -29,6 +29,9 @@ const MAX = 2000;
  * @param {string} originals the folder with the originals
  * @param {string} publicDir the site's public/ folder
  */
+/** What a picture's copies are made from: its original's path (an edit, later, adds to it) */
+export const pictureSource = (picture) => picture?.path ?? '';
+
 export async function makePictures(state, existing, originals, publicDir, allowedProjects = null) {
   const slugs = readySlugs(state, existing);
   const out = {};
@@ -44,6 +47,12 @@ export async function makePictures(state, existing, originals, publicDir, allowe
     const made = {};
     for (const pid of shown) {
       const master = path.join(dir, `${pid}.webp`);
+      // which original the copies were made from: a photo replaced on the desk (same id, new original) is made again
+      const sourceFile = path.join(dir, `${pid}.source`);
+      const source = pictureSource(article.pictures[pid]);
+      if (source && existsSync(master) && existsSync(sourceFile) && readFileSync(sourceFile, 'utf-8').trim() !== source) {
+        for (const name of readdirSync(dir)) if (name.match(/^(p[a-z0-9]+?)(?:-\d+w|-share)?\.(webp|jpg)$/)?.[1] === pid) unlinkSync(path.join(dir, name));
+      }
       // a draft seeded from the repo (src/data/article-seeds/) brings its picture as this copy, with no original
       if (!existsSync(master)) {
         const original = article.pictures[pid].path && path.join(originals, path.basename(article.pictures[pid].path));
@@ -51,7 +60,8 @@ export async function makePictures(state, existing, originals, publicDir, allowe
         mkdirSync(dir, { recursive: true });
         // turned the way the camera held it, at most 2000 px wide
         await sharp(original).rotate().resize({ width: MAX, withoutEnlargement: true }).webp({ quality: 82 }).toFile(master);
-      }
+        if (source) writeFileSync(sourceFile, source + '\n');
+      } else if (source && !existsSync(sourceFile)) writeFileSync(sourceFile, source + '\n'); // made before the note was kept
       const { width, height } = await sharp(master).metadata();
       const url = `/portfolio/images/${folder}/${pid}.webp`;
       const widths = WIDTHS.filter((w) => w < width);
@@ -74,7 +84,7 @@ export async function makePictures(state, existing, originals, publicDir, allowe
     // what is no longer in the article leaves its folder
     if (existsSync(dir)) {
       for (const name of readdirSync(dir)) {
-        const pid = name.match(/^(p[a-z0-9]+?)(?:-\d+w|-share)?\.(webp|jpg)$/)?.[1];
+        const pid = name.match(/^(p[a-z0-9]+?)(?:-\d+w|-share)?\.(webp|jpg|source)$/)?.[1];
         if (pid && !made[pid]) unlinkSync(path.join(dir, name));
       }
     }

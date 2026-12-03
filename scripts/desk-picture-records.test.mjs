@@ -1,7 +1,8 @@
 // npm test: one photo, one record on the desk (src/lib/desk-picture-records.js)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pictureHash, putPicture, duplicateCopies, removeCopies } from '../src/lib/desk-picture-records.js';
+import * as records from '../src/lib/desk-picture-records.js';
+const { pictureHash, putPicture, duplicateCopies, removeCopies } = records;
 import { appendProjectPictures } from '../src/lib/project-pictures.js';
 
 const photo = (text) => new Blob([text], { type: 'image/jpeg' });
@@ -77,4 +78,23 @@ test('cleanup keeps every description, and fixes the site\'s text when the proje
   assert.equal(next.projects[id].content, '<p>Site.</p><figure data-picture="pa1"></figure>');
   // the site's text without a removed copy stays the site's: no text of its own is made
   assert.equal('content' in removeCopies(state, id, { pa2: 'pa1' }, hashes, '<p>No photos.</p>').projects[id], false);
+});
+
+test('a resized or re-saved copy is found by how it looks; a different photo is not', () => {
+  const { differenceHash, hashDistance, similarPicture, replacePicture } = records;
+  // a gradient with a bright spot, the same scene a little darker and noisier, and an unrelated scene
+  const scene = Array.from({ length: 72 }, (_, i) => (i % 9) * 20 + (i === 30 ? 200 : 0));
+  const resaved = scene.map((v, i) => v * 0.9 + (i % 5 === 0 ? 3 : 0));
+  const other = Array.from({ length: 72 }, (_, i) => ((i * 37) % 71) * 3);
+  const a = differenceHash(scene), b = differenceHash(resaved), c = differenceHash(other);
+  assert.match(a, /^[0-9a-f]{16}$/);
+  assert.ok(hashDistance(a, b) <= 6, `re-saved copy distance ${hashDistance(a, b)}`);
+  assert.ok(hashDistance(a, c) > 6, `other photo distance ${hashDistance(a, c)}`);
+  const pictures = { pa: { path: 'a', name: 'sofa.jpg', alt: 'The sofa bed', phash: a, hash: 'x' }, pc: { path: 'c', phash: c } };
+  assert.deepEqual(similarPicture(pictures, b), { id: 'pa', distance: hashDistance(a, b) });
+  assert.equal(similarPicture({ pc: pictures.pc }, b), null);
+  assert.equal(similarPicture({ pa: { ...pictures.pa, removed: true } }, b), null);
+  // replace: same id, description and place; the new photo, one version up
+  const replaced = replacePicture(pictures, 'pa', { path: 'a2', name: 'sofa-big.jpg', hash: 'y', phash: b }, 5);
+  assert.deepEqual(replaced.pa, { path: 'a2', name: 'sofa-big.jpg', alt: 'The sofa bed', phash: b, hash: 'y', version: 2, updated: 5 });
 });
