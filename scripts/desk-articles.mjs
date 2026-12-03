@@ -48,7 +48,11 @@ function pictureLines(picture, indent) {
   return lines;
 }
 // the caption under a picture in the text: its photographer, linked to their site
-const captionOf = (credit) => (credit ? `<figcaption><span class="photo-credit">Photo: ${credit.url ? `<a href="${attr(credit.url)}" rel="noopener">${attr(credit.name)}</a>` : attr(credit.name)}</span></figcaption>` : '');
+// the photo's caption (from the desk), then its photographer
+const captionOf = (credit, caption = '') => {
+  const text = clean(caption), who = credit ? `<span class="photo-credit">Photo: ${credit.url ? `<a href="${attr(credit.url)}" rel="noopener">${attr(credit.name)}</a>` : attr(credit.name)}</span>` : '';
+  return text || who ? `<figcaption>${text ? attr(text) : ''}${text && who ? ' · ' : ''}${who}</figcaption>` : '';
+};
 
 /** The address an article gets from its title, as the site writes addresses */
 export const slugFrom = (title) => String(title ?? '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
@@ -137,7 +141,7 @@ export function articleFile(id, article, { software = [], photos = {} } = {}) {
     const copy = photos[pid];
     const picture = article.pictures?.[pid];
     if (!copy || !picture || picture.removed) return '';
-    return `<figure class="article-figure"><img src="${attr(copy.src)}" srcset="${attr(copy.srcset)}" sizes="(max-width: 900px) 100vw, 46rem" width="${copy.width}" height="${copy.height}" alt="${attr(clean(picture.alt))}" loading="lazy" decoding="async">${captionOf(creditOf(picture))}</figure>`;
+    return `<figure class="article-figure"><img src="${attr(copy.src)}" srcset="${attr(copy.srcset)}" sizes="(max-width: 900px) 100vw, 46rem" width="${copy.width}" height="${copy.height}" alt="${attr(clean(picture.alt))}"${clean(picture.title) ? ` title="${attr(clean(picture.title))}"` : ''} loading="lazy" decoding="async">${captionOf(creditOf(picture), picture.caption)}</figure>`;
   });
   // a video: a play button that loads the player (src/lib/article-video.js)
   const withVideos = body.replace(/<figure data-video="([^"]+)"><\/figure>/g, (_, key) => videoFigure(key));

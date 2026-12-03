@@ -169,6 +169,9 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     details.box[data-state="done"]:not([open]), details.box[data-state="quiet"]:not([open]) { opacity: .55; }
     details.box:not([open]):hover, details.box:not([open]):focus-within { opacity: 1; }
     .box-list, .pic-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+    .pic-seo { display: grid; gap: .45rem; margin-top: .6rem; }
+    .pic-seo label { display: grid; gap: .2rem; font-size: .85rem; }
+    .seo-warning { color: #f0b35a; font-size: .85rem; margin: 0; }
     .edit-dialog { width: min(52rem, calc(100vw - 2rem)); border: 1px solid #c9bfae; border-radius: 8px; padding: 1.25rem; }
     .edit-dialog h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
     .edit-tools, .edit-actions, .edit-ratios { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
@@ -558,6 +561,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
             <div class="box-body">
               <textarea id="description" aria-label="What someone who can't see this picture should hear" placeholder="Who or what is in it, and where"></textarea>
               <p class="hint">Its alt text on the site, for someone who can't see it.</p>
+              <div id="pic-seo"></div>
             </div>
           </details>
           <details class="box" data-box="keywords">
@@ -698,6 +702,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     import {labelSourceLinks} from '../lib/source-links.js';
     import {pictureHash,findPicture,putPicture,duplicateCopies,removeCopies,photoDifferenceHash,similarPicture,replacePicture} from '../lib/desk-picture-records.js';
     import {RATIOS,normalizeEdit,cropPixels,fitRatio,applyEdit,undoEdit,editKey,rotatedSize} from '../lib/photo-edit.js';
+    import {readableName,slugify} from '../lib/photo-seo.js';
     const DATA = JSON.parse(document.querySelector('#queue-data').textContent);
     const STORE = 'reddy-world-image-metadata-v4';
     const PREVIOUS = 'reddy-world-image-metadata-v3';
@@ -1431,10 +1436,16 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
       $('image-ideas').replaceChildren(...image.suggestions.map((w) => ideaButton(w, words.some((x) => same(x, w)), () => setImageTags(toggled(imageTags(current().project, current().image), w)))));
     }
     function renderPicture() {
-      const {image} = current();
+      const {project, image} = current();
       if (document.activeElement !== $('description')) $('description').value = descriptionOf(image);
       renderImageWords();
       renderCredit();
+      // a photo uploaded on the desk: caption, title and file name for search engines
+      const seoKey = image.pictureId ? project.id + '|' + image.pictureId : null;
+      if (seoKey !== seoShown) {
+        seoShown = seoKey;
+        $('pic-seo').replaceChildren(...(seoKey ? [seoBlock({project: project.id, id: image.pictureId}, () => $('description').value)] : []));
+      } else $('pic-seo').firstChild?.refresh?.();
       wpRows('wp-picture', [
         {label: 'File', value: image.wordpress.file},
         {label: 'Title', value: image.wordpress.title, use: () => useDescription(image.wordpress.title)},
@@ -1442,10 +1453,46 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
         {label: 'Alt', value: image.wordpress.alt, use: () => useDescription(image.wordpress.alt)},
       ]);
     }
+    // ---------- search engines: caption, title and the published file name of a photo uploaded on the desk ----------
+    function seoBlock(target, alt) {
+      const picture = () => recordOf(target)?.pictures?.[target.id] ?? {};
+      const wrap = el('div', {className: 'pic-seo'});
+      const warn = el('p', {className: 'seo-warning', role: 'status'});
+      const named = el('p', {className: 'hint'});
+      const refresh = () => {
+        warn.hidden = Boolean(String(alt() ?? '').trim());
+        warn.textContent = 'No description yet: say what the photo shows. It becomes the alt text, and search engines read it.';
+        const name = readableName(picture(), alt());
+        named.textContent = name ? `Published as ${name}.webp (its old address keeps working).` : 'Published under its id until it has a description or a file name.';
+      };
+      const field = (key, label, hint, clean = (v) => v) => {
+        const input = el('input', {type: 'text', value: picture()[key] ?? '', placeholder: hint});
+        input.addEventListener('input', () => {
+          const record = recordOf(target);
+          const value = clean(input.value);
+          const next = {...record.pictures[target.id]};
+          if (value.trim()) next[key] = value; else delete next[key];
+          const updated = {...record, pictures: {...record.pictures, [target.id]: next}};
+          if (target.project) state.projects[target.project] = updated; else state.articles[target.article] = updated;
+          save(); refresh();
+        });
+        return el('label', {}, label, input);
+      };
+      wrap.append(warn,
+        field('caption', 'Caption', 'Shown under the photo (optional)'),
+        field('title', 'Title', 'A short name for the photo (optional)'),
+        field('seoName', 'File name', 'Made from the description', (v) => slugify(v) || ''),
+        named);
+      refresh();
+      wrap.refresh = refresh;
+      return wrap;
+    }
+    let seoShown = null;
     function useDescription(text) { $('description').value = text; $('description').dispatchEvent(new Event('input')); }
     $('description').addEventListener('input', () => {
       const {image} = current();
       setImage(image, 'description', $('description').value.trim(), image.description || image.existingDescription || image.alt || '');
+      $('pic-seo').firstChild?.refresh?.();
     });
 
     // photographer credits: one for the picture, or one for the whole project
@@ -2497,7 +2544,8 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
       row.dataset.box = id;
       const alt = el('textarea', {value: picture.alt ?? '', placeholder: 'Who or what is in it, and where'});
       alt.setAttribute('aria-label', `What ${picture.name} shows, for someone who can't see it`);
-      alt.addEventListener('input', () => setPicture(id, 'alt', alt.value, articleId));
+      const seo = seoBlock({article: articleId, id}, () => state.articles[articleId]?.pictures?.[id]?.alt ?? '');
+      alt.addEventListener('input', () => { setPicture(id, 'alt', alt.value, articleId); seo.refresh(); });
       const chips = el('div', {className: 'chips'});
       const ideas = {tabs: el('div', {className: 'subtabs'}), list: el('div', {className: 'ideas'}), hint: el('p', {className: 'hint'})};
       const setWords = (list, {quiet = false} = {}) => {
@@ -2546,6 +2594,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
         el('span', {className: 'row-label', textContent: 'Tags'}), chips,
         el('details', {className: 'drawer'}, el('summary', {textContent: 'Ideas'}), el('div', {}, ideas.tabs, ideas.list, ideas.hint)),
         el('div', {className: 'row2'}, el('label', {}, 'Photographer', credit('name', 'Name as it should appear')), el('label', {}, 'Photographer website', credit('url', 'https://…'))),
+        seo,
         el('div', {className: 'row'}, lead, place, crop, remove)));
       return row;
     }
