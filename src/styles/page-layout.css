@@ -22,8 +22,8 @@
 .page-layout[data-page-layout=cover][data-has-banner=true]>.modal-header,.page-layout[data-page-layout=cover][data-has-banner=true]>.case-head{grid-area:2/1;z-index:2;align-self:end;padding:clamp(1.5rem,4vw,4rem);margin:0;background:linear-gradient(transparent,rgba(0,0,0,.85));border:0;color:white;pointer-events:none;}
 .page-layout[data-page-layout=cover][data-has-banner=true]>.post-hero,.page-layout[data-page-layout=cover][data-has-banner=true]>.case-hero{grid-area:2/1;}
 .page-layout[data-page-layout=cover]>.post-hero img,.page-layout[data-page-layout=cover]>.case-hero img{width:100%;height:clamp(26rem,65vh,48rem);object-fit:cover;border:0;border-radius:0;}
-.page-layout[data-page-layout=cover] .modal-title,.page-layout[data-page-layout=cover] .case-head h1,.page-layout[data-page-layout=cover] .dek,.page-layout[data-page-layout=cover] .eyebrow,.page-layout[data-page-layout=cover] .post-summary,.page-layout[data-page-layout=cover] .modal-meta{color:white;text-shadow:0 1px 10px #000;}
-.page-layout[data-page-layout=cover]>.case-head a,.page-layout[data-page-layout=cover]>.modal-header a{pointer-events:auto;color:white;}
+.page-layout[data-page-layout=cover][data-has-banner=true] .modal-title,.page-layout[data-page-layout=cover][data-has-banner=true] .case-head h1,.page-layout[data-page-layout=cover][data-has-banner=true] .dek,.page-layout[data-page-layout=cover][data-has-banner=true] .eyebrow,.page-layout[data-page-layout=cover][data-has-banner=true] .post-summary,.page-layout[data-page-layout=cover][data-has-banner=true] .modal-meta{color:white;text-shadow:0 1px 10px #000;}
+.page-layout[data-page-layout=cover][data-has-banner=true]>.case-head a,.page-layout[data-page-layout=cover][data-has-banner=true]>.modal-header a{pointer-events:auto;color:white;}
 .page-layout[data-page-layout=split][data-has-banner=true]{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;}
 .page-layout[data-page-layout=split]>.modal-header,.page-layout[data-page-layout=split]>.case-head{grid-column:1;grid-row:2;}
 .page-layout[data-page-layout=split]>.post-hero,.page-layout[data-page-layout=split]>.case-hero{grid-column:2;grid-row:2;}

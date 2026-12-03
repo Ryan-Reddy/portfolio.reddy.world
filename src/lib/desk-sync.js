@@ -11,7 +11,7 @@ import {publicationSnapshot,restoredState} from './desk-history.js';
 // The page's own script (src/pages/image-metadata.astro) exposes window.imageDesk and calls
 // window.deskSync.stamp / .saved from its save(); everything else lives here.
 import { stamp, snapshotOf, mergeStates, sameWork, summarize, applyExport } from './desk-store.js';
-import {allDeskItems,findDeskItems} from './desk-items.js';
+import {allDeskItems,findDeskItems,deskCategories} from './desk-items.js';
 
 const desk = window.imageDesk;
 const $ = (id) => document.getElementById(id);
@@ -203,14 +203,31 @@ function renderOverview() {
   renderItemList();
 }
 
+// the Kind and Category lists: the kinds of article, and every brand and old category the projects use
+function fillFilters(items) {
+  const fill = (select, options) => {
+    const keep = select.value;
+    const first = select.options[0];
+    const fixed = select.id === 'ov-kind' ? [first, select.options[1]] : [first];
+    const key = options.map(([value]) => value).join('|');
+    if (select.dataset.key === key) return;
+    select.dataset.key = key;
+    select.replaceChildren(...fixed, ...options.map(([value, label]) => new Option(label, value)));
+    select.value = [...select.options].some(o => o.value === keep) ? keep : 'all';
+  };
+  fill($('ov-kind'), Object.entries(desk.DATA.kinds ?? {}).map(([id, kind]) => [id, `Article: ${kind.label}`]));
+  fill($('ov-category'), deskCategories(items).map(c => [c, c]));
+}
 function renderItemList() {
   const items = allDeskItems(desk.DATA,desk.state);
-  const matches = findDeskItems(items,{query:$('ov-search').value,type:$('ov-type').value,status:$('ov-status').value});
+  fillFilters(items);
+  const matches = findDeskItems(items,{query:$('ov-search').value,type:$('ov-type').value,status:$('ov-status').value,
+    kind:$('ov-kind').value,category:$('ov-category').value,pictures:$('ov-pictures').value});
   const statusLabels={draft:'Draft',ready:'Ready to publish',published:'Published',todo:'Needs review',reviewed:'Reviewed'};
   $('ov-results').textContent=`${matches.length} of ${items.length} items · ${plural(items.filter(i=>i.type==='article').length,'article')} · ${plural(items.filter(i=>i.type==='project').length,'project')}`;
   const rows = matches.map(item => {
     const button = el('button', { type: 'button', className: 'ov-row' }, el('span', { className: 'ov-dot', ariaHidden: 'true' }),
-      el('strong', {}, item.title), el('small', {}, [item.type==='article'?'Article':'Project',item.detail,statusLabels[item.status],!item.hasText?'No body text':null].filter(Boolean).join(' · ')));
+      el('strong', {}, item.title), el('small', {}, [item.type==='article'?'Article':'Project',item.detail,statusLabels[item.status],!item.hasText?'No body text':null,!item.hasPictures?'No pictures':null].filter(Boolean).join(' · ')));
     if(item.editable)button.addEventListener('click',()=>{if(item.type==='project')openProject(item.index);else{closeOverview();desk.openArticle(item.id);}});
     else {
       const link=el('a',{href:item.href,className:'ov-row'},el('strong',{},item.title),el('small',{},'Published article · View page'));
@@ -220,7 +237,7 @@ function renderItemList() {
   });
   $('ov-items').replaceChildren(...(rows.length?rows:[el('li',{},'No items match. Try a different search or filter.')]));
 }
-for(const id of ['ov-search','ov-type','ov-status'])$(id).addEventListener(id==='ov-search'?'input':'change',renderItemList);
+for(const id of ['ov-search','ov-type','ov-status','ov-kind','ov-category','ov-pictures'])$(id).addEventListener(id==='ov-search'?'input':'change',renderItemList);
 $('ov-new').addEventListener('click',()=>{closeOverview();desk.newArticle();});
 
 function openOverview() {

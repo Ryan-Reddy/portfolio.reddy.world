@@ -10,6 +10,7 @@ import { NodeSelection, TextSelection } from '@tiptap/pm/state';
 import {DOMSerializer, Fragment} from '@tiptap/pm/model';
 import {editorPieces} from './desk-text.js';
 import {preserveBlocks} from './preserved-blocks.js';
+import {cleanPastedHtml} from './paste-clean.js';
 
 // The notice the MIT licence asks to ship with the code. The build drops comments, so it travels as a string
 // (window.deskEditor.licence).
@@ -195,6 +196,8 @@ window.deskEditor = {
         MoveBlocks,
       ],
       editorProps: {
+        // Word's lists and Office tags, and headings the site has no level for (src/lib/paste-clean.js)
+        transformPastedHTML: (html) => cleanPastedHtml(html),
         // a picture from elsewhere (a file, a picture on another page) would show and never be uploaded
         handleDrop(view, event, slice, moved) {
           if (moved) return false;
@@ -247,6 +250,11 @@ window.deskEditor = {
       italic: () => chain.toggleItalic(),
       h2: () => chain.toggleHeading({ level: 2 }),
       h3: () => chain.toggleHeading({ level: 3 }),
+      h4: () => chain.toggleHeading({ level: 4 }),
+      paragraph: () => chain.setParagraph(),
+      rule: () => chain.setHorizontalRule(),
+      // marks off, and the block back to a plain paragraph (a list or quote lifts out)
+      clear: () => chain.unsetAllMarks().clearNodes(),
       bullet: () => chain.toggleBulletList(),
       ordered: () => chain.toggleOrderedList(),
       quote: () => chain.toggleBlockquote(),
@@ -266,6 +274,8 @@ window.deskEditor = {
       link: () => editor.isActive('link'),
       h2: () => editor.isActive('heading', { level: 2 }),
       h3: () => editor.isActive('heading', { level: 3 }),
+      h4: () => editor.isActive('heading', { level: 4 }),
+      paragraph: () => editor.isActive('paragraph') && !editor.isActive('bulletList') && !editor.isActive('orderedList') && !editor.isActive('blockquote'),
       bullet: () => editor.isActive('bulletList'),
       ordered: () => editor.isActive('orderedList'),
       quote: () => editor.isActive('blockquote'),

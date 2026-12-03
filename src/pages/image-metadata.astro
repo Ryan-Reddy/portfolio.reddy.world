@@ -38,7 +38,7 @@ const software = (await getCollection('software')).sort((a, b) => a.data.order -
 // drafts prepared in the repo, by desk id (src/data/article-seeds/<id>.json): each shows up once on the desk
 const seeds = Object.fromEntries(Object.entries(import.meta.glob('../data/article-seeds/*.json', { eager: true, import: 'default' }))
   .map(([file, seed]) => [file.split('/').pop().replace(/\.json$/, ''), seed]));
-const wallArticles = (await getCollection('articles')).map(({id, data,body}) => ({id, desk: data.desk, title: data.title, summary:data.summary ?? '', tags:data.tags ?? [], text:String(body ?? '').replace(/<[^>]*>/g,' '),href:`/portfolio/${KINDS[data.kind].path}/${id}/`, hasText:Boolean(String(body ?? '').replace(/<[^>]*>/g,' ').trim()),kind: KINDS[data.kind].label, year: (data.published ?? data.updated).getFullYear()}));
+const wallArticles = (await getCollection('articles')).map(({id, data,body}) => ({id, desk: data.desk, title: data.title, summary:data.summary ?? '', tags:data.tags ?? [], text:String(body ?? '').replace(/<[^>]*>/g,' '),href:`/portfolio/${KINDS[data.kind].path}/${id}/`, hasText:Boolean(String(body ?? '').replace(/<[^>]*>/g,' ').trim()),kind: KINDS[data.kind].label, kindId: data.kind, hasPictures: Boolean(data.hero) || /<figure\b|<img\b|!\[/i.test(String(body ?? '')), year: (data.published ?? data.updated).getFullYear()}));
 const wallProjects = allPosts.filter(p => p.type === 'post' && p.portfolio !== 'maup').map(p => ({id: `${p.portfolio}/${p.slug}`, slug: p.slug, title: p.title.trim(), published: p.published, year: new Date(p.published).getFullYear(), time: new Date(p.published).getTime()}));
 const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_DESK_PUBLISHING, projects, count, ratingsInfo, ratings: ideaRatings, articleIdeas: articleIdeas.map((idea) => [idea.tag, idea.sources]), kinds: KINDS, software, seeds, wall, wallArticles, wallProjects }).replace(/</g, '\\u003c');
 ---
@@ -210,6 +210,15 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     .page figcaption { font-size: .75rem; color: rgba(245,245,240,.7); margin-top: .3rem; }
     /* an article on the wall, as a shared link and in search (the draft's second view) */
     .reading[hidden], .elsewhere[hidden] { display: none; }
+    /* the live preview beside the page (src/lib/desk-preview.js): a site article page at 900px wide, scaled to fit */
+    .stage.previewing { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .stage.previewing > .stage-bar { grid-column: 1 / -1; }
+    .site-preview { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); border-left: 1px solid var(--line); }
+    .site-preview[hidden] { display: none; }
+    .site-preview .hint { margin: 0; padding: .4rem .8rem; }
+    .site-preview-box { position: relative; overflow: hidden; min-height: 0; }
+    .site-preview-box iframe { position: absolute; top: 0; left: 0; width: 900px; border: 0; background: #fff; transform-origin: 0 0; }
+    @media (max-width: 900px) { .stage.previewing { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); } .site-preview { border-left: 0; border-top: 1px solid var(--line); } }
     .elsewhere { overflow-y: auto; padding: 1rem clamp(1rem, 3vw, 2rem) 2rem; display: grid; align-content: start; gap: 1.4rem; }
     .tile.text { aspect-ratio: 4 / 3; }
     .tile.text .cap { background: none; }
@@ -433,6 +442,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
           <button id="add-video-here" class="quiet" type="button">Add video</button>
           <span>Click text to edit · Enter adds a paragraph · select words to format</span>
         </div>
+        <button id="toggle-preview" class="quiet" type="button" data-for="article" aria-pressed="false">Live preview</button>
         <button id="show-elsewhere" class="quiet" type="button" data-for="article">Preview wall card</button>
         <button id="back-to-projects" class="quiet" type="button" data-for="article">Back to projects</button>
       </div>
@@ -449,14 +459,18 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
         <p class="sum" id="read-sum" contenteditable="true" data-placeholder="A short summary: one or two lines, shown on the wall and under the title" aria-label="Short summary"></p>
         <p class="hint" id="layout-note" hidden>Marked at the left: the old site's own layout. Words changed there make it plain paragraphs on the site.</p>
         <div class="text-bar" id="text-bar" role="toolbar" aria-label="Text" hidden>
-          <button type="button" data-cmd="bold" aria-label="Bold" aria-pressed="false"><b>B</b></button>
-          <button type="button" data-cmd="italic" aria-label="Italic" aria-pressed="false"><i>I</i></button>
+          <button type="button" data-cmd="bold" aria-label="Bold" aria-pressed="false" title="Bold (Ctrl+B)"><b>B</b></button>
+          <button type="button" data-cmd="italic" aria-label="Italic" aria-pressed="false" title="Italic (Ctrl+I)"><i>I</i></button>
           <button type="button" data-cmd="link" aria-label="Link" aria-pressed="false">Link</button>
           <button type="button" data-cmd="h2" aria-label="Heading" aria-pressed="false">Heading</button>
-          <button type="button" data-cmd="h3" aria-label="Small heading" aria-pressed="false">Subheading</button>
+          <button type="button" data-cmd="paragraph" aria-label="Normal text" aria-pressed="false" title="Normal text">Text</button>
+          <button type="button" data-cmd="h3" aria-label="Subheading" aria-pressed="false">Subheading</button>
+          <button type="button" data-cmd="h4" aria-label="Small heading" aria-pressed="false">Small heading</button>
           <button type="button" data-cmd="bullet" aria-label="List" aria-pressed="false">Bullet list</button>
           <button type="button" data-cmd="ordered" aria-label="Numbered list" aria-pressed="false">Numbered list</button>
           <button type="button" data-cmd="quote" aria-label="Quote" aria-pressed="false">Quote</button>
+          <button type="button" data-cmd="rule" aria-label="Divider line" title="A line across the page">Divider</button>
+          <button type="button" data-cmd="clear" aria-label="Clear formatting" title="Back to plain text">Clear formatting</button>
           <button type="button" data-cmd="undo" aria-label="Undo">Undo</button>
           <button type="button" data-cmd="redo" aria-label="Redo">Redo</button>
           <form class="link-form" id="link-form" hidden><input id="link-url" type="text" inputmode="url" autocomplete="off" placeholder="https://… or /portfolio/…" aria-label="The link's address"><button type="submit">Set link</button><button id="link-remove" class="quiet" type="button">Remove link</button></form>
@@ -466,6 +480,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
         <section class="read-rest" id="read-rest" hidden><h3 class="rest-title"></h3><div class="rest-rows"></div></section>
         <div class="block-tools" id="block-tools" hidden><button type="button" data-move="up" aria-label="Move this paragraph up (Alt+↑)">↑ Move up</button><button type="button" data-move="down" aria-label="Move this paragraph down (Alt+↓)">↓ Move down</button></div>
       </article>
+      <section class="site-preview" id="site-preview" hidden aria-label="Live preview"><p class="hint">Live preview: the article as the site will show it, updated as you type.</p><div class="site-preview-box"><iframe id="site-preview-frame" title="Live preview of the article on the site"></iframe></div></section>
       <div class="elsewhere" id="elsewhere" hidden></div>
       <div class="picture" id="picture-view" hidden><img id="picture" alt=""></div>
       <nav class="filmstrip" id="filmstrip" hidden aria-label="All images in this project"></nav>
@@ -1778,7 +1793,19 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
       const groups = [];
       const own = drafts();
       if (own.length) groups.push(el('optgroup', {label: 'Your articles'}, ...own.map(([id, article]) => new Option(`${articleTitle(article)} · ${article.status === 'ready' ? 'ready' : 'draft'}`, `article:${id}`))));
-      groups.push(el('optgroup', {label: 'Projects'}, ...DATA.projects.map((project, index) => new Option(`${titleOf(project)} · ${project.portfolio}`, String(index)))));
+      // A to Z by title, the old address after it
+      // so a project renamed on the desk can still be found by its first name (Ryan, 2026-12-03: "cant find koupe in the list")
+      const label = (project) => {
+        const title = titleOf(project), slug = project.id.split('/').pop().replace(/-/g, ' ');
+        const words = slug.split(' ').filter((word) => /^[a-z]{3,}$/.test(word));
+        const missing = words.filter((word) => !title.toLowerCase().includes(word));
+        // the address only when most of its words are not in the title (a project renamed on the desk)
+        return `${title}${words.length && missing.length * 2 > words.length ? ` (${slug})` : ''} · ${project.portfolio}`;
+      };
+      // a working note in front of a title ("NEEDS WRk … ---- KOUPE …") sorts by the title after it
+      const sortKey = (text) => text.split(/\s-{3,}\s/).pop().replace(/^[^a-z0-9]+/i, '');
+      const sorted = DATA.projects.map((project, index) => ({project, index, text: label(project)})).sort((a, b) => sortKey(a.text).localeCompare(sortKey(b.text), undefined, {sensitivity: 'base'}));
+      groups.push(el('optgroup', {label: 'Projects (A–Z)'}, ...sorted.map(({index, text}) => new Option(text, String(index)))));
       $('project-picker').replaceChildren(...groups);
     }
     // an article's text as its page will show it: the tags the post text keeps, links only to web or site addresses
@@ -2056,11 +2083,52 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     });
     $('link-remove').addEventListener('click', () => { window.deskEditor.run('link', ''); closeLinkForm(); });
     $('link-url').addEventListener('keydown', (event) => { if (event.key === 'Escape') { closeLinkForm(); $('read-text').focus(); } });
+    // ---------- the live preview: the article in the site's own article page (src/lib/desk-preview.js) ----------
+    let previewOn = false, previewTimer = 0;
+    // an empty article page of the site, built from the same layout as Article.astro (image-metadata/article-preview.astro)
+    // next to the desk wherever it is served (/portfolio/image-metadata/ here, /private/portfolio/ on reddy.world)
+    const previewHref = () => new URL('article-preview/', location.origin + location.pathname.replace(/[^/]*$/, '')).pathname;
+    function fitPreview() {
+      const box = $('site-preview').querySelector('.site-preview-box'), frame = $('site-preview-frame');
+      const scale = Math.min(1, box.clientWidth / 900);
+      frame.style.transform = `scale(${scale})`;
+      frame.style.height = `${box.clientHeight / scale}px`;
+    }
+    function drawPreview() {
+      const article = openArticleRecord();
+      if (!previewOn || !window.deskPreview) return;
+      if (!article || state.article === null) { setPreview(false); return; }
+      const html = cleanHtml(editorOn() ? window.deskEditor.html() : $('read-text').innerHTML);
+      const shown = (id) => { const p = article.pictures?.[id]; return p && !p.removed ? p : null; };
+      const lead = article.hero ? shown(article.hero) : null;
+      window.deskPreview.update({title: String(article.title ?? '').trim(), summary: String(article.summary ?? '').trim(), layout: article.pageLayout,
+        eyebrow: `${DATA.kinds?.[article.kind ?? 'story']?.label ?? 'Story'} · preview, not published`, html,
+        lead: lead ? photoImg(lead, lead.alt) : null, picture: (id) => { const p = shown(id); return p ? photoImg(p, p.alt) : null; }});
+    }
+    const schedulePreview = () => { if (!previewOn) return; clearTimeout(previewTimer); previewTimer = setTimeout(drawPreview, 200); };
+    window.deskSchedulePreview = schedulePreview;
+    function setPreview(on) {
+      previewOn = Boolean(on && previewHref() && window.deskPreview && openArticleRecord());
+      $('site-preview').hidden = !previewOn;
+      document.querySelector('.stage').classList.toggle('previewing', previewOn);
+      $('toggle-preview').setAttribute('aria-pressed', String(previewOn));
+      $('toggle-preview').textContent = previewOn ? 'Hide preview' : 'Live preview';
+      if (!previewOn) return;
+      if (!$('site-preview-frame').getAttribute('src')) window.deskPreview.attach($('site-preview-frame'), previewHref());
+      fitPreview();
+      drawPreview();
+    }
+    $('toggle-preview').addEventListener('click', () => setPreview(!previewOn));
+    new ResizeObserver(() => { if (previewOn) fitPreview(); }).observe($('site-preview'));
+    // every change to the open article (its text, title, summary, pictures) shows in the preview
+    document.addEventListener('input', schedulePreview);
+    window.addEventListener('desk-render', schedulePreview);
     // the editor is a module and loads after this script: an article open by then moves into it
     document.addEventListener('desk-editor-ready', () => { shownText = {key: null, content: null}; renderReading(); });
     // the page's text back into the draft, cleaned, so a pasted page or picture never fills the account copy
     function saveText() {
       markEmpty();
+      window.deskSchedulePreview?.();
       if (!openArticleRecord()) return saveProjectText();
       const content = cleanHtml(editorOn() ? window.deskEditor.html() : $('read-text').innerHTML);
       shownText = {key: `article:${state.article}`, content};
@@ -2938,6 +3006,9 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
         <label>Search projects and articles<input id="ov-search" type="search" placeholder="Title, text or tag" autocomplete="off" /></label>
         <label>Type<select id="ov-type"><option value="all">All items</option><option value="article">Articles</option><option value="project">Projects</option></select></label>
         <label>Status<select id="ov-status"><option value="all">Any status</option><option value="draft">Draft</option><option value="ready">Ready to publish</option><option value="published">Published articles</option><option value="todo">Projects to review</option><option value="reviewed">Reviewed projects</option><option value="no-text">No body text</option></select></label>
+        <label>Kind<select id="ov-kind"><option value="all">Any kind</option><option value="archive-project">Archive project</option></select></label>
+        <label>Category<select id="ov-category"><option value="all">Any category</option></select></label>
+        <label>Pictures<select id="ov-pictures"><option value="all">With or without</option><option value="none">No pictures yet</option><option value="some">Has pictures</option></select></label>
         <button id="ov-new" class="primary" type="button">New item</button>
       </div>
       <p id="ov-results" class="ov-line" role="status"></p>
@@ -3024,5 +3095,6 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
   <script>import '../lib/desk-wall-ui.js';</script>
   <script>import '../lib/desk-piece.js';</script>
   <script>import '../lib/desk-editor.js';</script>
+  <script>import '../lib/desk-preview.js';</script>
 </body>
 </html>
