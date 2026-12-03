@@ -11,7 +11,22 @@ const tidyCategory = (name) => { const text = plain(name); const word = text ===
 const categoriesOf = (names) => [...new Map(names.map(tidyCategory).filter(name => name && !NO_CATEGORY.test(name)).map(name => [name.toLowerCase(), name])).values()];
 // what "Kind" filters on: an article's kind (story, interview…), or "project" for an archive project
 export const PROJECT_KIND = 'archive-project';
+// the wall's key for a project (the desk's setPiece and the wall organiser use the same)
+export const wallKey = (projectId) => `p-${String(projectId).split('/').slice(1).join('/')}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const same = (a, b) => plain(a) === plain(b);
+// a desk edit the site does not have yet: a title, summary, text or keywords Ryan saved that differ from the published
+// data (Publish changes puts them live, and the data then matches again)
+export function projectChanged(project, record = {}) {
+  if (record.title !== undefined && !same(record.title, project.title)) return true;
+  if (record.summary !== undefined && !same(record.summary, project.summary)) return true;
+  // the words and the places of pictures, not the markup around them (the desk and the import write it slightly differently)
+  const text = html => plain(html) + '|' + [...String(html ?? '').matchAll(/data-(?:media|picture|video)="([^"]+)"/g)].map(m => m[1]).join(',');
+  if (record.content !== undefined && text(record.content) !== text(project.content)) return true;
+  const words = value => list(value).map(word => plain(word).toLowerCase()).sort().join(',');
+  return record.tags !== undefined && words(record.tags) !== words(project.keywords ?? []);
+}
 export function allDeskItems(data, state) {
+  const wall = {...(data.wall ?? {}), ...(state.wall ?? {})};
   const projects = (data.projects ?? []).map((project,index) => {
     const record = state.projects?.[project.id] ?? {};
     const content = record.content ?? project.content ?? '';
@@ -21,6 +36,7 @@ export function allDeskItems(data, state) {
     return {type:'project',id:project.id,index,title,href:project.href,editable:true,kind:PROJECT_KIND,
       categories:categoriesOf([project.portfolio,...(project.wordpress?.categories ?? [])]),
       status:(record.reviewed ?? project.done) ? 'reviewed' : 'todo',hasText:Boolean(plain(content)),hasPictures:pictures>0,
+      changed:projectChanged(project, record),hidden:wall[wallKey(project.id)]?.hidden === true,
       detail:project.portfolio ?? '',
       search:searchText([title,project.title,slugWords(project.id),record.summary ?? project.summary,content,record.tags ?? project.keywords,project.portfolio,
         project.wordpress?.categories ?? [],project.wordpress?.tags ?? [],project.kinds ?? [],(project.images ?? []).map(i => [i.alt,i.keywords ?? []])])};
@@ -50,7 +66,7 @@ export const deskCategories = items => [...new Map(items.flatMap(item => item.ca
 export function findDeskItems(items,{query='',type='all',status='all',kind='all',category='all',pictures='all'}={}) {
   const words = plain(query).toLocaleLowerCase().split(/\s+/).filter(Boolean);
   return items.filter(item => (type==='all'||item.type===type)
-    && (status==='all'||(status==='no-text'?!item.hasText:item.status===status))
+    && (status==='all'||(status==='no-text'?!item.hasText:status==='changed'?item.changed:status==='hidden'?item.hidden:item.status===status))
     && (kind==='all'||item.kind===kind)
     && (category==='all'||(item.categories ?? []).some(name => name.toLowerCase()===category.toLowerCase()))
     && (pictures==='all'||(pictures==='none'?!item.hasPictures:item.hasPictures))
