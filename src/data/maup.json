@@ -409,20 +409,21 @@
       "featured": {
         "id": "43",
         "url": "/portfolio/images/maup/2016/04/schermafbeelding-2016-04-07-om-7-25-31-am.png",
-        "alt": "",
+        "alt": "3D model of a lounge chair with a curved seat and back on a cantilevered frame",
         "caption": "",
         "width": 651,
         "height": 543,
-        "wp_url": "https://mbdekleermaeker.wordpress.com/wp-content/uploads/2016/04/schermafbeelding-2016-04-07-om-7-25-31-am.png"
+        "wp_url": "https://mbdekleermaeker.wordpress.com/wp-content/uploads/2016/04/schermafbeelding-2016-04-07-om-7-25-31-am.png",
+        "description": "3D model of a lounge chair with a curved seat and back on a cantilevered frame"
       },
       "media": [
         {
           "id": "43",
           "url": "/portfolio/images/maup/2016/04/schermafbeelding-2016-04-07-om-7-25-31-am.png",
           "title": "schermafbeelding-2016-04-07-om-7-25-31-am",
-          "alt": "",
+          "alt": "3D model of a lounge chair with a curved seat and back on a cantilevered frame",
           "caption": "",
-          "description": "",
+          "description": "3D model of a lounge chair with a curved seat and back on a cantilevered frame",
           "width": 651,
           "height": 543,
           "type": "image",
