@@ -11,7 +11,8 @@ import {publicationSnapshot,restoredState} from './desk-history.js';
 // The page's own script (src/pages/image-metadata.astro) exposes window.imageDesk and calls
 // window.deskSync.stamp / .saved from its save(); everything else lives here.
 import { stamp, snapshotOf, mergeStates, sameWork, summarize, applyExport } from './desk-store.js';
-import {allDeskItems,findDeskItems,deskCategories} from './desk-items.js';
+import {allDeskItems,findDeskItems,deskCategories,wallKey} from './desk-items.js';
+import {pendingEntries,pendingItems,autoPublishAt,lastPublish} from './desk-pending.js';
 
 const desk = window.imageDesk;
 const $ = (id) => document.getElementById(id);
@@ -89,6 +90,11 @@ async function saveNow() {
 const RUN_PAGE = 'https://github.com/Ryan-Reddy/portfolio.reddy.world/actions/workflows/desk-to-site.yml';
 const DESK_PRS = 'https://github.com/Ryan-Reddy/portfolio.reddy.world/pulls?q=is%3Apr+is%3Aopen+head%3Adesk%2F';
 async function send() {
+  const result = await sendOnce();
+  if (result.kind === 'sent') { lastSentAt = Date.now(); refreshSent(); watchPublish(); }
+  return result;
+}
+async function sendOnce() {
   if (!cloud || !user) return { kind: 'signin' };
   await saveNow();
   if (status.kind !== 'saved') return { kind: 'unsaved', line: document.querySelector('[data-desk-saved]')?.textContent ?? '' };
@@ -127,7 +133,7 @@ async function picture(path) {
 
 window.deskSync = {
   stamp: (state) => stamp(state, snap, Date.now(), existing),
-  saved: () => { renderOverview(); push(); },
+  saved: () => { renderOverview(); push(); noteChange(); },
   // Load export: replaces the loaded projects' records (the page then calls save(), which writes through)
   load: (state, loaded) => applyExport(state, loaded, Date.now()),
   send,
@@ -275,7 +281,9 @@ import('./desk-cloud.js').then((module) => {
     unwatch = null;
     user = signedIn;
     first = true;
-    if (!user) { owner(false); return show({ kind: 'local' }); }
+    if (!user) { owner(false); lastSent = null; renderPending(); return show({ kind: 'local' }); }
+    refreshSent();
+    watchPublish();
     show({ kind: 'checking' });
     remoteCopy = null;
     unwatch = cloud.watchRemote((remote, updated) => {
@@ -323,3 +331,133 @@ $('save-desk').addEventListener('click',async()=>{
  catch(error){button.textContent='Save failed';show({kind:'error',message:error.message});}
  finally {button.disabled=false;setTimeout(()=>{button.textContent='Save';},2500);}
 });
+
+// ---------- publishing by itself (Ryan, 2026-12-03: "i am worried i will forget saving and publishing etc.. rather
+// automise it as much as possible") ----------
+// The desk saves every change by itself (push, above). What it holds that the last publish didn't send is
+// "waiting" (src/lib/desk-pending.js); ten minutes after the last change that leaves something waiting, the desk
+// presses Publish changes itself, the same send() as the button. That goes live only when the site's checks pass
+// (desk-to-site.yml, desk-auto-publish.yml); a publish that is stopped says why, here and on its PR. Publish
+// changes stays as the "now" button, and the switch in the dialog turns the automatic one off (per browser).
+const AUTO_KEY = 'desk-auto-publish';
+const AUTO_DELAY = 10 * 60 * 1000;
+const autoOn = () => { try { return localStorage.getItem(AUTO_KEY) !== 'off'; } catch { return true; } };
+let lastSent = null; // the version Publish changes last sent, or the site's data when nothing was sent yet
+let lastSentAt = 0;
+let lastChange = 0;
+let lastSignature = '';
+let autoTimer = 0;
+let published = null; // the newest desk PR on GitHub: live, checking, blocked (why), closed
+let sending = false;
+let nextAt = null; // when the automatic publish goes, or null
+const clock = (ms) => new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+const dataOnly = () => publicationSnapshot({ state: { projects: {}, images: {}, articles: {}, wall: {} }, DATA: desk.DATA });
+async function refreshSent() {
+  if (!cloud || !user) return;
+  try { const [latest] = await cloud.versions(); lastSent = latest?.state ?? dataOnly(); lastSentAt = latest?.at ?? lastSentAt; }
+  catch { lastSent = dataOnly(); }
+  lastSignature = '';
+  noteChange(false);
+}
+function waiting() {
+  if (!lastSent) return null;
+  const now = publicationSnapshot(desk);
+  const projects = desk.DATA.projects.map((p) => ({ id: p.id, title: String(desk.state.projects?.[p.id]?.title ?? '').trim() || p.title }));
+  return pendingItems(pendingEntries(now, lastSent), { projects, articles: now.articles, wallKey });
+}
+// a save that changed what is waiting restarts the ten minutes; moving around the desk does not
+function noteChange(changed = true) {
+  const items = waiting();
+  const signature = JSON.stringify(items ?? null);
+  if (changed && signature !== lastSignature && items?.length) lastChange = Date.now();
+  lastSignature = signature;
+  clearTimeout(autoTimer);
+  const at = autoPublishAt({ pending: items?.length ?? 0, lastChange, delay: AUTO_DELAY, enabled: autoOn() && Boolean(cloud && user) });
+  nextAt = at;
+  if (at) autoTimer = setTimeout(autoSend, Math.max(1000, at - Date.now()));
+  renderPending(items, at);
+}
+async function autoSend() {
+  if (sending || !autoOn() || !(waiting()?.length)) return;
+  sending = true;
+  try {
+    const result = await send();
+    try { localStorage.setItem('desk-last-auto-send', JSON.stringify({ at: Date.now(), kind: result.kind, message: result.message ?? '' })); } catch {}
+    if (result.kind !== 'sent') { lastChange = Date.now(); noteChange(false); } // try again ten minutes on
+  } finally { sending = false; }
+}
+// the last publish, as GitHub has it (this repo is public): checked again every two minutes while it runs
+const REPO_API = 'https://api.github.com/repos/Ryan-Reddy/portfolio.reddy.world';
+let publishTimer = 0;
+async function watchPublish() {
+  clearTimeout(publishTimer);
+  try {
+    const prs = await (await fetch(`${REPO_API}/pulls?state=all&sort=created&direction=desc&per_page=20`)).json();
+    const pr = Array.isArray(prs) ? prs.find((p) => p.title === 'Your desk changes' && String(p.head?.ref ?? '').startsWith('desk/')) : null;
+    let comments = [], checks = [];
+    if (pr?.state === 'open') {
+      comments = await (await fetch(`${REPO_API}/issues/${pr.number}/comments?per_page=100`)).json().catch(() => []);
+      checks = (await (await fetch(`${REPO_API}/commits/${pr.head.sha}/check-runs?per_page=100`)).json().catch(() => ({}))).check_runs ?? [];
+    }
+    published = lastPublish(pr ? [pr] : [], Array.isArray(comments) ? comments : [], checks);
+  } catch { /* GitHub unreachable: the line just leaves the last publish out */ }
+  renderPending();
+  if (published?.state === 'checking' || (lastSentAt && Date.now() - lastSentAt < 30 * 60 * 1000 && published?.state !== 'live'))
+    publishTimer = setTimeout(watchPublish, 2 * 60 * 1000);
+}
+// the line under the save status, and the dialog it opens
+const pendingButton = document.createElement('button');
+pendingButton.type = 'button';
+pendingButton.className = 'pending-line';
+pendingButton.hidden = true;
+document.querySelector('.top .saved')?.after(pendingButton);
+const pendingDialog = document.createElement('dialog');
+pendingDialog.setAttribute('aria-labelledby', 'pending-title');
+document.body.append(pendingDialog);
+const lastLine = () => !published ? '' : {
+  live: `Last publish went live at ${clock(published.at)}.`,
+  checking: 'Last publish is being checked; it goes live when the checks pass.',
+  blocked: `Last publish was stopped: ${published.why}.`,
+  closed: `Last publish was closed without going live (${clock(published.at)}).`,
+}[published.state];
+function renderPending(items = waiting(), at = nextAt) {
+  const signedIn = Boolean(cloud && user);
+  pendingButton.hidden = !signedIn;
+  if (!signedIn) return;
+  const n = items?.length ?? 0;
+  const state = published?.state === 'blocked' ? ' · last publish stopped' : published?.state === 'checking' ? ' · publishing…' : '';
+  pendingButton.textContent = items === null ? 'Checking what is published…'
+    : n ? `${n} change${n === 1 ? '' : 's'} not published${at ? ` · publishes by itself at ${clock(at)}` : autoOn() ? '' : ' · automatic publishing off'}${state}`
+    : `Everything saved is published${state}`;
+  pendingButton.dataset.state = published?.state === 'blocked' ? 'blocked' : n ? 'waiting' : 'done';
+  if (pendingDialog.open) fillPendingDialog(items, at);
+}
+function fillPendingDialog(items = waiting(), at = nextAt) {
+  const make = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids); return node; };
+  const n = items?.length ?? 0;
+  const list = make('ul', { className: 'pending-list' }, ...(items ?? []).map((item) => make('li', {}, `${item.title} `, make('small', {}, item.type === 'article' ? 'article' : item.type === 'project' ? 'project' : ''))));
+  const toggle = make('input', { type: 'checkbox', checked: autoOn() });
+  toggle.addEventListener('change', () => { try { localStorage.setItem(AUTO_KEY, toggle.checked ? 'on' : 'off'); } catch {} noteChange(false); });
+  const result = lastLine();
+  pendingDialog.replaceChildren(
+    make('h2', { id: 'pending-title' }, n ? `${n} change${n === 1 ? '' : 's'} not published yet` : 'Everything saved is published'),
+    make('p', {}, 'Your changes save by themselves. Publishing sends every change saved on the desk at once, not only the item that is open. It goes live only when the site\'s checks pass.'),
+    ...(n ? [list] : []),
+    make('label', { className: 'pending-auto' }, toggle, ' Publish by itself 10 minutes after my last change'),
+    ...(at ? [make('p', { className: 'hint' }, `Next automatic publish: ${clock(at)}.`)] : []),
+    ...(result ? [make('p', {}, result, ' ', ...(published?.url ? [make('a', { href: published.url, target: '_blank', rel: 'noreferrer' }, 'Details on GitHub ↗')] : []))] : []),
+    make('div', { className: 'pending-actions' },
+      Object.assign(make('button', { type: 'button', className: 'primary', disabled: !n }, 'Publish now'), { onclick: () => { pendingDialog.close(); document.getElementById('send')?.click(); } }),
+      Object.assign(make('button', { type: 'button' }, 'Close'), { onclick: () => pendingDialog.close() })),
+  );
+}
+pendingButton.addEventListener('click', () => { fillPendingDialog(); pendingDialog.showModal(); watchPublish(); });
+// the button says what it sends
+const sendButton = document.getElementById('send');
+if (sendButton) sendButton.title = 'Sends every change saved on the desk, not only the item open now. Goes live when the site\'s checks pass.';
+const pendingStyle = document.createElement('style');
+pendingStyle.textContent = `.pending-line{all:unset;cursor:pointer;font-size:.72rem;color:var(--muted);text-decoration:underline dotted;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pending-line[data-state=waiting]{color:var(--gold)}.pending-line[data-state=blocked]{color:#e07a5f}.pending-line:focus-visible{outline:2px solid var(--gold)}
+.pending-list{max-height:40vh;overflow:auto;padding-left:1.2rem}.pending-list small{color:var(--muted)}dialog .pending-auto{display:flex;gap:.5rem;align-items:center;justify-content:flex-start;font-weight:400}dialog .pending-auto input{width:auto;min-height:0;flex:0 0 auto;margin:0}
+.pending-actions{display:flex;gap:.5rem;margin-top:1rem}`;
+document.head.append(pendingStyle);
