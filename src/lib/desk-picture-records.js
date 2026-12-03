@@ -35,9 +35,10 @@ export function putPicture(pictures = {}, id, {path, name, hash}, now = Date.now
 
 /**
  * Photos stored more than once: {extra id: id kept}. `hashes` gives a hash for pictures stored without one.
- * Kept: the copy the text shows, else one with a description, else the first uploaded (ids start with the time).
+ * Kept: the copy the text shows, else one with a description (its alt, or `described(id)`: the desk's own
+ * description of it), else the first uploaded (ids start with the time).
  */
-export function duplicateCopies(pictures = {}, hashes = {}, content = '') {
+export function duplicateCopies(pictures = {}, hashes = {}, content = '', described = () => false) {
   const placed = new Set([...String(content ?? '').matchAll(/data-picture="([a-z0-9]+)"/gi)].map((match) => match[1]));
   const groups = new Map();
   for (const [id, picture] of live(pictures)) {
@@ -46,7 +47,7 @@ export function duplicateCopies(pictures = {}, hashes = {}, content = '') {
     if (!groups.has(hash)) groups.set(hash, []);
     groups.get(hash).push(id);
   }
-  const rank = (id) => (placed.has(id) ? 0 : 2) + (String(pictures[id].alt ?? '').trim() ? 0 : 1);
+  const rank = (id) => (placed.has(id) ? 0 : 2) + (String(pictures[id].alt ?? '').trim() || described(id) ? 0 : 1);
   const keepOf = {};
   for (const ids of groups.values()) {
     if (ids.length < 2) continue;
@@ -59,8 +60,12 @@ export function duplicateCopies(pictures = {}, hashes = {}, content = '') {
 /**
  * The desk state with a project's extra copies removed (`keepOf` from duplicateCopies). Every copy kept
  * gets its hash, so later uploads of it update it. A photo the text would then show twice keeps its first place.
+ * `baseContent` is the text the desk shows when the project has none of its own (the site's): when it places a
+ * copy being removed, the rewritten text is saved on the project.
+ * The descriptions, tags and credits (state.images) move field by field: what the kept copy has, also an emptied
+ * field, stays; what only a removed copy has moves over.
  */
-export function removeCopies(state, projectId, keepOf, hashes = {}) {
+export function removeCopies(state, projectId, keepOf, hashes = {}, baseContent) {
   const record = state.projects?.[projectId];
   if (!record || !Object.keys(keepOf).length) return state;
   const pictures = {...record.pictures};
@@ -70,18 +75,24 @@ export function removeCopies(state, projectId, keepOf, hashes = {}) {
     const kept = pictures[keep], extra = pictures[id];
     pictures[keep] = {...kept, hash: kept.hash ?? hashes[keep] ?? extra.hash ?? hashes[id], alt: String(kept.alt ?? '').trim() ? kept.alt : (extra.alt ?? kept.alt ?? '')};
     pictures[id] = {...extra, removed: true, copyOf: keep};
-    if (images[keyOf(id)] && !images[keyOf(keep)]) images[keyOf(keep)] = images[keyOf(id)];
+    const from = images[keyOf(id)];
+    if (from) {
+      const to = {...images[keyOf(keep)]};
+      for (const [field, value] of Object.entries(from)) if (!(field in to)) to[field] = value;
+      images[keyOf(keep)] = to;
+    }
   }
   const merged = new Set([...Object.keys(keepOf), ...Object.values(keepOf)]);
   const seen = new Set();
-  const content = record.content == null ? record.content : String(record.content).replace(/<figure\s+data-picture="([a-z0-9]+)"\s*>\s*<\/figure>/gi, (figure, id) => {
+  const text = record.content ?? baseContent;
+  const content = text == null ? text : String(text).replace(/<figure\s+data-picture="([a-z0-9]+)"\s*>\s*<\/figure>/gi, (figure, id) => {
     const to = keepOf[id] ?? id;
     if (merged.has(to) && seen.has(to)) return '';
     seen.add(to);
     return `<figure data-picture="${to}"></figure>`;
   });
   const urlOf = Object.fromEntries(Object.entries(keepOf).map(([id, keep]) => [projectPictureUrl(projectId, id), projectPictureUrl(projectId, keep)]));
-  const next = {...record, pictures, ...(record.content == null ? {} : {content})};
+  const next = {...record, pictures, ...(record.content != null || (text != null && content !== String(text)) ? {content} : {})};
   if (urlOf[record.hero]) next.hero = urlOf[record.hero];
   return {...state, images, projects: {...state.projects, [projectId]: next}};
 }

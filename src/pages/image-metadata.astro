@@ -2509,11 +2509,34 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     const hashOfPath = new Map();
     const photoHash = (picture) => {
       if (picture.hash) return Promise.resolve(picture.hash);
+      // a photo the account cannot give yet (not signed in) is tried again on a later look
       if (!hashOfPath.has(picture.path)) hashOfPath.set(picture.path, (async () => {
         const src = photoUrls.get(picture.path) ?? await window.deskSync?.picture?.(picture.path);
         return src ? pictureHash(await (await fetch(src)).blob()) : null;
-      })().catch(() => null));
+      })().catch(() => null).then((hash) => { if (!hash) hashOfPath.delete(picture.path); return hash; }));
       return hashOfPath.get(picture.path);
+    };
+    // Photos uploaded before the desk kept hashes get theirs, so a new upload of one finds it
+    async function withHashes(destination) {
+      const record = () => (destination.project ? state.projects[destination.project] : state.articles[destination.article]);
+      const missing = Object.entries(record()?.pictures ?? {}).filter(([, picture]) => picture && !picture.removed && !picture.hash && picture.path);
+      if (!missing.length) return;
+      const found = await Promise.all(missing.map(async ([id, picture]) => [id, await photoHash(picture)]));
+      const now = record();
+      if (!now) return;
+      const pictures = {...now.pictures};
+      let changed = false;
+      for (const [id, hash] of found) if (hash && pictures[id] && !pictures[id].hash) { pictures[id] = {...pictures[id], hash}; changed = true; }
+      if (!changed) return;
+      if (destination.project) state.projects[destination.project] = {...now, pictures};
+      else state.articles[destination.article] = {...now, pictures};
+      save();
+    }
+    // what the desk shows as a project's text: its own, else the site's
+    const shownProjectText = (projectId) => state.projects[projectId]?.content ?? DATA.projects.find((project) => project.id === projectId)?.content;
+    const describedOn = (projectId) => (id) => {
+      const own = state.images[projectId + '::/portfolio/images/project-uploads/' + projectId + '/' + id + '.webp'];
+      return Boolean(String(own?.description ?? '').trim());
     };
     let copies = {project: null, keepOf: {}, hashes: {}}, copiesChecking = null;
     async function checkCopies() {
@@ -2529,7 +2552,9 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
       if (pictures.length < 2) return;
       const hashes = Object.fromEntries(await Promise.all(pictures.map(async ([id, picture]) => [id, await photoHash(picture)])));
       if (copiesChecking !== key) return;
-      const keepOf = duplicateCopies(record.pictures, hashes, record.content);
+      // a photo not read yet (the account not ready): look again on the next render
+      if (Object.values(hashes).some((hash) => !hash)) copiesChecking = null;
+      const keepOf = duplicateCopies(record.pictures, hashes, shownProjectText(projectId), describedOn(projectId));
       const extra = Object.keys(keepOf).length;
       copies = {project: projectId, keepOf, hashes};
       button.hidden = !extra;
@@ -2543,7 +2568,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
       if (!project || !extra || openArticleRecord() || current().project.id !== project) return;
       const kept = new Set(Object.values(keepOf)).size;
       if (!window.confirm(`${kept} photos on this page are stored more than once. Keep one of each and remove the ${extra} extra copies? Removed copies stay in your account and can be restored from an earlier version.`)) return;
-      const next = removeCopies(state, project, keepOf, hashes);
+      const next = removeCopies(state, project, keepOf, hashes, shownProjectText(project));
       state.projects = next.projects;
       state.images = next.images;
       save();
@@ -2568,6 +2593,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
           if (!window.deskSync?.upload) throw new Error('the desk is still starting');
           // one photo, one record: a photo already on this page is not uploaded again (desk-picture-records.js)
           const hash = await pictureHash(file).catch(() => null);
+          if (hash) await withHashes(destination);
           const picturesNow = () => (destination.project ? state.projects[destination.project] : state.articles[destination.article])?.pictures;
           const known = findPicture(picturesNow(), hash);
           const {path, name} = known ? {...picturesNow()[known], name: file.name} : await uploadOnce(destination, hash, file);

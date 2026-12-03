@@ -61,3 +61,20 @@ test('photos stored three times keep one copy; the text and lead point to it', (
   // nothing to remove: the state is left as it was
   assert.equal(removeCopies(state, id, {}), state);
 });
+
+test('cleanup keeps every description, and fixes the site\'s text when the project has none of its own', () => {
+  const id = 'rrproductions/lovenest';
+  const key = (pid) => `${id}::/portfolio/images/project-uploads/${id}/${pid}.webp`;
+  const pictures = { pa1: { path: 'a1', alt: '' }, pa2: { path: 'a2', alt: '' } };
+  const hashes = { pa1: 'A', pa2: 'A' };
+  // a copy with the desk's own description is kept over an earlier blank one
+  assert.deepEqual(duplicateCopies(pictures, hashes, '', (pid) => pid === 'pa2'), { pa1: 'pa2' });
+  // fields move one by one: the kept copy's own (also an emptied one) stay, the rest come over
+  const state = { projects: { [id]: { pictures } }, images: { [key('pa1')]: { tags: ['net'], credit: '' }, [key('pa2')]: { description: 'The frame', credit: 'Ryan', tags: ['old'] } } };
+  const site = '<p>Site.</p><figure data-picture="pa2"></figure>';
+  const next = removeCopies(state, id, { pa2: 'pa1' }, hashes, site);
+  assert.deepEqual(next.images[key('pa1')], { tags: ['net'], credit: '', description: 'The frame' });
+  assert.equal(next.projects[id].content, '<p>Site.</p><figure data-picture="pa1"></figure>');
+  // the site's text without a removed copy stays the site's: no text of its own is made
+  assert.equal('content' in removeCopies(state, id, { pa2: 'pa1' }, hashes, '<p>No photos.</p>').projects[id], false);
+});
