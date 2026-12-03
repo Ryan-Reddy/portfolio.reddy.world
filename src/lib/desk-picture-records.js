@@ -24,13 +24,13 @@ export function findPicture(pictures, hash) {
  * An uploaded photo into `pictures`: a new record under `id`, or, when the same photo is already there,
  * that record updated (its name, a version one higher). Returns the pictures, the record's id and whether it is new.
  */
-export function putPicture(pictures = {}, id, {path, name, hash}, now = Date.now()) {
+export function putPicture(pictures = {}, id, {path, name, hash, phash}, now = Date.now()) {
   const same = findPicture(pictures, hash);
   if (same) {
     const old = pictures[same];
     return {id: same, added: false, pictures: {...pictures, [same]: {...old, name: name ?? old.name, version: (old.version ?? 1) + 1, updated: now}}};
   }
-  return {id, added: true, pictures: {...pictures, [id]: {path, name, alt: '', ...(hash ? {hash} : {}), version: 1}}};
+  return {id, added: true, pictures: {...pictures, [id]: {path, name, alt: '', ...(hash ? {hash} : {}), ...(phash ? {phash} : {}), version: 1}}};
 }
 
 /**
@@ -95,4 +95,60 @@ export function removeCopies(state, projectId, keepOf, hashes = {}, baseContent)
   const next = {...record, pictures, ...(record.content != null || (text != null && content !== String(text)) ? {content} : {})};
   if (urlOf[record.hero]) next.hero = urlOf[record.hero];
   return {...state, images, projects: {...state.projects, [projectId]: next}};
+}
+
+// ---------- near-duplicates: the same photo resized, re-saved or re-exported ----------
+// A difference hash (dHash): the photo as 9 x 8 greys, one bit per pair of neighbours (left brighter than
+// right). Resizing and re-compressing barely change it; a different photo differs in many bits.
+export const NEAR = 6;
+
+/** The dHash of 72 grey values (9 wide, 8 high, row by row), as 16 hex digits */
+export function differenceHash(greys) {
+  if (greys.length !== 72) throw new Error('differenceHash needs 9 x 8 grey values');
+  let bits = '';
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) bits += greys[y * 9 + x] > greys[y * 9 + x + 1] ? '1' : '0';
+  let hex = '';
+  for (let i = 0; i < 64; i += 4) hex += parseInt(bits.slice(i, i + 4), 2).toString(16);
+  return hex;
+}
+
+/** How many of the 64 bits two hashes differ in */
+export function hashDistance(a, b) {
+  let distance = 0;
+  for (let i = 0; i < 16; i++) {
+    let x = parseInt(a[i], 16) ^ parseInt(b[i], 16);
+    while (x) { distance += x & 1; x >>= 1; }
+  }
+  return distance;
+}
+
+/** The live picture that looks like this one ({id, distance}, the closest), or null */
+export function similarPicture(pictures, phash, near = NEAR) {
+  if (!phash) return null;
+  let best = null;
+  for (const [id, picture] of live(pictures)) {
+    if (!picture.phash) continue;
+    const distance = hashDistance(phash, picture.phash);
+    if (distance <= near && (!best || distance < best.distance)) best = {id, distance};
+  }
+  return best;
+}
+
+/** "Replace": the record keeps its id, place in the text and description; its photo is the new upload, one version up */
+export function replacePicture(pictures, id, {path, name, hash, phash}, now = Date.now()) {
+  const old = pictures[id];
+  return {...pictures, [id]: {...old, path, name: name ?? old.name, ...(hash ? {hash} : {}), ...(phash ? {phash} : {}), version: (old.version ?? 1) + 1, updated: now}};
+}
+
+/** A photo's dHash in the browser: drawn at 9 x 8, made grey */
+export async function photoDifferenceHash(blob) {
+  const bitmap = await createImageBitmap(blob);
+  const canvas = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(9, 8) : Object.assign(document.createElement('canvas'), {width: 9, height: 8});
+  const context = canvas.getContext('2d');
+  context.drawImage(bitmap, 0, 0, 9, 8);
+  bitmap.close?.();
+  const {data} = context.getImageData(0, 0, 9, 8);
+  const greys = [];
+  for (let i = 0; i < data.length; i += 4) greys.push(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+  return differenceHash(greys);
 }

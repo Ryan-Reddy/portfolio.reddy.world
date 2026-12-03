@@ -1,7 +1,7 @@
 // npm test  (node --test "scripts/**/*.test.mjs"): web copies of the pictures in published articles (scripts/desk-pictures.mjs)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readdirSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, existsSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -35,7 +35,7 @@ test('a published article\'s pictures become WebP at most 2000 px, with smaller 
     const state = { articles: { a1: article(), a2: { ...article(), status: 'draft', slug: 'draft-one' } } };
     const made = await makePictures(state, {}, originals, publicDir);
     assert.deepEqual(Object.keys(made), ['a1']);
-    assert.deepEqual(readdirSync(dir).sort(), ['pa-1200w.webp', 'pa-480w.webp', 'pa-800w.webp', 'pa-share.jpg', 'pa.webp', 'pb-480w.webp', 'pb-800w.webp', 'pb.webp']);
+    assert.deepEqual(readdirSync(dir).sort(), ['pa-1200w.webp', 'pa-480w.webp', 'pa-800w.webp', 'pa-share.jpg', 'pa.source', 'pa.webp', 'pb-480w.webp', 'pb-800w.webp', 'pb.source', 'pb.webp']);
     assert.equal(made.a1.pa.width, 2000);
     assert.equal((await sharp(path.join(dir, 'pa-share.jpg')).metadata()).width, 1200);
     assert.equal(made.a1.pb.src, '/portfolio/images/articles/street-interviews/pb.webp');
@@ -52,6 +52,13 @@ test('a published article\'s pictures become WebP at most 2000 px, with smaller 
     const fewer = { articles: { a1: article({ content: '<p>One.</p>', pictures: { pa: article().pictures.pa } }) } };
     await makePictures(fewer, {}, originals, publicDir);
     assert.ok(!existsSync(path.join(dir, 'pb.webp')));
+    assert.ok(!existsSync(path.join(dir, 'pb.source')));
+    // a photo replaced on the desk (same id, a new original) gets new copies
+    await sharp({ create: { width: 600, height: 900, channels: 3, background: '#933' } }).jpeg().toFile(path.join(originals, 'cccccccccccccccc-front-new.jpg'));
+    const replaced = { articles: { a1: article({ content: '<p>One.</p>', pictures: { pa: { ...article().pictures.pa, path: 'desk-uploads/cccccccccccccccc-front-new.jpg' } } }) } };
+    const again = await makePictures(replaced, {}, originals, publicDir);
+    assert.equal(again.a1.pa.width, 600);
+    assert.equal(readFileSync(path.join(dir, 'pa.source'), 'utf-8').trim(), 'desk-uploads/cccccccccccccccc-front-new.jpg');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
