@@ -16,7 +16,8 @@
 
 const STAMPS = new Set(['at', 'doneAt']);
 // the kinds of entry Ryan works on; each merges entry by entry
-const KINDS = ['projects', 'images', 'articles', 'wall'];
+// library: a photo's groups and keywords, by its content hash (src/lib/desk-library.js)
+const KINDS = ['projects', 'images', 'articles', 'wall', 'library'];
 
 /** The fields Ryan typed, in a stable order, without the stamps: equal strings mean nothing changed. */
 export function contentOf(entry) {
@@ -162,6 +163,7 @@ export function mergeStates(local, remote, existing = {}) {
     // a deleted article stays as a stamped {deleted: true}, so the newer delete wins over an older copy
     articles: mergeMap(a.articles, b.articles),
     wall: mergeMap(a.wall, b.wall),
+    library: mergeMap(a.library, b.library),
     days: {...b.days, ...a.days},
     ...(position.place?{place:position.place,article:position.place.articleId??null}:{}),
     cursor: Number.isInteger(position.cursor) ? position.cursor : (a.cursor ?? b.cursor ?? 0),

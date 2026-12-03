@@ -58,8 +58,8 @@ function item(i, sizes) {
   const ratio = pic.width && pic.height ? ` style="--r: ${(pic.width / pic.height).toFixed(3)}"` : '';
   return (
     `<figure class="gallery-item"${ratio}>` +
-    `<button type="button" class="gallery-thumb" data-index="${slide++}" data-full="${esc(m.url)}" aria-label="Enlarge: ${esc(alt)}">` +
-    `<img src="${esc(pic.src)}"${set}${dims} alt="${esc(alt)}" loading="lazy" decoding="async"></button>` +
+    `<button type="button" class="gallery-thumb" data-index="${slide++}" data-full="${esc(m.full ?? m.url)}" aria-label="Enlarge: ${esc(alt)}">` +
+    `<img src="${esc(pic.src)}"${set}${dims} alt="${esc(alt)}"${m.title ? ` title="${esc(m.title)}"` : ''} loading="lazy" decoding="async"></button>` +
     captionHtml(m) +
     `</figure>`
   );
@@ -99,8 +99,8 @@ const shareImage = featured && { url: absUrl(featured.url), width: featured.widt
 const words = body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const imageObject = (m, i) => credited(m, {
   '@type': 'ImageObject',
-  contentUrl: absUrl(m.url),
-  url: absUrl(m.url),
+  contentUrl: absUrl(m.full ?? m.url),
+  url: absUrl(m.full ?? m.url),
   width: m.width || undefined,
   height: m.height || undefined,
   caption: m.alt || m.caption ? `${m.alt || m.caption} — ${name}, ${context}` : `${name}, photo ${i + 1} — ${context}`,

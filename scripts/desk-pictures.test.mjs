@@ -1,7 +1,7 @@
 // npm test  (node --test "scripts/**/*.test.mjs"): web copies of the pictures in published articles (scripts/desk-pictures.mjs)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readdirSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, existsSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -35,16 +35,19 @@ test('a published article\'s pictures become WebP at most 2000 px, with smaller 
     const state = { articles: { a1: article(), a2: { ...article(), status: 'draft', slug: 'draft-one' } } };
     const made = await makePictures(state, {}, originals, publicDir);
     assert.deepEqual(Object.keys(made), ['a1']);
-    assert.deepEqual(readdirSync(dir).sort(), ['pa-1200w.webp', 'pa-480w.webp', 'pa-800w.webp', 'pa-share.jpg', 'pa.webp', 'pb-480w.webp', 'pb-800w.webp', 'pb.webp']);
+    // each copy under the photo's id (old addresses) and under a readable name, made from what it shows
+    assert.deepEqual(readdirSync(dir).sort(), ['a-street-corner-in-utrecht-1200w.webp', 'a-street-corner-in-utrecht-480w.webp', 'a-street-corner-in-utrecht-800w.webp', 'a-street-corner-in-utrecht.webp', 'pa-1200w.webp', 'pa-480w.webp', 'pa-800w.webp', 'pa-share.jpg', 'pa.source', 'pa.webp', 'pb-480w.webp', 'pb-800w.webp', 'pb.source', 'pb.webp', 'someone-answering-laughing-480w.webp', 'someone-answering-laughing-800w.webp', 'someone-answering-laughing.webp']);
+    assert.deepEqual(readFileSync(path.join(dir, 'pa.webp')), readFileSync(path.join(dir, 'a-street-corner-in-utrecht.webp')));
     assert.equal(made.a1.pa.width, 2000);
     assert.equal((await sharp(path.join(dir, 'pa-share.jpg')).metadata()).width, 1200);
-    assert.equal(made.a1.pb.src, '/portfolio/images/articles/street-interviews/pb.webp');
+    assert.equal(made.a1.pb.src, '/portfolio/images/articles/street-interviews/someone-answering-laughing.webp');
+    assert.equal(made.a1.pb.full, '/portfolio/images/articles/street-interviews/someone-answering-laughing.webp');
     // the article file: the lead across the top, the one in the text as the picture itself
     const { write } = articleFiles(state, {}, { photos: made });
     const text = write[0].text;
     const front = yaml.load(text.split(/^---\s*$/m)[1]);
-    assert.deepEqual(front.hero, { file: 'pa.webp', alt: 'A street corner in Utrecht', share: 'pa-share.jpg' });
-    assert.match(text, /<figure class="article-figure"><img src="\/portfolio\/images\/articles\/street-interviews\/pb\.webp" srcset="[^"]+" sizes="[^"]+" width="900" height="600" alt="Someone answering, laughing"/);
+    assert.deepEqual(front.hero, { file: 'a-street-corner-in-utrecht.webp', alt: 'A street corner in Utrecht', share: 'pa-share.jpg' });
+    assert.match(text, /<figure class="article-figure"><img src="\/portfolio\/images\/articles\/street-interviews\/someone-answering-laughing\.webp" srcset="[^"]+" sizes="[^"]+" width="900" height="600" alt="Someone answering, laughing"/);
     // sending again changes nothing; a picture taken out of the article leaves the folder
     const before = readdirSync(dir).length;
     await makePictures(state, {}, originals, publicDir);
@@ -52,6 +55,14 @@ test('a published article\'s pictures become WebP at most 2000 px, with smaller 
     const fewer = { articles: { a1: article({ content: '<p>One.</p>', pictures: { pa: article().pictures.pa } }) } };
     await makePictures(fewer, {}, originals, publicDir);
     assert.ok(!existsSync(path.join(dir, 'pb.webp')));
+    assert.ok(!existsSync(path.join(dir, 'someone-answering-laughing.webp')));
+    assert.ok(!existsSync(path.join(dir, 'pb.source')));
+    // a photo replaced on the desk (same id, a new original) gets new copies
+    await sharp({ create: { width: 600, height: 900, channels: 3, background: '#933' } }).jpeg().toFile(path.join(originals, 'cccccccccccccccc-front-new.jpg'));
+    const replaced = { articles: { a1: article({ content: '<p>One.</p>', pictures: { pa: { ...article().pictures.pa, path: 'desk-uploads/cccccccccccccccc-front-new.jpg' } } }) } };
+    const again = await makePictures(replaced, {}, originals, publicDir);
+    assert.equal(again.a1.pa.width, 600);
+    assert.equal(readFileSync(path.join(dir, 'pa.source'), 'utf-8').trim(), 'desk-uploads/cccccccccccccccc-front-new.jpg');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -85,7 +96,8 @@ test('new project pictures use the existing private-original image processor and
  try{
   const made=await makePictures({projects:{'rmaekers/one':{pictures:{pabc:{path:'desk-uploads/aaaaaaaaaaaaaaaa-front.jpg',name:'front.jpg'}}}}},{},originals,publicDir);
   assert.equal(made.projects['rmaekers/one'].pabc.width,2000);
-  assert.match(made.projects['rmaekers/one'].pabc.src,/project-uploads\/rmaekers\/one\/pabc/);
+  // a camera-less file name ("front.jpg") names it when nothing else does
+  assert.match(made.projects['rmaekers/one'].pabc.src,/project-uploads\/rmaekers\/one\/front-1200w\.webp/);
   assert.ok(existsSync(path.join(publicDir,'images','project-uploads','rmaekers','one','pabc.webp')));
   const again=await makePictures({projects:{'rmaekers/one':{pictures:{pabc:{path:'desk-uploads/aaaaaaaaaaaaaaaa-front.jpg',name:'front.jpg'}}}}},{},originals,publicDir);
   assert.deepEqual(again,made);
