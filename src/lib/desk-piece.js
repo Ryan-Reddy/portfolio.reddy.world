@@ -126,7 +126,7 @@ function render() {
   ideaBox.hidden=true;
   $('page-source').hidden=!project;
   const choice=(body,text,field)=>{body.replaceChildren();if(!text){body.append(make('p','No original value.'));return;}body.append(make('p',text));const button=make('button',field==='title'?'Use original title':field==='summary'?'Use original summary':'Add these tags');button.type='button';button.addEventListener('click',()=>desk.setPiece(field,field==='tags'?pieceTags([...(desk.piece().tags ?? '').split(','),...text.split(',')]).join(', '):text));body.append(button);};
-  if(project){choice(summarySource.body,project.wordpress.excerpt,'summary');choice(titleSource.body,project.title,'title');choice(tagsSource.body,[...project.wordpress.categories,...project.wordpress.tags].join(', '),'tags');}
+  if(project){choice(summarySource.body,project.wordpress.excerpt,'summary');choice(titleSource.body,project.originalTitle ?? project.title,'title');choice(tagsSource.body,[...project.wordpress.categories,...project.wordpress.tags].join(', '),'tags');}
   pictureSource.box.hidden=!selected || !(selected.wordpress?.caption || selected.wordpress?.alt);
   if(selected){const description=selected.wordpress?.caption || selected.wordpress?.alt || '';pictureSource.body.replaceChildren(make('p',description));if(description){const use=make('button','Use as description');use.type='button';use.onclick=()=>{$('description').value=description;$('description').dispatchEvent(new Event('input',{bubbles:true}));};pictureSource.body.append(use);}}
 
