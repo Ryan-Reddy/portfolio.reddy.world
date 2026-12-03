@@ -309,7 +309,8 @@ test('the desk: a piece of the site\'s text Ryan didn\'t change stays as the sit
   // the address on its own line is still a player, the mail link and the heading's class stay
   assert.match(page, /player\.vimeo\.com\/video\/123/);
   assert.match(page, /<a href="mailto:a@example\.com">us<\/a>/);
-  assert.match(page, /<h3 class="pre-header">/);
+  // (its text keeps the h3; the page shows it as h2, the level under the page title: content.js levelHeadings)
+  assert.match(page, /<h2 class="pre-header">/);
   // sent again, nothing changes
   assert.equal(deskText(edited, text), null);
   // a changed piece is cleaned: the pasted span goes, its words stay; the other pieces stay as they are. Cleaned to
