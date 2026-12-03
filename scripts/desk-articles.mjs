@@ -13,6 +13,7 @@
 // - Running it twice gives the same files: the dates come from the draft (when it was first published, when it
 //   last changed), not from the day of the send.
 import { storyHtml, httpUrl } from '../src/lib/safe-output.js';
+import { levelHeadings } from '../src/lib/content.js';
 import { cutAt, DESCRIPTION_MIN, DESCRIPTION_MAX } from '../src/lib/snippet.js';
 import { KINDS } from '../src/lib/article-kinds.js';
 import { videoFigure } from '../src/lib/article-video.js';
@@ -137,7 +138,7 @@ export function articleFile(id, article, { software = [], photos = {} } = {}) {
   if (intro) lines.push('intro:', `  lang: ${str(clean(article.intro.lang) || article.lang || 'en')}`, `  text: ${str(intro)}`);
   if (article.related && software.includes(article.related)) lines.push(`related: ${str(article.related)}`);
   // the pictures in the text, as the pictures themselves (a marker of a picture without a copy goes)
-  const body = storyHtml(article.content).trim().replace(/<figure data-picture="([a-z0-9]+)"><\/figure>/gi, (_, pid) => {
+  const body = levelHeadings(storyHtml(article.content)).trim().replace(/<figure data-picture="([a-z0-9]+)"><\/figure>/gi, (_, pid) => {
     const copy = photos[pid];
     const picture = article.pictures?.[pid];
     if (!copy || !picture || picture.removed) return '';
