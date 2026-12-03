@@ -71,7 +71,7 @@
       "bannerVideo": "",
       "bannerFocus": "center",
       "summary": "VBX AMSTERDAM DANCE EVENT 2018 AT",
-      "edited_content": "<p>Our Lightsurface Mk1 light set at VBX, Amsterdam Dance Event 2018.</p>\n\nVBX AMSTERDAM DANCE EVENT 2018 AT\n\n<figure data-media=\"0\"></figure>"
+      "edited_content": "VBX AMSTERDAM DANCE EVENT 2018 AT\n\n<figure data-media=\"0\"></figure>"
     },
     {
       "id": "1769",
@@ -325,7 +325,7 @@
       "bannerVideo": "",
       "bannerFocus": "center",
       "summary": "Our baywatch style beach house at zeezout festival.",
-      "edited_content": "<p>We built a Baywatch-style beach guard house for Zeezout festival.</p>\n\n<figure data-media=\"0\"></figure>\n\n<figure data-media=\"1\"></figure>\n\n<figure data-media=\"2\"></figure>\n\n\n\n<figure data-media=\"3\"></figure>\n\n<figure data-media=\"4\"></figure>"
+      "edited_content": "<figure data-media=\"0\"></figure>\n\n<figure data-media=\"1\"></figure>\n\n<figure data-media=\"2\"></figure>\n\n<figure data-media=\"3\"></figure>\n\n<figure data-media=\"4\"></figure>"
     },
     {
       "id": "1726",
@@ -676,7 +676,7 @@
           "id": "2184",
           "url": "/portfolio/images/rmaekers/2018/09/37737598_881490635394957_8985423250859229184_o.jpg",
           "title": "37737598_881490635394957_8985423250859229184_o",
-          "alt": "Tropical stage Vunzige Deuntjes Festival, photo 4",
+          "alt": "Tropical stage Vunzige Deuntjes Festival, photo 4 — amsterdam, club, festivals",
           "caption": "",
           "description": "Tropical stage Vunzige Deuntjes Festival, photo 4",
           "width": 2000,
@@ -693,7 +693,7 @@
           "id": "2183",
           "url": "/portfolio/images/rmaekers/2018/09/37680005_881499142060773_2384010542122532864_o.jpg",
           "title": "37680005_881499142060773_2384010542122532864_o",
-          "alt": "Tropical stage Vunzige Deuntjes Festival, photo 5",
+          "alt": "Tropical stage Vunzige Deuntjes Festival, photo 5 — amsterdam, club, festivals",
           "caption": "",
           "description": "Tropical stage Vunzige Deuntjes Festival, photo 5",
           "width": 2000,
@@ -710,7 +710,7 @@
           "id": "2182",
           "url": "/portfolio/images/rmaekers/2018/09/37613722_881507592059928_4880832038111805440_o.jpg",
           "title": "37613722_881507592059928_4880832038111805440_o",
-          "alt": "Tropical stage Vunzige Deuntjes Festival, photo 6",
+          "alt": "Tropical stage Vunzige Deuntjes Festival, photo 6 — amsterdam, club, festivals",
           "caption": "",
           "description": "Tropical stage Vunzige Deuntjes Festival, photo 6",
           "width": 2000,
@@ -727,7 +727,7 @@
           "id": "2181",
           "url": "/portfolio/images/rmaekers/2018/09/37376164_1804058043047049_5534475869575184384_o.jpg",
           "title": "37376164_1804058043047049_5534475869575184384_o",
-          "alt": "Tropical stage Vunzige Deuntjes Festival, photo 7",
+          "alt": "Tropical stage Vunzige Deuntjes Festival, photo 7 — amsterdam, club, festivals",
           "caption": "",
           "description": "Tropical stage Vunzige Deuntjes Festival, photo 7",
           "width": 2000,
@@ -750,7 +750,7 @@
         "club",
         "festivals"
       ],
-      "edited_content": "<p>We made the Tropical stage for Vunzige Deuntjes festival. Here it is by day and by night.</p>\n\n<figure data-media=\"0\"></figure>\n\n<figure data-media=\"3\"></figure>\n\n<figure data-media=\"4\"></figure>\n\n<figure data-media=\"5\"></figure>\n\n<figure data-media=\"6\"></figure>\n\n<figure data-media=\"1\"></figure>\n\n<figure data-media=\"2\"></figure>"
+      "edited_content": "<figure data-media=\"0\"></figure>\n\n<figure data-media=\"3\"></figure>\n\n<figure data-media=\"4\"></figure>\n\n<figure data-media=\"5\"></figure>\n\n<figure data-media=\"6\"></figure>\n\n<figure data-media=\"1\"></figure>\n\n<figure data-media=\"2\"></figure>"
     },
     {
       "id": "2128",
@@ -1419,7 +1419,7 @@
       "pageLayout": "cover",
       "bannerVideo": "",
       "bannerFocus": "center",
-      "edited_content": "<p>We made the tables and benches for the terrace of Bar Carter, in walnut and brass.</p>\n\n<figure data-media=\"0\"></figure>\n\n<figure data-media=\"1\"></figure>\n\n<figure data-media=\"2\"></figure>\n\n<figure data-media=\"3\"></figure>"
+      "edited_content": "<figure data-media=\"0\"></figure>\n\n<figure data-media=\"1\"></figure>\n\n<figure data-media=\"2\"></figure>\n\n<figure data-media=\"3\"></figure>"
     },
     {
       "id": "2070",
@@ -2553,7 +2553,7 @@
       "featured": {
         "id": "1737",
         "url": "/portfolio/images/rmaekers/2018/05/30076502_1988026691448876_2927627756822855680_n.jpg",
-        "alt": "Koupe calorie-neutral ice-cream bar, photo 1 — custom signage Amsterdam, decor, creative fabrication Amsterdam",
+        "alt": "Koupe Calorie Neutrale Ijsbar, photo 1 — custom signage Amsterdam, decor, creative fabrication Amsterdam",
         "caption": "",
         "width": 1080,
         "height": 1080,
@@ -2570,16 +2570,17 @@
           "brand",
           "calorieneutral",
           "caloriefree"
-        ]
+        ],
+        "description": "Koupe Calorie Neutrale Ijsbar, photo 1 — custom signage Amsterdam, decor, creative fabrication Amsterdam"
       },
       "media": [
         {
           "id": "1737",
           "url": "/portfolio/images/rmaekers/2018/05/30076502_1988026691448876_2927627756822855680_n.jpg",
           "title": "30076502_1988026691448876_2927627756822855680_n",
-          "alt": "Koupe calorie-neutral ice-cream bar, photo 1 — custom signage Amsterdam, decor, creative fabrication Amsterdam",
+          "alt": "Koupe Calorie Neutrale Ijsbar, photo 1 — custom signage Amsterdam, decor, creative fabrication Amsterdam",
           "caption": "",
-          "description": "",
+          "description": "Koupe Calorie Neutrale Ijsbar, photo 1 — custom signage Amsterdam, decor, creative fabrication Amsterdam",
           "width": 1080,
           "height": 1080,
           "type": "image",
@@ -2674,7 +2675,7 @@
           ]
         }
       ],
-      "edited_title": "Koupe: calorie-neutral ice-cream bar",
+      "edited_title": "Koupe calorie-neutrale ijsco bar",
       "pageLayout": "cover",
       "keywords": [
         "koupe",
@@ -2692,7 +2693,8 @@
       "summary": "For Koupe, a energy-neutral (calorie) ice cream salon, a popup concept in Amsterdam, we made the signing, the concept and artwork was theirs. They wanted a sign that would light up at night and be visible in white letters of their artwork/logo.",
       "edited_content": "<figure data-media=\"0\"></figure>\n\n<p></p>\n\n<p>Our sign above the door closeup.</p>\n\n<figure data-media=\"1\"></figure>\n\n<figure data-media=\"2\"></figure>\n\n<figure data-media=\"3\"></figure>\n\n<p><br><a href=\"https://www.instagram.com/koupe_protein_ice/\">https://www.instagram.com/koupe_protein_ice/</a><br><a href=\"https://www.instagram.com/p/BhbX9RjAW02/\">https://www.instagram.com/p/BhbX9RjAW02/</a></p>",
       "bannerVideo": "",
-      "bannerFocus": "center"
+      "bannerFocus": "center",
+      "craft": "signs"
     },
     {
       "id": "1721",
@@ -4815,7 +4817,7 @@
       "pageLayout": "cover",
       "bannerVideo": "",
       "bannerFocus": "center",
-      "edited_content": "<p>Peak Mystique at Chin Chin Club, 18 November 2017. We did the lighting and decor: the Peak Mystique lightbox, smoke machines, streamers and paper lanterns.</p>\n\n<figure data-media=\"0\"></figure>\n\n \n\n<figure data-media=\"1\"></figure>\n\n \n\n<figure data-media=\"2\"></figure>\n\n  \n\n<figure data-media=\"3\"></figure>\n\n \n\n<figure data-media=\"4\"></figure>\n\n \n\n<figure data-media=\"5\"></figure>\n\n \n\n<figure data-media=\"6\"></figure>\n\n \n\n<figure data-media=\"7\"></figure>\n\n \n\n<figure data-media=\"8\"></figure>"
+      "edited_content": "<figure data-media=\"0\"></figure>\n\n<figure data-media=\"1\"></figure>\n\n<figure data-media=\"2\"></figure>\n\n<figure data-media=\"3\"></figure>\n\n<figure data-media=\"4\"></figure>\n\n<figure data-media=\"5\"></figure>\n\n<figure data-media=\"6\"></figure>\n\n<figure data-media=\"7\"></figure>\n\n<figure data-media=\"8\"></figure>"
     },
     {
       "id": "1581",
@@ -5409,7 +5411,7 @@
       "pageLayout": "cover",
       "bannerVideo": "",
       "bannerFocus": "center",
-      "edited_content": "<p>Our decor and photobooth for Cantina at the Marktkantine, the night Charlotte de Witte played, 2017.</p>\n\n<figure data-media=\"0\"></figure>\n\n \n\n<figure data-media=\"1\"></figure>\n\n \n\n<figure data-media=\"2\"></figure>\n\n \n\n<figure data-media=\"3\"></figure>\n\n \n\n<figure data-media=\"4\"></figure>\n\n \n\n<figure data-media=\"5\"></figure>\n\n \n\n<figure data-media=\"6\"></figure>\n\n \n\n<figure data-media=\"7\"></figure>\n\n \n\n<figure data-media=\"8\"></figure>\n\n \n\n<figure data-media=\"9\"></figure>\n\n \n\n<figure data-media=\"10\"></figure>\n\n \n\n<figure data-media=\"11\"></figure>\n\n \n\n<figure data-media=\"12\"></figure>\n\n \n\n<figure data-media=\"13\"></figure>\n\n \n\n<figure data-media=\"14\"></figure>\n\n \n\n<figure data-media=\"15\"></figure>\n\n \n\n<figure data-media=\"16\"></figure>\n\n \n\n<figure data-media=\"17\"></figure>"
+      "edited_content": "<figure data-media=\"0\"></figure>\n\n<figure data-media=\"1\"></figure>\n\n<figure data-media=\"2\"></figure>\n\n<figure data-media=\"3\"></figure>\n\n<figure data-media=\"4\"></figure>\n\n<figure data-media=\"5\"></figure>\n\n<figure data-media=\"6\"></figure>\n\n<figure data-media=\"7\"></figure>\n\n<figure data-media=\"8\"></figure>\n\n<figure data-media=\"9\"></figure>\n\n<figure data-media=\"10\"></figure>\n\n<figure data-media=\"11\"></figure>\n\n<figure data-media=\"12\"></figure>\n\n<figure data-media=\"13\"></figure>\n\n<figure data-media=\"14\"></figure>\n\n<figure data-media=\"15\"></figure>\n\n<figure data-media=\"16\"></figure>\n\n<figure data-media=\"17\"></figure>"
     },
     {
       "id": "1502",
@@ -5843,7 +5845,7 @@
       "edited_title": "CANTINA: HALLOWEEN SPECIAL",
       "bannerVideo": "",
       "bannerFocus": "center",
-      "edited_content": "<p>The Halloween special of Cantina, the weekly night at the Marktkantine. We set our Tangram stage as a skull and made the whole club spooky, with cobwebs and other Halloween thrills.</p>\n\n<figure data-media=\"0,1,2,3,4,5\"></figure>\n\n<figure data-media=\"6,7,8,9,10,11,12,13,14,15,16,17\"></figure>"
+      "edited_content": "<figure data-media=\"0,1,2,3,4,5\"></figure>\n\n<figure data-media=\"6,7,8,9,10,11,12,13,14,15,16,17\"></figure>"
     },
     {
       "id": "1467",
@@ -6886,7 +6888,7 @@
       "edited_title": "LIGHTBOX: PEAK MYSTIQUE",
       "bannerVideo": "",
       "bannerFocus": "center",
-      "edited_content": "<p>A custom lightbox sign we made for Peak Mystique. It shows up at every Peak Mystique event.</p>\n\n<figure data-media=\"0\"></figure>\n\n<figure data-media=\"1\"></figure>"
+      "edited_content": "<figure data-media=\"0\"></figure>\n\n<figure data-media=\"1\"></figure>"
     },
     {
       "id": "1370",
@@ -8482,7 +8484,7 @@
         "SIGNING"
       ],
       "summary": "https://www.instagram.com/p/BMKLShOgiOe/?taken-by=socialswingersclub https://www.instagram.com/p/BOQPiSlA-8J/?taken-by=socialswingersclub",
-      "edited_content": "<p>A lightbox sign we made for the Social Swingers Club.</p>\n\nhttps://www.instagram.com/p/BMKLShOgiOe/?taken-by=socialswingersclub\n\nhttps://www.instagram.com/p/BOQPiSlA-8J/?taken-by=socialswingersclub"
+      "edited_content": "https://www.instagram.com/p/BMKLShOgiOe/?taken-by=socialswingersclub\n\nhttps://www.instagram.com/p/BOQPiSlA-8J/?taken-by=socialswingersclub"
     },
     {
       "id": "634",
@@ -9331,7 +9333,7 @@
         "CLUBS"
       ],
       "summary": "We built this record cupboard for Theo Parish' Debute at Our Society in the Radion.",
-      "edited_content": "<p>We built a record cabinet as the backdrop for Theo Parrish's debut at Our Society, in the Radion.</p>\n\n<figure data-media=\"0\"></figure>\n\nhttps://www.instagram.com/p/BMUHQQeh5C5/?taken-by=oursocietyamsterdam\n\nhttps://www.instagram.com/p/BMUHkdvBu_D/?taken-by=oursocietyamsterdam\n\nhttps://www.instagram.com/p/BMUHym9hzJD/?taken-by=oursocietyamsterdam\n\nhttps://www.instagram.com/p/BMUIUFdBnoJ/?taken-by=oursocietyamsterdam"
+      "edited_content": "<figure data-media=\"0\"></figure>\n\nhttps://www.instagram.com/p/BMUHQQeh5C5/?taken-by=oursocietyamsterdam\n\nhttps://www.instagram.com/p/BMUHkdvBu_D/?taken-by=oursocietyamsterdam\n\nhttps://www.instagram.com/p/BMUHym9hzJD/?taken-by=oursocietyamsterdam\n\nhttps://www.instagram.com/p/BMUIUFdBnoJ/?taken-by=oursocietyamsterdam"
     },
     {
       "id": "742",
@@ -9565,7 +9567,7 @@
         "CLUBS",
         "PROJECTS"
       ],
-      "edited_content": "<p>Deep-sea creatures we made as decor for Groove Village.</p>\n\n<figure data-media=\"0,1,2,3,4,5,6,7,8,9,10,11\"></figure>"
+      "edited_content": "<figure data-media=\"0,1,2,3,4,5,6,7,8,9,10,11\"></figure>"
     },
     {
       "id": "1140",
@@ -9990,7 +9992,7 @@
         "festivals",
         "PROJECTS"
       ],
-      "edited_content": "<p>Verknipt festival at Riekerhaven, Amsterdam, summer 2016. We decorated the Desperados stage with flags and burnt wood, Desperados style.</p>\n\n<figure data-media=\"0,1,2,3,4,5,6,7,8,9\"></figure>"
+      "edited_content": "<figure data-media=\"0,1,2,3,4,5,6,7,8,9\"></figure>"
     },
     {
       "id": "537",
@@ -11795,7 +11797,7 @@
         "PROJECTS"
       ],
       "summary": "One of our first productions for a festival!",
-      "edited_content": "<p>11:11 festival, 2014. One of our first productions for a festival.</p>\n\nhttps://www.instagram.com/p/nvPXe8AhBG/?tagged=1111festival\n\nhttps://www.instagram.com/p/sDBSZuk5on/?tagged=1111festival\n\nhttps://www.instagram.com/p/sC1jK6wSbP/?tagged=1111festival"
+      "edited_content": "https://www.instagram.com/p/nvPXe8AhBG/?tagged=1111festival\n\nhttps://www.instagram.com/p/sDBSZuk5on/?tagged=1111festival\n\nhttps://www.instagram.com/p/sC1jK6wSbP/?tagged=1111festival"
     },
     {
       "id": "752",

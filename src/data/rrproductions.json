@@ -985,13 +985,20 @@
       "featured": {
         "id": "1426",
         "url": "/portfolio/images/rrproductions/2016/04/lovene1.jpg",
-        "alt": "Lovenest (first year), photo 1 — furniture",
+        "alt": "Lovenest (first year), photo 1 — furniture, hanging, concept",
         "caption": "",
         "width": 1598,
         "height": 1199,
         "wp_url": "https://ryanvanlil.wordpress.com/wp-content/uploads/2016/04/lovene1.jpg",
         "keywords": [
-          "furniture"
+          "furniture",
+          "hanging",
+          "concept",
+          "custom",
+          "design",
+          "nest",
+          "social",
+          "unique"
         ]
       },
       "media": [
@@ -999,7 +1006,7 @@
           "id": "1426",
           "url": "/portfolio/images/rrproductions/2016/04/lovene1.jpg",
           "title": "LOVENE~1",
-          "alt": "Lovenest (first year), photo 1 — furniture",
+          "alt": "Lovenest (first year), photo 1 — furniture, hanging, concept",
           "caption": "",
           "description": "",
           "width": 1598,
@@ -1007,7 +1014,14 @@
           "type": "image",
           "wp_url": "https://ryanvanlil.wordpress.com/wp-content/uploads/2016/04/lovene1.jpg",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ]
         },
         {
@@ -1016,13 +1030,21 @@
           "deskPicture": "pmx6muent37sf",
           "width": 400,
           "height": 261,
-          "alt": "Lovenest (first year), photo 2 — furniture",
+          "alt": "Lovenest (first year), photo 2 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-01-img-8448.webp 400w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-01-img-8448.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-01-img-8448.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1030,13 +1052,21 @@
           "deskPicture": "pmx6muilrxkk4",
           "width": 275,
           "height": 183,
-          "alt": "Lovenest (first year), photo 3 — furniture",
+          "alt": "Lovenest (first year), photo 3 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-02-img-8449.webp 275w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-02-img-8449.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-02-img-8449.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1044,13 +1074,21 @@
           "deskPicture": "pmx6muir8i44r",
           "width": 1600,
           "height": 1200,
-          "alt": "Lovenest (first year), photo 4 — furniture",
+          "alt": "Lovenest (first year), photo 4 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1058,13 +1096,21 @@
           "deskPicture": "pmx6muiywuao9",
           "width": 1090,
           "height": 1600,
-          "alt": "Lovenest (first year), photo 5 — furniture",
+          "alt": "Lovenest (first year), photo 5 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464.webp 1090w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1072,13 +1118,21 @@
           "deskPicture": "pmx6muj5x7mjv",
           "width": 777,
           "height": 583,
-          "alt": "Lovenest (first year), photo 6 — furniture",
+          "alt": "Lovenest (first year), photo 6 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-05-img-8467-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-05-img-8467.webp 777w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-05-img-8467.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-05-img-8467.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1086,13 +1140,21 @@
           "deskPicture": "pmx6mujbgs0l4",
           "width": 960,
           "height": 879,
-          "alt": "Lovenest (first year), photo 7 — furniture",
+          "alt": "Lovenest (first year), photo 7 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468.webp 960w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1100,11 +1162,18 @@
           "deskPicture": "pmx6mujgmewgb",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 8 — furniture",
+          "alt": "Lovenest (first year), photo 2 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
           "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580.webp"
         },
@@ -1114,13 +1183,21 @@
           "deskPicture": "pmx6mujnjt95j",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 9 — furniture",
+          "alt": "Lovenest (first year), photo 9 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1128,13 +1205,21 @@
           "deskPicture": "pmx6mujtq73pv",
           "width": 1600,
           "height": 1200,
-          "alt": "Lovenest (first year), photo 10 — furniture",
+          "alt": "Lovenest (first year), photo 10 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1142,13 +1227,21 @@
           "deskPicture": "pmx6mujz63cqo",
           "width": 200,
           "height": 253,
-          "alt": "Lovenest (first year), photo 11 — furniture",
+          "alt": "Lovenest (first year), photo 11 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-10-img-8628.webp 200w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-10-img-8628.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-10-img-8628.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1156,13 +1249,21 @@
           "deskPicture": "pmx6muk4rpp1n",
           "width": 300,
           "height": 300,
-          "alt": "Lovenest (first year), photo 12 — furniture",
+          "alt": "Lovenest (first year), photo 12 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-11-img-8629.webp 300w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-11-img-8629.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-11-img-8629.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1170,11 +1271,18 @@
           "deskPicture": "pmx6mukamvylc",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 13 — furniture",
+          "alt": "Lovenest (first year), photo 3 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
           "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574.webp"
         },
@@ -1184,11 +1292,18 @@
           "deskPicture": "pmx6mukh2wgtn",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 14 — furniture",
+          "alt": "Lovenest (first year), photo 4 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
           "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455.webp"
         },
@@ -1198,11 +1313,18 @@
           "deskPicture": "pmx6mukp2rjyz",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 15 — furniture",
+          "alt": "Lovenest (first year), photo 5 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
           "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459.webp"
         },
@@ -1212,11 +1334,18 @@
           "deskPicture": "pmx6mukwzzlu0",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 16 — furniture",
+          "alt": "Lovenest (first year), photo 6 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
           "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462.webp"
         },
@@ -1226,11 +1355,18 @@
           "deskPicture": "pmx6mul37leqf",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 17 — furniture",
+          "alt": "Lovenest (first year), photo 7 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
           "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463.webp"
         },
@@ -1240,13 +1376,21 @@
           "deskPicture": "pmx6mul9yssxw",
           "width": 1600,
           "height": 1200,
-          "alt": "Lovenest (first year), photo 18 — furniture",
+          "alt": "Lovenest (first year), photo 18 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1254,13 +1398,21 @@
           "deskPicture": "pmx6mulg3lggn",
           "width": 1600,
           "height": 1200,
-          "alt": "Lovenest (first year), photo 19 — furniture",
+          "alt": "Lovenest (first year), photo 19 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1268,11 +1420,18 @@
           "deskPicture": "pmx6mullzmch9",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 20 — furniture",
+          "alt": "Lovenest (first year), photo 8 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
           "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969.webp"
         },
@@ -1282,13 +1441,21 @@
           "deskPicture": "pmx6mulrc2bkz",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 21 — furniture",
+          "alt": "Lovenest (first year), photo 21 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1296,11 +1463,18 @@
           "deskPicture": "pmx6mulz9csac",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 22 — furniture",
+          "alt": "Lovenest (first year), photo 9 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
           "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075.webp"
         },
@@ -1310,11 +1484,18 @@
           "deskPicture": "pmx6mum5w4vgl",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 23 — furniture",
+          "alt": "Lovenest (first year), photo 10 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
           "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082.webp"
         },
@@ -1324,11 +1505,18 @@
           "deskPicture": "pmx6mumherowg",
           "width": 640,
           "height": 480,
-          "alt": "Lovenest (first year), photo 24 — furniture",
+          "alt": "Lovenest (first year), photo 11 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-23-img-9078-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-23-img-9078.webp 640w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
           "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-23-img-9078.webp"
         },
@@ -1338,13 +1526,21 @@
           "deskPicture": "pmx6mvxki19jb",
           "width": 400,
           "height": 261,
-          "alt": "Lovenest (first year), photo 25 — furniture",
+          "alt": "Lovenest (first year), photo 25 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-01-img-8448-2.webp 400w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-01-img-8448-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-01-img-8448-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1352,13 +1548,21 @@
           "deskPicture": "pmx6mvxpjdogw",
           "width": 275,
           "height": 183,
-          "alt": "Lovenest (first year), photo 26 — furniture",
+          "alt": "Lovenest (first year), photo 26 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-02-img-8449-2.webp 275w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-02-img-8449-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-02-img-8449-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1366,13 +1570,21 @@
           "deskPicture": "pmx6mvxu1qyu1",
           "width": 1600,
           "height": 1200,
-          "alt": "Lovenest (first year), photo 27 — furniture",
+          "alt": "Lovenest (first year), photo 27 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1380,13 +1592,21 @@
           "deskPicture": "pmx6mvxzdfc63",
           "width": 1090,
           "height": 1600,
-          "alt": "Lovenest (first year), photo 28 — furniture",
+          "alt": "Lovenest (first year), photo 28 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464-2.webp 1090w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1394,13 +1614,21 @@
           "deskPicture": "pmx6mvy4j0w59",
           "width": 777,
           "height": 583,
-          "alt": "Lovenest (first year), photo 29 — furniture",
+          "alt": "Lovenest (first year), photo 29 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-05-img-8467-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-05-img-8467-2.webp 777w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-05-img-8467-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-05-img-8467-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1408,13 +1636,21 @@
           "deskPicture": "pmx6mvy9kdsnl",
           "width": 960,
           "height": 879,
-          "alt": "Lovenest (first year), photo 30 — furniture",
+          "alt": "Lovenest (first year), photo 30 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468-2.webp 960w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1422,13 +1658,21 @@
           "deskPicture": "pmx6mvyezp2mz",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 31 — furniture",
+          "alt": "Lovenest (first year), photo 31 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1436,13 +1680,21 @@
           "deskPicture": "pmx6mvyl258jb",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 32 — furniture",
+          "alt": "Lovenest (first year), photo 32 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1450,13 +1702,21 @@
           "deskPicture": "pmx6mvyrz71bn",
           "width": 1600,
           "height": 1200,
-          "alt": "Lovenest (first year), photo 33 — furniture",
+          "alt": "Lovenest (first year), photo 33 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1464,13 +1724,21 @@
           "deskPicture": "pmx6mvywogly8",
           "width": 200,
           "height": 253,
-          "alt": "Lovenest (first year), photo 34 — furniture",
+          "alt": "Lovenest (first year), photo 34 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-10-img-8628-2.webp 200w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-10-img-8628-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-10-img-8628-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1478,13 +1746,21 @@
           "deskPicture": "pmx6mvz11b84k",
           "width": 300,
           "height": 300,
-          "alt": "Lovenest (first year), photo 35 — furniture",
+          "alt": "Lovenest (first year), photo 35 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-11-img-8629-2.webp 300w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-11-img-8629-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-11-img-8629-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1492,13 +1768,21 @@
           "deskPicture": "pmx6mvz5pdrux",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 36 — furniture",
+          "alt": "Lovenest (first year), photo 36 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1506,13 +1790,21 @@
           "deskPicture": "pmx6mvzbgcogy",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 37 — furniture",
+          "alt": "Lovenest (first year), photo 37 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1520,13 +1812,21 @@
           "deskPicture": "pmx6mvznx7m0w",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 38 — furniture",
+          "alt": "Lovenest (first year), photo 38 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1534,13 +1834,21 @@
           "deskPicture": "pmx6mvztxlll1",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 39 — furniture",
+          "alt": "Lovenest (first year), photo 39 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1548,13 +1856,21 @@
           "deskPicture": "pmx6mvzzjds4w",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 40 — furniture",
+          "alt": "Lovenest (first year), photo 40 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1562,13 +1878,21 @@
           "deskPicture": "pmx6mw0611hzt",
           "width": 1600,
           "height": 1200,
-          "alt": "Lovenest (first year), photo 41 — furniture",
+          "alt": "Lovenest (first year), photo 41 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1576,13 +1900,21 @@
           "deskPicture": "pmx6mw0behlyy",
           "width": 1600,
           "height": 1200,
-          "alt": "Lovenest (first year), photo 42 — furniture",
+          "alt": "Lovenest (first year), photo 42 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1590,13 +1922,21 @@
           "deskPicture": "pmx6mw0h6auwl",
           "width": 1195,
           "height": 1600,
-          "alt": "Lovenest (first year), photo 43 — furniture",
+          "alt": "Lovenest (first year), photo 43 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-2.webp 1195w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1604,13 +1944,21 @@
           "deskPicture": "pmx6mw0m0xr7o",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 44 — furniture",
+          "alt": "Lovenest (first year), photo 44 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1618,13 +1966,21 @@
           "deskPicture": "pmx6mw0r4ablp",
           "width": 1195,
           "height": 1600,
-          "alt": "Lovenest (first year), photo 45 — furniture",
+          "alt": "Lovenest (first year), photo 45 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-2.webp 1195w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1632,13 +1988,21 @@
           "deskPicture": "pmx6mw0wnuk2j",
           "width": 1195,
           "height": 1600,
-          "alt": "Lovenest (first year), photo 46 — furniture",
+          "alt": "Lovenest (first year), photo 46 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-2.webp 1195w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1646,13 +2010,21 @@
           "deskPicture": "pmx6mw12rapbc",
           "width": 480,
           "height": 640,
-          "alt": "Lovenest (first year), photo 47 — furniture",
+          "alt": "Lovenest (first year), photo 47 — furniture, hanging, concept",
           "title": "",
           "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-23-img-9078-2.webp 480w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-23-img-9078-2.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-23-img-9078-2.webp",
+          "duplicate_of": -1
         },
         {
           "type": "image",
@@ -1660,13 +2032,20 @@
           "deskPicture": "pmx6mx0u3wwtk",
           "width": 400,
           "height": 261,
-          "alt": "Lovenest (first year), photo 48 — furniture",
+          "alt": "Lovenest (first year), photo 12 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-01-img-8448-3.webp 400w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-01-img-8448.webp 400w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-01-img-8448-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-01-img-8448.webp"
         },
         {
           "type": "image",
@@ -1674,13 +2053,20 @@
           "deskPicture": "pmx6mx111394j",
           "width": 275,
           "height": 183,
-          "alt": "Lovenest (first year), photo 49 — furniture",
+          "alt": "Lovenest (first year), photo 13 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-02-img-8449-3.webp 275w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-02-img-8449.webp 275w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-02-img-8449-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-02-img-8449.webp"
         },
         {
           "type": "image",
@@ -1688,13 +2074,20 @@
           "deskPicture": "pmx6mx1605a6c",
           "width": 1600,
           "height": 1200,
-          "alt": "Lovenest (first year), photo 50 — furniture",
+          "alt": "Lovenest (first year), photo 14 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-3-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-3.webp 1600w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-03-img-8450.webp"
         },
         {
           "type": "image",
@@ -1702,13 +2095,20 @@
           "deskPicture": "pmx6mx1aw8wmz",
           "width": 1090,
           "height": 1600,
-          "alt": "Lovenest (first year), photo 51 — furniture",
+          "alt": "Lovenest (first year), photo 15 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464-3.webp 1090w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464.webp 1090w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-04-img-8464.webp"
         },
         {
           "type": "image",
@@ -1716,13 +2116,20 @@
           "deskPicture": "pmx6mx1h5bslg",
           "width": 777,
           "height": 583,
-          "alt": "Lovenest (first year), photo 52 — furniture",
+          "alt": "Lovenest (first year), photo 16 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-05-img-8467-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-05-img-8467-3.webp 777w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-05-img-8467-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-05-img-8467.webp 777w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-05-img-8467-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-05-img-8467.webp"
         },
         {
           "type": "image",
@@ -1730,13 +2137,20 @@
           "deskPicture": "pmx6mx1ni76fp",
           "width": 960,
           "height": 879,
-          "alt": "Lovenest (first year), photo 53 — furniture",
+          "alt": "Lovenest (first year), photo 17 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468-3.webp 960w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468.webp 960w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-06-img-8468.webp"
         },
         {
           "type": "image",
@@ -1744,13 +2158,20 @@
           "deskPicture": "pmx6mx1sr7pnw",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 54 — furniture",
+          "alt": "Lovenest (first year), photo 18 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-3-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-3.webp 1600w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-07-img-8580-2.webp"
         },
         {
           "type": "image",
@@ -1758,13 +2179,20 @@
           "deskPicture": "pmx6mx1xqx1th",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 55 — furniture",
+          "alt": "Lovenest (first year), photo 19 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-3-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-3.webp 1600w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-08-img-8604.webp"
         },
         {
           "type": "image",
@@ -1772,13 +2200,20 @@
           "deskPicture": "pmx6mx23pgidx",
           "width": 1600,
           "height": 1200,
-          "alt": "Lovenest (first year), photo 56 — furniture",
+          "alt": "Lovenest (first year), photo 20 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-3-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-3.webp 1600w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-09-img-8576.webp"
         },
         {
           "type": "image",
@@ -1786,13 +2221,20 @@
           "deskPicture": "pmx6mx28gbk3o",
           "width": 200,
           "height": 253,
-          "alt": "Lovenest (first year), photo 57 — furniture",
+          "alt": "Lovenest (first year), photo 21 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-10-img-8628-3.webp 200w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-10-img-8628.webp 200w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-10-img-8628-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-10-img-8628.webp"
         },
         {
           "type": "image",
@@ -1800,13 +2242,20 @@
           "deskPicture": "pmx6mx2cz2awm",
           "width": 300,
           "height": 300,
-          "alt": "Lovenest (first year), photo 58 — furniture",
+          "alt": "Lovenest (first year), photo 22 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-11-img-8629-3.webp 300w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-11-img-8629.webp 300w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-11-img-8629-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-11-img-8629.webp"
         },
         {
           "type": "image",
@@ -1814,13 +2263,20 @@
           "deskPicture": "pmx6mx2h4tt1x",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 59 — furniture",
+          "alt": "Lovenest (first year), photo 23 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-3-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-3.webp 1600w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-12-img-8574-2.webp"
         },
         {
           "type": "image",
@@ -1828,13 +2284,20 @@
           "deskPicture": "pmx6mx2mqzzik",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 60 — furniture",
+          "alt": "Lovenest (first year), photo 24 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-3-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-3.webp 1600w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-13-img-8455-2.webp"
         },
         {
           "type": "image",
@@ -1842,13 +2305,20 @@
           "deskPicture": "pmx6mx2utyx3n",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 61 — furniture",
+          "alt": "Lovenest (first year), photo 25 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-3-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-3.webp 1600w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-14-img-8459-2.webp"
         },
         {
           "type": "image",
@@ -1856,13 +2326,20 @@
           "deskPicture": "pmx6mx36mm3dh",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 62 — furniture",
+          "alt": "Lovenest (first year), photo 26 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-3-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-3.webp 1600w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-15-img-8462-2.webp"
         },
         {
           "type": "image",
@@ -1870,13 +2347,20 @@
           "deskPicture": "pmx6mx3c99ezd",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 63 — furniture",
+          "alt": "Lovenest (first year), photo 27 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-3-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-3.webp 1600w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-2-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-2.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-16-img-8463-2.webp"
         },
         {
           "type": "image",
@@ -1884,13 +2368,20 @@
           "deskPicture": "pmx6mx3if7chl",
           "width": 1600,
           "height": 1200,
-          "alt": "Lovenest (first year), photo 64 — furniture",
+          "alt": "Lovenest (first year), photo 28 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-3-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-3.webp 1600w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-17-img-8542.webp"
         },
         {
           "type": "image",
@@ -1898,13 +2389,20 @@
           "deskPicture": "pmx6mx3nt4mw1",
           "width": 1600,
           "height": 1200,
-          "alt": "Lovenest (first year), photo 65 — furniture",
+          "alt": "Lovenest (first year), photo 29 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-3-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-3.webp 1600w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-18-img-8543.webp"
         },
         {
           "type": "image",
@@ -1912,13 +2410,20 @@
           "deskPicture": "pmx6mx3ti6z0q",
           "width": 1195,
           "height": 1600,
-          "alt": "Lovenest (first year), photo 66 — furniture",
+          "alt": "Lovenest (first year), photo 30 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-3.webp 1195w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-2.webp 1195w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-19-img-8969-2.webp"
         },
         {
           "type": "image",
@@ -1926,13 +2431,20 @@
           "deskPicture": "pmx6mx3yfwq0m",
           "width": 1600,
           "height": 1195,
-          "alt": "Lovenest (first year), photo 67 — furniture",
+          "alt": "Lovenest (first year), photo 31 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-3-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-3.webp 1600w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-1200w.webp 1200w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050.webp 1600w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-20-img-9050.webp"
         },
         {
           "type": "image",
@@ -1940,13 +2452,20 @@
           "deskPicture": "pmx6mx43sfgcs",
           "width": 1195,
           "height": 1600,
-          "alt": "Lovenest (first year), photo 68 — furniture",
+          "alt": "Lovenest (first year), photo 32 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-3.webp 1195w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-2.webp 1195w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-21-img-9075-2.webp"
         },
         {
           "type": "image",
@@ -1954,13 +2473,20 @@
           "deskPicture": "pmx6mx49u7nty",
           "width": 1195,
           "height": 1600,
-          "alt": "Lovenest (first year), photo 69 — furniture",
+          "alt": "Lovenest (first year), photo 33 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-3-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-3-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-3.webp 1195w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-2-480w.webp 480w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-2-800w.webp 800w, /portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-2.webp 1195w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-22-img-9082-2.webp"
         },
         {
           "type": "image",
@@ -1968,13 +2494,20 @@
           "deskPicture": "pmx6mx4fwt323",
           "width": 480,
           "height": 640,
-          "alt": "Lovenest (first year), photo 70 — furniture",
+          "alt": "Lovenest (first year), photo 34 — furniture, hanging, concept",
           "title": "",
-          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-23-img-9078-3.webp 480w",
+          "srcset": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-23-img-9078-2.webp 480w",
           "keywords": [
-            "furniture"
+            "furniture",
+            "hanging",
+            "concept",
+            "custom",
+            "design",
+            "nest",
+            "social",
+            "unique"
           ],
-          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-23-img-9078-3.webp"
+          "full": "/portfolio/images/project-uploads/rrproductions/lovenest-first-year/lovenest-23-img-9078-2.webp"
         }
       ],
       "videos": [
@@ -1991,7 +2524,14 @@
       "bannerVideo": "",
       "bannerFocus": "center",
       "keywords": [
-        "furniture"
+        "furniture",
+        "hanging",
+        "concept",
+        "custom",
+        "design",
+        "nest",
+        "social",
+        "unique"
       ],
       "summary": "A portable hanging nest you climb into from below. A first-year furniture design project that grew bigger than I could finish.",
       "edited_content": "<p>Lovenest was my answer to an open brief in my first year of furniture design school: design a seating element.</p>\n\n<p>I didn't want a seat. I wanted a space: a round nest you can take with you, hang up high, and climb into from below. The opening in the floor closes with a plug once you're inside.</p>\n\n<h3>Inspiration</h3>\n\n<p>Before designing anything, I collected references: round roofs, tent pavilions, and reciprocal frames, where each beam rests on the next in a spiral around an open centre.</p>\n\n<p><em>The images below are other people's work, not mine.</em></p>\n\n<figure data-picture=\"pmx6mx0u3wwtk\"></figure>\n\n<figure data-picture=\"pmx6mx111394j\"></figure>\n\n<figure data-picture=\"pmx6mx1605a6c\"></figure>\n\n<figure data-picture=\"pmx6mx1aw8wmz\"></figure>\n\n<figure data-picture=\"pmx6mx1h5bslg\"></figure>\n\n<figure data-picture=\"pmx6mx1ni76fp\"></figure>\n\n<h3>Working out the shape</h3>\n\n<p>On the whiteboard and on paper I worked out the round mattress, how to divide it into sections, and the angles and lengths of the frame. Then I drew the whole thing to scale.</p>\n\n<figure data-picture=\"pmx6mx1sr7pnw\"></figure>\n\n<figure data-picture=\"pmx6mx1xqx1th\"></figure>\n\n<figure data-picture=\"pmx6mx23pgidx\"></figure>\n\n<figure data-media=\"0\"></figure>\n\n<h3>Making it strong</h3>\n\n<p>The frame is plywood rings joined by radial ribs. I built the rings up like veneer: six layers of 3 mm marine plywood, each turned 120° from the last. That way the grain runs in every direction, and the ring stays stiff however it's loaded.</p>\n\n<p>I read up on tension and compression, and made paper rings to try out the layering.</p>\n\n<figure data-picture=\"pmx6mx28gbk3o\"></figure>\n\n<figure data-picture=\"pmx6mx2cz2awm\"></figure>\n\n<figure data-picture=\"pmx6mx2h4tt1x\"></figure>\n\n<h3>Models</h3>\n\n<p>I tested the frame idea small, with sticks: a star of five, then six, then a full ring where every stick rests on its neighbours. Then I modelled the full frame in CAD, with the rings, ribs and ropes.</p>\n\n<figure data-picture=\"pmx6mx2mqzzik\"></figure>\n\n<figure data-picture=\"pmx6mx2utyx3n\"></figure>\n\n<figure data-picture=\"pmx6mx36mm3dh\"></figure>\n\n<figure data-picture=\"pmx6mx3c99ezd\"></figure>\n\n<figure data-picture=\"pmx6mx3if7chl\"></figure>\n\n<figure data-picture=\"pmx6mx3nt4mw1\"></figure>\n\n<h3>The soft parts</h3>\n\n<p>I sewed the mattress, the pillows and the cover myself. The cover is round and yellow, with an opening in the middle for the way in. In the last photos I'm wearing it.</p>\n\n<figure data-picture=\"pmx6mx3ti6z0q\"></figure>\n\n<figure data-picture=\"pmx6mx3yfwq0m\"></figure>\n\n<figure data-picture=\"pmx6mx43sfgcs\"></figure>\n\n<figure data-picture=\"pmx6mx49u7nty\"></figure>\n\n<figure data-picture=\"pmx6mx4fwt323\"></figure>\n\n<h3>Where it ended</h3>\n\n<p>I never glued the full frame together. At full size it grew too big to finish. I still love the idea, and this is everything up to that point.</p>\n\nhttps://youtu.be/l8JW8NCgx3o"
