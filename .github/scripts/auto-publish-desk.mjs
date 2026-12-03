@@ -1,10 +1,11 @@
 import {AUTOMATIC_DESK_PUBLISHING} from '../../src/lib/publishing-policy.js';
-// Only the owner's data-only desk PRs may publish after their exact head passes Preview.
+// Only the owner's data-only desk PRs may publish after their exact head passes Preview. A photo's <id>.source
+// (scripts/desk-pictures.mjs: which original its copies were made from) is data too.
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 export function eligible(pr,repo,files) {
  if(pr.title==='Refresh keyword demand')return pr.state==='open' && !pr.draft && pr.user?.login==='Ryan-Reddy' && pr.base?.ref==='main' && pr.head?.repo?.full_name===repo && /^desk\/keyword-demand-\d+$/.test(pr.head.ref) && pr.changed_files===1 && files.length===1 && files[0]==='src/data/keyword-search.json';
- return pr.state==='open' && !pr.draft && pr.title==='Your desk changes' && pr.user?.login==='Ryan-Reddy' && pr.base?.ref==='main' && pr.head?.repo?.full_name===repo && pr.head.ref.startsWith('desk/') && files.length>0 && files.length===pr.changed_files && files.every(file=>!file.includes('..') && /^(public\/videos\/[a-z0-9]{12,40}\.(?:mp4|webm)|src\/data\/.*\.json|src\/content\/articles\/.*\.md|public\/images\/(articles|project-uploads)\/.*\.(webp|png|jpe?g|gif))$/i.test(file));
+ return pr.state==='open' && !pr.draft && pr.title==='Your desk changes' && pr.user?.login==='Ryan-Reddy' && pr.base?.ref==='main' && pr.head?.repo?.full_name===repo && pr.head.ref.startsWith('desk/') && files.length>0 && files.length===pr.changed_files && files.every(file=>!file.includes('..') && /^(public\/videos\/[a-z0-9]{12,40}\.(?:mp4|webm)|src\/data\/.*\.json|src\/content\/articles\/.*\.md|public\/images\/(articles|project-uploads)\/.*\.(webp|png|jpe?g|gif)|public\/images\/(articles|project-uploads)\/[a-z0-9-]+(?:\/[a-z0-9-]+)?\/p[a-z0-9]{1,60}\.source)$/i.test(file));
 }
 async function main() {
  if(!AUTOMATIC_DESK_PUBLISHING){console.log('Automatic desk publishing is disabled.');return;}
