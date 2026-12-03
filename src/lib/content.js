@@ -147,6 +147,26 @@ export function segments(raw) {
   return out;
 }
 
+/**
+ * Headings in a page's text, levelled under the page's one h1 (reddy.world's page audit: "a level is skipped").
+ * The text's biggest heading becomes h2 and each smaller kind the next level down, and a heading never goes more
+ * than one level below the one before it. Lovenest's desk text uses h3 for its sections: they become h2.
+ */
+export function levelHeadings(html) {
+  const text = String(html ?? '');
+  const used = [...new Set([...text.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1])))].sort();
+  if (!used.length) return text;
+  const rank = new Map(used.map((level, i) => [level, Math.min(6, i + 2)]));
+  let previous = 1;
+  let open = 2;
+  return text.replace(/<(\/?)h([1-6])\b/gi, (_, close, level) => {
+    if (close) return `</h${open}`;
+    open = Math.min(rank.get(Number(level)), previous + 1);
+    previous = open;
+    return `<h${open}`;
+  });
+}
+
 /** A text with no words and no pictures: the page would show nothing of it (a cleared editor leaves <p><br></p>). */
 export const blankText = (html) => !/<figure\b/i.test(String(html ?? '')) && !String(html ?? '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/gi, ' ').trim();
 
@@ -174,8 +194,7 @@ export function renderContent(raw, { title = '', figure = () => '' } = {}) {
       parts.push(p ? paragraph(p[1].trim(), ctx, false) : t.block);
     }
   }
-  return parts
-    .join('\n')
+  return levelHeadings(parts.join('\n'))
     .replace(/<figure data-media="([\d,]+)"><\/figure>/g, (_, ids) => figure(ids.split(',').map(Number)))
     .replace(/<figure data-video="([^"]+)"><\/figure>/g, (_, key) => videoFigure(key));
 }
