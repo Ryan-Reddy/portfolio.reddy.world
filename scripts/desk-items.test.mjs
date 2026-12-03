@@ -39,3 +39,19 @@ test('a renamed project is found by its old name, address, category and picture 
   assert.deepEqual(deskCategories(mixed),['Furniture','RMaekers']);
   assert.equal(findDeskItems(mixed,{category:'Furniture'}).length,2);
 });
+test('each project says whether it is reviewed, has changes not on the site yet, or is off the wall',()=>{
+  const projects=[{id:'rmaekers/peak',title:'PEAK MYSTIQUE 18-11',summary:'A lightbox',content:'<p>Text</p><figure data-media="0"></figure>',keywords:['lightbox'],images:[{}],done:true},
+    {id:'rmaekers/koupe',title:'Koupe',summary:'',content:'<p>Sign</p>',keywords:[],images:[{}]}];
+  const state={projects:{'rmaekers/peak':{title:'Peak Mystique 18-11',summary:'A lightbox',content:'<p>Text</p>\n<figure data-media="0"></figure>',tags:'lightbox'},
+    'rmaekers/koupe':{title:'Koupe',content:'<p>Sign</p>',reviewed:false}},wall:{'p-koupe':{hidden:true}}};
+  const items=allDeskItems({projects},state);
+  const peak=items.find(i=>i.id==='rmaekers/peak'),koupe=items.find(i=>i.id==='rmaekers/koupe');
+  assert.equal(peak.title,'Peak Mystique 18-11');
+  assert.equal(peak.changed,true);
+  assert.equal(koupe.changed,false,'same words and markers count as unchanged');
+  assert.equal(koupe.hidden,true);
+  assert.deepEqual(findDeskItems(items,{status:'changed'}).map(i=>i.id),['rmaekers/peak']);
+  assert.deepEqual(findDeskItems(items,{status:'hidden'}).map(i=>i.id),['rmaekers/koupe']);
+  assert.deepEqual(findDeskItems(items,{status:'todo'}).map(i=>i.id),['rmaekers/koupe']);
+  assert.deepEqual(findDeskItems(items,{query:'peak mystique'}).map(i=>i.id),['rmaekers/peak']);
+});

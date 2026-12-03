@@ -227,7 +227,7 @@ function renderItemList() {
   $('ov-results').textContent=`${matches.length} of ${items.length} items · ${plural(items.filter(i=>i.type==='article').length,'article')} · ${plural(items.filter(i=>i.type==='project').length,'project')}`;
   const rows = matches.map(item => {
     const button = el('button', { type: 'button', className: 'ov-row' }, el('span', { className: 'ov-dot', ariaHidden: 'true' }),
-      el('strong', {}, item.title), el('small', {}, [item.type==='article'?'Article':'Project',item.detail,statusLabels[item.status],!item.hasText?'No body text':null,!item.hasPictures?'No pictures':null].filter(Boolean).join(' · ')));
+      el('strong', {}, item.title), el('small', {}, [item.type==='article'?'Article':'Project',item.detail,statusLabels[item.status],item.changed?'Changes not on the site yet':null,item.hidden?'Off the wall':null,!item.hasText?'No body text':null,!item.hasPictures?'No pictures':null].filter(Boolean).join(' · ')));
     if(item.editable)button.addEventListener('click',()=>{if(item.type==='project')openProject(item.index);else{closeOverview();desk.openArticle(item.id);}});
     else {
       const link=el('a',{href:item.href,className:'ov-row'},el('strong',{},item.title),el('small',{},'Published article · View page'));
