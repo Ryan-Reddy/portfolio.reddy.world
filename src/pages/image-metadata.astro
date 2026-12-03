@@ -82,6 +82,9 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     .top .brand { font-family: var(--display); font-size: 1.35rem; font-weight: 600; white-space: nowrap; }
     .nav { display: flex; align-items: center; gap: .4rem; min-width: 0; flex: 1 1 26rem; }
     .nav select { min-width: 0; }
+    .nav #picker-find { flex: 0 1 6.5rem; width: 6.5rem; min-width: 4rem; }
+    @media (max-width: 1500px) { .top .brand { display: none; } }
+    .nav #project-picker { flex: 1 1 12rem; min-width: 6rem; }
     .nav button { flex: 0 0 auto; padding-inline: .6rem; }
     .progress { display: grid; gap: .2rem; min-width: 11rem; font-size: .82rem; }
     .bar { height: .3rem; background: #2a2a28; }
@@ -440,8 +443,9 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     <span class="brand">Portfolio desk</span>
     <nav class="nav" aria-label="Projects">
       <button id="previous" class="quiet" type="button" title="Previous project (Alt+←)">←</button>
+      <input id="picker-find" type="search" placeholder="Find…" autocomplete="off" aria-label="Find a project or article: title, old title, address or keyword. Enter opens the first match." title="Type a title, old title, address or keyword; Enter opens the first match. All items has more filters.">
       <select id="project-picker" aria-label="Project"></select>
-      <button id="next-project" class="quiet" type="button" title="Next project to review (Alt+→)">Next to review →</button>
+      <button id="next-project" class="quiet" type="button" title="Next project to review (Alt+→)">Next →</button>
       <button id="new-article" class="quiet" type="button" title="A new item for the wall, kept as a private draft">New item</button>
     </nav>
     <div class="progress">
@@ -450,7 +454,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
       <span class="saved"><span data-desk-saved aria-live="polite">Saved in this browser</span><button data-desk-signin type="button" hidden>Sign in</button></span>
     </div>
     <div class="actions">
-      <button id="open-overview" type="button">All items</button>
+      <button id="open-overview" type="button" title="Every project and article: search, and filter by status (to review, reviewed, not on the site yet, off the wall), kind, category and pictures">All items</button>
       <button id="open-wall" type="button">Arrange wall</button>
       <button id="save-desk" class="quiet" type="button" title="Save privately without publishing">Save</button>
       <button id="send" class="primary" type="button">Publish changes</button>
@@ -729,6 +733,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
   <script type="application/json" id="credit-data" set:html={archiveCredits()}></script>
   <script>
     import {nextToReview,rememberPlace,resumeCursor} from '../lib/desk-progress.js';
+    import {allDeskItems,findDeskItems} from '../lib/desk-items.js';
     import {VIDEO_KEY,videoKey,videoFor} from '../lib/article-video.js';
     import {uploadedVideoUrl,VIDEO_UPLOAD_LIMIT} from '../lib/uploaded-video.js';
     import {placeTextImages,projectEditorText} from '../lib/text-media.js';
@@ -1691,7 +1696,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
       $('project-state').dataset.done = String(isDone(project));
       const next=nextToReview(DATA.projects,state,current().projectIndex);
       $('next-project').disabled=next===null || next===current().projectIndex;
-      $('next-project').textContent=next===null?'All reviewed':'Next to review →';
+      $('next-project').textContent=next===null?'All reviewed':'Next →';
       document.title = `${done}/${DATA.projects.length} · ${project.title} — Portfolio desk`;
     }
     function render({keepTab = true,restorePlace = false} = {}) {
@@ -1881,25 +1886,47 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
       return article && !article.deleted ? article : null;
     }
     const articleTitle = (article) => String(article?.title ?? '').trim() || 'Untitled article';
+    // The list at the top (Ryan, 2026-12-03: "cant find posts that easy, also this list has different titles than
+    // actually saved.. and theyre not searchable or even organisable as done not done"): every item by its saved
+    // title, A to Z, each with its status, filtered by #picker-find (title, old title, address, keywords, text) and
+    // its status mark; All items filters by status. The same index and search as All items (src/lib/desk-items.js).
+    const STATUS_MARK = {reviewed: '✓', todo: '○', draft: '✎', ready: '↑', published: '✓'};
     function fillPicker() {
-      const groups = [];
-      const own = drafts();
-      if (own.length) groups.push(el('optgroup', {label: 'Your articles'}, ...own.map(([id, article]) => new Option(`${articleTitle(article)} · ${article.status === 'ready' ? 'ready' : 'draft'}`, `article:${id}`))));
-      // A to Z by title, the old address after it
-      // so a project renamed on the desk can still be found by its first name (Ryan, 2026-12-03: "cant find koupe in the list")
-      const label = (project) => {
-        const title = titleOf(project), slug = project.id.split('/').pop().replace(/-/g, ' ');
-        const words = slug.split(' ').filter((word) => /^[a-z]{3,}$/.test(word));
-        const missing = words.filter((word) => !title.toLowerCase().includes(word));
-        // the address only when most of its words are not in the title (a project renamed on the desk)
-        return `${title}${words.length && missing.length * 2 > words.length ? ` (${slug})` : ''} · ${project.portfolio}`;
-      };
+      const query = $('picker-find').value, show = 'all';
+      const items = allDeskItems(DATA, state).filter((item) => item.editable);
+      const matches = findDeskItems(items, {query, status: show});
+      const label = (item) => [`${STATUS_MARK[item.status] ?? '○'} ${item.title}`,
+        item.type === 'article' ? (item.status === 'draft' ? 'draft' : item.status === 'ready' ? 'ready' : 'published') : item.detail,
+        item.changed ? '● not on the site yet' : '', item.hidden ? 'off the wall' : ''].filter(Boolean).join(' · ');
       // a working note in front of a title ("NEEDS WRk … ---- KOUPE …") sorts by the title after it
-      const sortKey = (text) => text.split(/\s-{3,}\s/).pop().replace(/^[^a-z0-9]+/i, '');
-      const sorted = DATA.projects.map((project, index) => ({project, index, text: label(project)})).sort((a, b) => sortKey(a.text).localeCompare(sortKey(b.text), undefined, {sensitivity: 'base'}));
-      groups.push(el('optgroup', {label: 'Projects (A–Z)'}, ...sorted.map(({index, text}) => new Option(text, String(index)))));
+      const sortKey = (title) => title.split(/\s-{3,}\s/).pop().replace(/^[^a-z0-9]+/i, '');
+      const byTitle = (a, b) => sortKey(a.title).localeCompare(sortKey(b.title), undefined, {sensitivity: 'base'});
+      const articles = matches.filter((item) => item.type === 'article');
+      const projects = matches.filter((item) => item.type === 'project').sort(byTitle);
+      const groups = [];
+      const filtering = Boolean(query.trim()) || show !== 'all';
+      if (filtering) groups.push(Object.assign(new Option(`${matches.length} of ${items.length} found${matches.length ? ' — choose one' : ''}`, ''), {disabled: true}));
+      if (articles.length) groups.push(el('optgroup', {label: 'Your articles'}, ...articles.map((item) => new Option(label(item), `article:${item.id}`))));
+      if (projects.length) groups.push(el('optgroup', {label: 'Projects (A–Z)'}, ...projects.map((item) => new Option(label(item), String(item.index)))));
+      // the item open now stays in the list, so the list never shows something else as chosen
+      const open = state.article ? `article:${state.article}` : String(current().projectIndex);
+      const kept = [...groups].flatMap((g) => g.tagName === 'OPTGROUP' ? [...g.children] : [g]).some((o) => o.value === open);
+      if (!kept) { const now = items.find((item) => (item.type === 'article' ? `article:${item.id}` : String(item.index)) === open); if (now) groups.unshift(new Option(`${label(now)} (open)`, open)); }
       $('project-picker').replaceChildren(...groups);
+      $('project-picker').value = open;
+      if (filtering && !kept) $('project-picker').selectedIndex = 0;
     }
+    $('picker-find').addEventListener('input', fillPicker);
+    // Enter opens the first match; Escape clears the search
+    $('picker-find').addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') { $('picker-find').value = ''; fillPicker(); return; }
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      const first = [...$('project-picker').options].find((option) => option.value && !option.disabled && !option.textContent.endsWith('(open)'));
+      if (!first) return;
+      $('project-picker').value = first.value;
+      $('project-picker').dispatchEvent(new Event('change'));
+    });
     // an article's text as its page will show it: the tags the post text keeps, links only to web or site addresses
     // (the same tidy() as the post text: a pasted div becomes a paragraph, pasted pictures and styles go)
     function cleanHtml(html) {
@@ -3395,7 +3422,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
       <div class="ov-find">
         <label>Search projects and articles<input id="ov-search" type="search" placeholder="Title, text or tag" autocomplete="off" /></label>
         <label>Type<select id="ov-type"><option value="all">All items</option><option value="article">Articles</option><option value="project">Projects</option></select></label>
-        <label>Status<select id="ov-status"><option value="all">Any status</option><option value="draft">Draft</option><option value="ready">Ready to publish</option><option value="published">Published articles</option><option value="todo">Projects to review</option><option value="reviewed">Reviewed projects</option><option value="no-text">No body text</option></select></label>
+        <label>Status<select id="ov-status"><option value="all">Any status</option><option value="draft">Draft</option><option value="ready">Ready to publish</option><option value="published">Published articles</option><option value="todo">Projects to review</option><option value="reviewed">Reviewed projects</option><option value="changed">Changes not on the site yet</option><option value="hidden">Off the wall</option><option value="no-text">No body text</option></select></label>
         <label>Kind<select id="ov-kind"><option value="all">Any kind</option><option value="archive-project">Archive project</option></select></label>
         <label>Category<select id="ov-category"><option value="all">Any category</option></select></label>
         <label>Pictures<select id="ov-pictures"><option value="all">With or without</option><option value="none">No pictures yet</option><option value="some">Has pictures</option></select></label>
