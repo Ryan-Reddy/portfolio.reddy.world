@@ -169,6 +169,20 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     details.box[data-state="done"]:not([open]), details.box[data-state="quiet"]:not([open]) { opacity: .55; }
     details.box:not([open]):hover, details.box:not([open]):focus-within { opacity: 1; }
     .box-list, .pic-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+    .edit-dialog { width: min(52rem, calc(100vw - 2rem)); border: 1px solid #c9bfae; border-radius: 8px; padding: 1.25rem; }
+    .edit-dialog h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
+    .edit-tools, .edit-actions, .edit-ratios { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+    .edit-tools { margin: .75rem 0; }
+    .edit-ratios button[aria-pressed="true"] { outline: 2px solid currentColor; }
+    .edit-stage { position: relative; margin: 0 auto; touch-action: none; overflow: hidden; }
+    .edit-stage img { display: block; width: 100%; height: 100%; object-fit: fill; }
+    .edit-crop { position: absolute; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .55); outline: 2px solid #fff; cursor: move; }
+    .edit-handle { position: absolute; width: 16px; height: 16px; background: #fff; border: 1px solid #333; }
+    .edit-handle[data-corner="nw"] { left: 0; top: 0; cursor: nwse-resize; }
+    .edit-handle[data-corner="ne"] { right: 0; top: 0; cursor: nesw-resize; }
+    .edit-handle[data-corner="sw"] { left: 0; bottom: 0; cursor: nesw-resize; }
+    .edit-handle[data-corner="se"] { right: 0; bottom: 0; cursor: nwse-resize; }
+    .edit-actions { margin-top: .75rem; }
     .near-dialog { max-width: min(42rem, calc(100vw - 2rem)); border: 1px solid #c9bfae; border-radius: 8px; padding: 1.25rem; }
     .near-dialog h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
     .near-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: .9rem 0; }
@@ -683,6 +697,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     import {placeTextImages,projectEditorText} from '../lib/text-media.js';
     import {labelSourceLinks} from '../lib/source-links.js';
     import {pictureHash,findPicture,putPicture,duplicateCopies,removeCopies,photoDifferenceHash,similarPicture,replacePicture} from '../lib/desk-picture-records.js';
+    import {RATIOS,normalizeEdit,cropPixels,fitRatio,applyEdit,undoEdit,editKey,rotatedSize} from '../lib/photo-edit.js';
     const DATA = JSON.parse(document.querySelector('#queue-data').textContent);
     const STORE = 'reddy-world-image-metadata-v4';
     const PREVIOUS = 'reddy-world-image-metadata-v3';
@@ -705,9 +720,13 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     function hydrateProjectPictures() {
       for(const project of DATA.projects)project.images=project.images.filter(image=>!image.pictureId || !state.projects[project.id]?.pictures?.[image.pictureId]?.removed);
       for (const project of DATA.projects) for (const [id,picture] of Object.entries(state.projects[project.id]?.pictures ?? {})) {
-        if (picture.removed || project.images.some(image=>image.pictureId===id)) continue;
+        const shown=project.images.find(image=>image.pictureId===id);
+        // a crop or turn made on the desk: the strip and the text show it too
+        if (shown && !picture.removed && shown.editKey!==editKey(picture)) {shown.editKey=editKey(picture);editedPhoto(picture).then(src=>{if(src && shown.editKey===editKey(picture)){shown.src=src;render();}});}
+        if (picture.removed || shown) continue;
         const url='/portfolio/images/project-uploads/'+project.id+'/'+id+'.webp';
         project.images.push({key:project.id+'::'+url,url,src:photoUrls.get(picture.path) || url,pictureId:id,index:project.images.length+1,width:0,height:0,existingDescription:'',alt:picture.alt ?? '',description:'',keywords:[],credit:null,wordpress:{title:picture.name,caption:'',alt:'',file:picture.name},nearby:[],nearbySuggestions:[],suggestions:[]});
+        {const image=project.images.at(-1);image.editKey=editKey(picture);if(picture.edit)editedPhoto(picture).then(src=>{if(src && image.editKey===editKey(picture)){image.src=src;render();}});}
         if (!photoUrls.has(picture.path) && window.deskSync?.picture) window.deskSync.picture(picture.path).then(src=>{if(src){photoUrls.set(picture.path,src);const image=project.images.find(image=>image.pictureId===id);if(image)image.src=src;render();}}).catch(()=>{});
       }
     }
@@ -1954,8 +1973,128 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
     // ---------- an article's pictures: uploaded to the account (reddy.world's /api/desk-upload), private until published ----------
     // In the text a picture is <figure data-picture="id">; the article keeps {pictures: {id: {path, name, alt}}, hero: id}.
     const photoUrls = new Map();
+    // ---------- crop and turn (src/lib/photo-edit.js): the original stays; the desk draws the edit ----------
+    const editedUrls = new Map();
+    async function photoSource(picture) {
+      if (photoUrls.has(picture.path)) return photoUrls.get(picture.path);
+      const src = await window.deskSync?.picture?.(picture.path).catch(() => null);
+      if (src) photoUrls.set(picture.path, src);
+      return src ?? null;
+    }
+    function loadImage(src) { return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = src; }); }
+    // the photo turned (and cropped) on a canvas, as an object URL
+    async function drawEdited(src, edit, {crop = true, max = 1600} = {}) {
+      const img = await loadImage(src);
+      const turned = rotatedSize(img.naturalWidth, img.naturalHeight, edit?.rotate ?? 0);
+      const box = crop ? cropPixels(edit, img.naturalWidth, img.naturalHeight) : {left: 0, top: 0, ...turned};
+      const scale = Math.min(1, max / Math.max(box.width, box.height));
+      const canvas = el('canvas', {width: Math.round(box.width * scale), height: Math.round(box.height * scale)});
+      const context = canvas.getContext('2d');
+      context.scale(scale, scale);
+      context.translate(-box.left, -box.top);
+      context.translate(turned.width / 2, turned.height / 2);
+      context.rotate(((edit?.rotate ?? 0) * Math.PI) / 180);
+      context.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+      return URL.createObjectURL(blob);
+    }
+    async function editedPhoto(picture) {
+      if (!picture.edit) return photoSource(picture);
+      const key = editKey(picture);
+      if (!editedUrls.has(key)) editedUrls.set(key, photoSource(picture).then((src) => (src ? drawEdited(src, picture.edit) : null)).catch(() => null).then((url) => { if (!url) editedUrls.delete(key); return url; }));
+      return editedUrls.get(key);
+    }
+    const recordOf = (target) => (target.project ? state.projects[target.project] : state.articles[target.article]);
+    function storeEditedPicture(target, picture) {
+      const record = recordOf(target);
+      const next = {...record, pictures: {...record.pictures, [target.id]: picture}};
+      if (target.project) state.projects[target.project] = next; else state.articles[target.article] = next;
+      save(); render();
+      if (target.article) { renderPictureList(); renderReading(); } else { shownText.key = null; renderReading(); }
+    }
+    // The edit screen: turn, crop (free or a ratio), back to the original, undo; Save makes a new version
+    async function editPhoto(target) {
+      const picture = recordOf(target)?.pictures?.[target.id];
+      if (!picture) return;
+      const src = await photoSource(picture);
+      if (!src) { $('page-note').textContent = 'This photo cannot be opened yet: sign in first.'; return; }
+      const original = await loadImage(src);
+      let edit = {rotate: picture.edit?.rotate ?? 0, crop: picture.edit?.crop ?? {x: 0, y: 0, w: 1, h: 1}}, ratio = null;
+      const dialog = el('dialog', {className: 'edit-dialog'});
+      const stage = el('div', {className: 'edit-stage'});
+      const shot = el('img', {alt: 'The photo, turned'});
+      const box = el('div', {className: 'edit-crop'});
+      for (const corner of ['nw', 'ne', 'sw', 'se']) { const handle = el('span', {className: 'edit-handle'}); handle.dataset.corner = corner; box.append(handle); }
+      stage.append(shot, box);
+      const size = () => rotatedSize(original.naturalWidth, original.naturalHeight, edit.rotate);
+      const note = el('p', {className: 'hint'});
+      const placeBox = () => {
+        const {x, y, w, h} = edit.crop;
+        Object.assign(box.style, {left: x * 100 + '%', top: y * 100 + '%', width: w * 100 + '%', height: h * 100 + '%'});
+        const px = cropPixels(edit, original.naturalWidth, original.naturalHeight);
+        note.textContent = `${px.width} × ${px.height} px` + (px.width < 1200 ? ' · small for a full-width photo' : '');
+      };
+      const drawTurned = async () => { shot.src = await drawEdited(src, {rotate: edit.rotate}, {crop: false, max: 1400}); const {width, height} = size(); stage.style.aspectRatio = `${width} / ${height}`; stage.style.width = `min(100%, calc(60vh * ${(width / height).toFixed(4)}))`; placeBox(); };
+      const button = (text, action, label) => { const b = el('button', {type: 'button', textContent: text}); if (label) b.setAttribute('aria-label', label); b.addEventListener('click', action); return b; };
+      const turn = (by) => async () => { edit = {rotate: (edit.rotate + by + 360) % 360, crop: {x: 0, y: 0, w: 1, h: 1}}; if (ratio) edit.crop = fitRatio(edit.crop, ratio, size().width, size().height); await drawTurned(); };
+      const ratios = el('div', {className: 'edit-ratios', role: 'group'});
+      ratios.setAttribute('aria-label', 'Crop shape');
+      for (const [name, value] of Object.entries(RATIOS)) {
+        const b = button(name === 'free' ? 'Free' : name, () => {
+          ratio = value;
+          for (const other of ratios.children) other.setAttribute('aria-pressed', String(other === b));
+          if (value) edit.crop = fitRatio({x: 0, y: 0, w: 1, h: 1}, value, size().width, size().height);
+          placeBox();
+        });
+        b.setAttribute('aria-pressed', String(!value));
+        ratios.append(b);
+      }
+      // drag the box to move it, a corner to resize it (a ratio keeps its shape)
+      let drag = null;
+      box.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        const rect = stage.getBoundingClientRect();
+        drag = {corner: event.target.dataset.corner, start: {x: event.clientX, y: event.clientY}, crop: {...edit.crop}, rect};
+        box.setPointerCapture(event.pointerId);
+      });
+      box.addEventListener('pointermove', (event) => {
+        if (!drag) return;
+        const dx = (event.clientX - drag.start.x) / drag.rect.width, dy = (event.clientY - drag.start.y) / drag.rect.height;
+        const c = drag.crop, min = 0.05;
+        let {x, y, w, h} = c;
+        if (!drag.corner) { x = Math.min(Math.max(0, c.x + dx), 1 - c.w); y = Math.min(Math.max(0, c.y + dy), 1 - c.h); }
+        else {
+          const west = drag.corner.includes('w'), north = drag.corner.includes('n');
+          w = Math.max(min, west ? c.w - dx : c.w + dx); h = Math.max(min, north ? c.h - dy : c.h + dy);
+          if (ratio) { const {width, height} = size(); h = (w * width) / ratio / height; }
+          x = west ? c.x + c.w - w : c.x; y = north ? c.y + c.h - h : c.y;
+          if (x < 0 || y < 0 || x + w > 1 || y + h > 1) return;
+        }
+        edit.crop = {x, y, w, h};
+        placeBox();
+      });
+      const stop = () => { drag = null; };
+      box.addEventListener('pointerup', stop); box.addEventListener('pointercancel', stop);
+      const close = () => { dialog.close(); dialog.remove(); };
+      const history = picture.edits?.length ?? 0;
+      dialog.append(
+        el('h2', {textContent: 'Crop and turn'}),
+        el('p', {className: 'hint', textContent: 'The original stays in your account. Saving makes a new version of this photo; its place on the page and its description stay.'}),
+        el('div', {className: 'edit-tools'}, button('↺ Turn left', turn(-90)), button('↻ Turn right', turn(90)), ratios),
+        stage, note,
+        el('div', {className: 'edit-actions'},
+          button('Save', () => { storeEditedPicture(target, applyEdit(recordOf(target).pictures[target.id], normalizeEdit(edit))); close(); $('page-note').textContent = 'Photo saved as a new version. Undo last edit goes back.'; }),
+          button('Back to the original', () => { edit = {rotate: 0, crop: {x: 0, y: 0, w: 1, h: 1}}; ratio = null; for (const b of ratios.children) b.setAttribute('aria-pressed', String(b === ratios.firstChild)); drawTurned(); }),
+          Object.assign(button('Undo last edit', () => { storeEditedPicture(target, undoEdit(recordOf(target).pictures[target.id])); close(); $('page-note').textContent = 'Last edit undone.'; }), {disabled: !history}),
+          button('Cancel', close)));
+      dialog.addEventListener('cancel', (event) => { event.preventDefault(); close(); });
+      document.body.append(dialog);
+      dialog.showModal();
+      await drawTurned();
+    }
     function photoImg(picture, alt) {
       const img = el('img', {alt: alt ?? '', loading: 'lazy'});
+      if (picture.edit && picture.path) { editedPhoto(picture).then((src) => { if (src) img.src = src; }); return img; }
       const known = picture.src ?? photoUrls.get(picture.path); // a seeded draft's picture is already on the site
       if (known) img.src = known;
       else if (window.deskSync?.picture) window.deskSync.picture(picture.path).then((url) => { if (url) { photoUrls.set(picture.path, url); img.src = url; } }).catch(() => {});
@@ -2392,6 +2531,8 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
       lead.addEventListener('click', () => { setArticle('hero', article.hero === id ? undefined : id); renderPictureList(); });
       const place = el('button', {type: 'button', textContent: 'Add to page'});
       place.addEventListener('click', () => placePicture(id));
+      const crop = el('button', {type: 'button', textContent: picture.edit ? 'Crop and turn (edited)' : 'Crop and turn'});
+      crop.addEventListener('click', () => editPhoto({article: state.article, id}));
       const remove = el('button', {type: 'button', className: 'quiet', textContent: 'Remove image'});
       remove.addEventListener('click', () => {
         const current = state.articles[state.article];
@@ -2405,7 +2546,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
         el('span', {className: 'row-label', textContent: 'Tags'}), chips,
         el('details', {className: 'drawer'}, el('summary', {textContent: 'Ideas'}), el('div', {}, ideas.tabs, ideas.list, ideas.hint)),
         el('div', {className: 'row2'}, el('label', {}, 'Photographer', credit('name', 'Name as it should appear')), el('label', {}, 'Photographer website', credit('url', 'https://…'))),
-        el('div', {className: 'row'}, lead, place, remove)));
+        el('div', {className: 'row'}, lead, place, crop, remove)));
       return row;
     }
     function renderPictureList() {
@@ -2985,6 +3126,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
         } else showTab(mode === 'page' ? 'project' : mode);
       },
       uploadPictures: () => {placeAdded=false;$('pic-input').click();},
+      editSelectedPhoto: () => { const {project, image} = current(); if (image.pictureId) editPhoto({project: project.id, id: image.pictureId}); },
       insertSelectedPicture: () => {
         const {project, image} = current();
         showTab('project'); renderReading();
