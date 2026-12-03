@@ -33,6 +33,7 @@
 //   node scripts/import-image-keywords.mjs desk.json [--dry-run]
 // It holds only what he changed, so every project is read, done or not, and his value
 // replaces the archive's; it also carries the short summary and the post's text.
+import { fixedTitle } from '../src/lib/title-fixes.js';
 import { readFileSync, writeFileSync, readdirSync, existsSync, unlinkSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { isFileNameCaption, isMachineAlt, fallbackAlt } from '../src/lib/alt-text.js';
@@ -201,7 +202,8 @@ export function applyDesk(state, data) {
     if (!post) { if (!Object.values(record).every((v) => !filled(v) || v === false)) report.unmatched.push(projectId); continue; }
     const portfolio = projectId.split('/')[0];
     const before = JSON.stringify(post);
-    if (filled(record.title)) post.edited_title = clean(record.title);
+    // a title the desk still holds in old CAPS becomes its fixed one (src/lib/title-fixes.js)
+    if (filled(record.title)) post.edited_title = clean(fixedTitle(projectId, record.title));
     if (Object.hasOwn(record,'pageLayout')) post.pageLayout=pageLayout(record.pageLayout);
     if (Object.hasOwn(record,'bannerVideo')) post.bannerVideo=bannerVideo(record.bannerVideo);
     if (Object.hasOwn(record,'bannerFocus')) post.bannerFocus=bannerFocus(record.bannerFocus);

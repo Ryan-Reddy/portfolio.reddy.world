@@ -734,6 +734,7 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
   <script>
     import {nextToReview,rememberPlace,resumeCursor} from '../lib/desk-progress.js';
     import {allDeskItems,findDeskItems} from '../lib/desk-items.js';
+    import {fixStateTitles} from '../lib/title-fixes.js';
     import {VIDEO_KEY,videoKey,videoFor} from '../lib/article-video.js';
     import {uploadedVideoUrl,VIDEO_UPLOAD_LIMIT} from '../lib/uploaded-video.js';
     import {placeTextImages,projectEditorText} from '../lib/text-media.js';
@@ -754,7 +755,8 @@ const queue = JSON.stringify({ keywordSearch,automaticDeskPublishing:AUTOMATIC_D
         return {...empty, ...JSON.parse(saved)};
       } catch { return {...empty}; }
     };
-    const state = read();
+    // old ALL CAPS titles in a saved desk become their fixed ones (src/lib/title-fixes.js)
+    const state = fixStateTitles(read());
     // A draft prepared in the repo joins Ryan's drafts once, before the account copy merges in (desk-sync.js).
     // Unstamped, so a draft he deleted on another device stays deleted in the merge.
     state.articles ??= {};

@@ -13,6 +13,7 @@ import {publicationSnapshot,restoredState} from './desk-history.js';
 import { stamp, snapshotOf, mergeStates, sameWork, summarize, applyExport } from './desk-store.js';
 import {allDeskItems,findDeskItems,deskCategories,wallKey} from './desk-items.js';
 import {pendingEntries,pendingItems,autoPublishAt,lastPublish} from './desk-pending.js';
+import {fixStateTitles} from './title-fixes.js';
 
 const desk = window.imageDesk;
 const $ = (id) => document.getElementById(id);
@@ -48,6 +49,7 @@ function show(next) {
 function apply(merged, { keepPlace }) {
   if (keepPlace){merged.cursor=desk.state.cursor;merged.article=desk.state.article;merged.place=desk.state.place;}
   else merged.cursor=desk.resumeCursor(merged);
+  fixStateTitles(merged); // the account's copy can hold old ALL CAPS titles too
   for (const key of Object.keys(desk.state)) if (!(key in merged)) delete desk.state[key];
   Object.assign(desk.state, merged);
   snap = snapshotOf(desk.state);

@@ -97,6 +97,8 @@ export function deskProjects() {
       id: `${portfolio.id}/${post.slug}`,
       portfolio: portfolio.name,
       title: post.title.trim(),
+      // WordPress's own title, for "Use original title" (the post's title above is the edited one)
+      originalTitle: String(raw.title ?? post.title).trim(),
       published: String(post.published ?? '').slice(0, 10),
       craft: post.craft ?? '',
       pageLayout:post.pageLayout ?? 'cover', bannerVideo:post.bannerVideo ?? '', bannerFocus:post.bannerFocus ?? 'center',
