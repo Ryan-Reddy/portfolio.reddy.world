@@ -120,7 +120,11 @@ const pictureObject = (m, i) => (p.subject ? subjectImageObject(imageObject(m, i
 
 // the breadcrumb goes to the wall, and to the wall showing this project's craft alone (src/lib/wall-craft.js)
 const workUrl = `${ORIGIN}/#work`;
-const craftUrl = `${ORIGIN}/?craft=${post.wallCraft}`;
+// a friend's profile is not on the wall: its crumb is reddy.world's friends page, which lists it
+const friendsUrl = `${ORIGIN}/friends`;
+const crumb = post.friends ? { name: 'Friends', url: friendsUrl } : { name: CRAFTS[post.wallCraft], url: `${ORIGIN}/?craft=${post.wallCraft}` };
+// what such a profile says (where someone lives, what they study) was written then: "As of 2013"
+const asOf = post.friends ? String(post.date || '').slice(0, 4) : '';
 
 const jsonLd = [
   {
@@ -147,7 +151,7 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Work', item: workUrl },
-      { '@type': 'ListItem', position: 2, name: CRAFTS[post.wallCraft], item: craftUrl },
+      { '@type': 'ListItem', position: 2, name: crumb.name, item: crumb.url },
       { '@type': 'ListItem', position: 3, name, item: pageUrl },
     ],
   },
@@ -157,7 +161,7 @@ const article = isPost ? { published: post.published, modified: post.modified, s
 <Base title={fitTitle(`${name} — ${p.brand} | Ryan Reddy`, `${name} — ${p.brand}`, name)} description={description} image={shareImage} active={p.id} jsonLd={jsonLd} type={isPost ? 'article' : 'website'} article={article}>
   <article class:list={['project-page','page-layout', { 'comp-card': comp }]} data-page-layout={layout} data-has-banner={Boolean(hero || banner)} style={`--banner-focus:${bannerFocus(post.bannerFocus)}`} data-desk-project={`${p.id}/${post.slug}`}>
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href={workUrl}>Work</a> <span aria-hidden="true">/</span> <a href={craftUrl}>{CRAFTS[post.wallCraft]}</a>
+      <a href={workUrl}>Work</a> <span aria-hidden="true">/</span> <a href={crumb.url}>{crumb.name}</a>
     </nav>
 
     {comp && (
@@ -179,6 +183,7 @@ const article = isPost ? { published: post.published, modified: post.modified, s
         <time datetime={post.published}>{formatDate(post.date)}</time>
         {post.kinds.length > 0 && <span>&bull; {post.kinds.map((k) => KIND_LABEL[k]).join(', ')}</span>}
         {post.lang === 'nl' && <span>&bull; In Dutch</span>}
+        {asOf && <span>&bull; As of {asOf}</span>}
       </div>
       <h1 class="modal-title">{post.title.trim()}</h1>
       {post.summary && <p class="post-summary">{post.summary}</p>}
@@ -225,13 +230,22 @@ const article = isPost ? { published: post.published, modified: post.modified, s
       </section>
     )}
 
-    <section class="cta" aria-label="Contact about this project">
-      <p>{p.cta.line}</p>
-      <div class="cta-links">
-        <a class="btn-cta" href={contactUrl({ project: post.slug })}>{p.cta.button}</a>
-        <a class="door" href="/">See all my work →</a>
-      </div>
-    </section>
+    {post.friends ? (
+      <section class="cta" aria-label="Friends and fellow makers">
+        <div class="cta-links">
+          <a class="btn-cta" href={friendsUrl}>Friends and fellow makers</a>
+          <a class="door" href="/">See all my work →</a>
+        </div>
+      </section>
+    ) : (
+      <section class="cta" aria-label="Contact about this project">
+        <p>{p.cta.line}</p>
+        <div class="cta-links">
+          <a class="btn-cta" href={contactUrl({ project: post.slug })}>{p.cta.button}</a>
+          <a class="door" href="/">See all my work →</a>
+        </div>
+      </section>
+    )}
 
     {videos.length > 0 && (
       <section class="modal-gallery-section" aria-label="Videos">
