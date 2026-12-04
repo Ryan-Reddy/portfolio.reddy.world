@@ -39,6 +39,22 @@ export const LEFT_FOR = {
   rmaekers: { '29': 'https://reddy.world/contact', '446': 'https://reddy.world/friends' },
 };
 
+// Profiles of other artists that ReddyMaekers posted in March and April 2013 (Ryan, 2026-12-04: "move the
+// 2013 artist profiles to friends"). They are not Ryan's work: their pages stay at the same addresses,
+// marked as friends and "as of 2013", and the feed gives them the category FRIENDS_CATEGORY, which the
+// wall on reddy.world leaves out (its /friends page lists them instead). One more profile is one more id.
+export const FRIENDS = {
+  rmaekers: new Set([
+    '874', // Ewa Kielska
+    '800', // Jelte Reinders
+    '868', // Meghan Sile Catherina
+    '939', // Ode to Heleen Blanken
+    '855', // Doorgedraaid
+  ]),
+};
+export const FRIENDS_CATEGORY = 'Friends';
+export const isFriendsPost = (portfolio, post) => Boolean(FRIENDS[portfolio]?.has(String(post.id)));
+
 // Posts whose text is in Dutch, though the page around it is English: their text is marked lang="nl"
 // and the page says "In Dutch" (reddy.world#114: Dutch posts get Dutch pages first)
 const DUTCH = {
@@ -100,7 +116,12 @@ const COPY = {
     },
     // Ryan, 2026-10-25: "Meghan Sile Catherina", not her surname; the address
     // /rmaekers/meghan-sile-catherina/ and its redirects stay as they are
-    '868': { title: 'Meghan Sile Catherina' },
+    // Ryan, 2026-12-04: her site's address carries the surname #154 removed everywhere else, so that
+    // link goes; the rest of her profile stays
+    '868': {
+      title: 'Meghan Sile Catherina',
+      cut: ['<p style="text-align:center;">Site:\u00a0<a href="http://www.meghanvanlil.com/" target="_blank">meghanvanlil.com</a></p>\n'],
+    },
   },
   vaguelyvulgar: {
     // one page: the photographs and the measurements (Ryan, 2026-10-25). The weight was
