@@ -3,7 +3,7 @@ import rrproductions from '../data/rrproductions.json';
 import vaguelyvulgar from '../data/vaguelyvulgar.json';
 import { hasResizer } from './media-url.js';
 import { BRAND } from './brands.js';
-import { publicArchivePosts, curatedPost, textLang } from './archive-curation.js';
+import { publicArchivePosts, curatedPost, textLang, isFriendsPost, FRIENDS_CATEGORY } from './archive-curation.js';
 import { wallCraft } from './wall-craft.js';
 
 export const ORIGIN = 'https://reddy.world';
@@ -34,6 +34,8 @@ const lower = (xs) => xs.map((x) => x.trim().toLowerCase());
 const hasCat = (post, ...names) => lower(post.categories).some((c) => names.includes(c));
 const hasTag = (post, ...names) => post.tags.some((t) => names.includes(t));
 export const WHAT = [
+  // another artist's profile, not Ryan's work (archive-curation.js FRIENDS)
+  { id: 'friends', label: 'Friends', test: (p) => p.friends },
   { id: 'signage', label: 'Signage & lettering', test: (p) => hasTag(p, 'signage') || hasCat(p, 'signing') },
   { id: 'light', label: 'Light', test: (p) => hasTag(p, 'light') },
   { id: 'furniture', label: 'Furniture', test: (p) => hasTag(p, 'furniture') || hasCat(p, 'furniture') },
@@ -54,10 +56,14 @@ export const portfolios = [rmaekers, rrproductions, vaguelyvulgar].map((p) => ({
   ...EXTRA[p.id],
   brand: BRAND[p.id],
   posts: publicArchivePosts(p.id, p.posts).map((post) => {
-    const full = { ...curatedPost(p.id, post), ...(post.edited_title ? {title: post.edited_title} : {}), portfolio: p.id, path: `/${p.id}/${post.slug}/` };
+    const curated = curatedPost(p.id, post);
+    const friends = isFriendsPost(p.id, post);
+    const full = { ...curated, ...(post.edited_title ? {title: post.edited_title} : {}), portfolio: p.id, path: `/${p.id}/${post.slug}/`,
+      // a friend's profile carries the category the wall leaves out (rss.xml), and no craft of Ryan's
+      ...(friends ? { friends, categories: [...curated.categories, FRIENDS_CATEGORY] } : {}) };
     // videos another (hidden) post of the same site recorded, shown on this one: public YouTube videos only
     const films = full.films ? (p.posts.find((x) => String(x.id) === String(full.films))?.videos ?? []).filter((v) => v.kind === 'youtube' && v.status === 'public') : [];
-    return { ...full, films, kinds: kindsOf(full), lang: textLang(p.id, post), wallCraft: wallCraft(p.id, full) };
+    return { ...full, films, kinds: kindsOf(full), lang: textLang(p.id, post), wallCraft: friends ? undefined : wallCraft(p.id, full) };
   }),
 }));
 
@@ -135,6 +141,8 @@ export function altFor(post, media, index) {
  * (Ryan, 2026-10-16: "add more keywords to these sentences").
  */
 export function contextOf(post) {
+  // a friend's profile is not work by ReddyMaekers: "Friends of ReddyMaekers, 2013"
+  if (post.friends) return `Friends of ${BRAND[post.portfolio]}, ${String(post.date || '').slice(0, 4)}`;
   const kind = post.kinds.map((k) => KIND_LABEL[k])[0];
   // an undated page (the modelling measurements) gets no year: they are current, not 2016's
   const year = post.undated ? '' : String(post.date || '').slice(0, 4);

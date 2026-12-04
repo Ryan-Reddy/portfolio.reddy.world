@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { curatedPost, isPublicArchivePost, LEFT_FOR, textLang, WORKING_NOTE } from '../src/lib/archive-curation.js';
+import { curatedPost, FRIENDS_CATEGORY, isFriendsPost, isPublicArchivePost, LEFT_FOR, textLang, WORKING_NOTE } from '../src/lib/archive-curation.js';
 import { wallCraft } from '../src/lib/wall-craft.js';
 
 const read = (key) => JSON.parse(readFileSync(new URL(`../src/data/${key}.json`, import.meta.url), 'utf-8'));
@@ -75,4 +75,25 @@ test('a project page names the craft the wall files it under', () => {
   assert.equal(wallCraft('rmaekers', post('rmaekers', 'lanterns')), 'signs');
   assert.equal(wallCraft('vaguelyvulgar', post('vaguelyvulgar', 'photo-cv')), 'performance');
   assert.equal(wallCraft('rmaekers', { slug: 'x', title: 'X', categories: ['CLUBS'], craft: 'art' }), 'art');
+});
+
+// Ryan, 2026-12-04: "move the 2013 artist profiles to friends"
+test('the five 2013 artist profiles are friends, and still published', () => {
+  const slugs = ['ewa-kielska-2', 'jelte-reinders-2', 'meghan-sile-catherina', 'heleen-blanken', 'doorgedraaid-2'];
+  const posts = read('rmaekers').posts;
+  const friends = posts.filter((p) => isFriendsPost('rmaekers', p));
+  assert.deepEqual(friends.map((p) => p.slug).sort(), [...slugs].sort());
+  for (const post of friends) {
+    assert.equal(isPublicArchivePost('rmaekers', post), true, post.slug);
+    assert.equal(post.date.slice(0, 4), '2013', post.slug);
+  }
+  assert.equal(FRIENDS_CATEGORY, 'Friends');
+});
+
+test('Meghan\'s profile keeps its words but not the site and Tumblr links that carry the surname', () => {
+  const post = read('rmaekers').posts.find((p) => String(p.id) === '868');
+  const curated = curatedPost('rmaekers', post);
+  assert.doesNotMatch(curated.content, /meghanvanlil/i);
+  assert.doesNotMatch(curated.content, /tumblr/i);
+  assert.match(curated.content, /studying photography/);
 });

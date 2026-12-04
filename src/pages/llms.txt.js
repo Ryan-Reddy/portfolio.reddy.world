@@ -17,7 +17,8 @@ export async function GET() {
   for (const p of portfolios) {
     lines.push(`## ${portfolioLabel(p)}`, '');
     for (const post of p.posts) {
-      const when = post.undated ? '' : ` (${formatDate(post.date)})`;
+      // another artist's profile is not Ryan's work, and what it says was true then
+      const when = post.friends ? ` (friends: another artist's profile, as of ${String(post.date).slice(0, 4)})` : post.undated ? '' : ` (${formatDate(post.date)})`;
       // Ryan's summary from the image desk, else WordPress's excerpt
       const blurb = post.summary || post.excerpt;
       const summary = blurb ? `: ${blurb}` : '';
