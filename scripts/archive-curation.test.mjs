@@ -90,9 +90,10 @@ test('the five 2013 artist profiles are friends, and still published', () => {
   assert.equal(FRIENDS_CATEGORY, 'Friends');
 });
 
-test('Meghan\'s profile keeps its words but not the site link that carries the surname', () => {
+test('Meghan\'s profile keeps its words but not the site and Tumblr links that carry the surname', () => {
   const post = read('rmaekers').posts.find((p) => String(p.id) === '868');
   const curated = curatedPost('rmaekers', post);
-  assert.doesNotMatch(curated.content, /meghanvanlil\.com/);
+  assert.doesNotMatch(curated.content, /meghanvanlil/i);
+  assert.doesNotMatch(curated.content, /tumblr/i);
   assert.match(curated.content, /studying photography/);
 });

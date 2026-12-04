@@ -116,11 +116,12 @@ const COPY = {
     },
     // Ryan, 2026-10-25: "Meghan Sile Catherina", not her surname; the address
     // /rmaekers/meghan-sile-catherina/ and its redirects stay as they are
-    // Ryan, 2026-12-04: her site's address carries the surname #154 removed everywhere else, so that
-    // link goes; the rest of her profile stays
+    // Ryan, 2026-12-04: her site's and her Tumblr's addresses carry the surname #154 removed everywhere
+    // else, so both links go ("remove the tumblr link too"); the rest of her profile stays
     '868': {
       title: 'Meghan Sile Catherina',
-      cut: ['<p style="text-align:center;">Site:\u00a0<a href="http://www.meghanvanlil.com/" target="_blank">meghanvanlil.com</a></p>\n'],
+      cut: ['<p style="text-align:center;">Site:\u00a0<a href="http://www.meghanvanlil.com/" target="_blank">meghanvanlil.com</a></p>\n',
+        '<p style="text-align:center;">TUMBLR: <a href="http://meghanvanlil.tumblr.com/" target="_blank">TUMBLR</a></p>'],
     },
   },
   vaguelyvulgar: {
