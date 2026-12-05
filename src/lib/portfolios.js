@@ -89,8 +89,8 @@ export const allPosts = portfolios
   .flatMap((p) => p.posts)
   .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-// Series and themes that cut across portfolios. Each one is a post tag with its own page
-// at /portfolio/theme/<tag>/ that lists every project across the portfolios.
+// Series and themes that cut across portfolios. Each one is a post tag. Its address, /portfolio/theme/<tag>/,
+// is answered by reddy.world with a 301 to the wall filtered to its craft (firebase.json there).
 export const THEME_TAGS = [
   { tag: 'signage', label: 'Signage & lettering',
     description: 'Signs, lightboxes, giant letters, banners and logos: lettering work by Ryan Reddy and ReddyMaekers, from club signage to a typewriter puzzle.' },
