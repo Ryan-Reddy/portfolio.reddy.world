@@ -2,583 +2,583 @@
   "source": "Bing Webmaster keyword research",
   "market": "NL",
   "language": "nl-NL",
-  "updatedAt": "2026-11-23T18:36:50.918Z",
+  "updatedAt": "2026-12-07T20:03:32.577Z",
   "keywords": {
     "signage": {
-      "recent": 24,
-      "previous": 17,
-      "end": "2026-11-21",
+      "recent": 19,
+      "previous": 25,
+      "end": "2026-12-05",
       "weeks": [
-        2,
-        5,
         3,
         7,
         10,
         5,
         6,
-        3
+        3,
+        5,
+        5
       ],
-      "fetchedAt": "2026-11-23T18:32:29.703Z"
+      "fetchedAt": "2026-12-07T19:59:03.766Z"
     },
     "digital signage": {
-      "recent": 17,
-      "previous": 18,
-      "end": "2026-11-21",
+      "recent": 21,
+      "previous": 13,
+      "end": "2026-12-05",
       "weeks": [
-        8,
-        5,
         3,
         2,
         3,
         5,
         5,
-        4
+        4,
+        3,
+        9
       ],
-      "fetchedAt": "2026-11-23T18:32:32.733Z"
+      "fetchedAt": "2026-12-07T19:59:07.754Z"
     },
     "interior design": {
-      "recent": 52,
-      "previous": 43,
-      "end": "2026-11-21",
+      "recent": 50,
+      "previous": 44,
+      "end": "2026-12-05",
       "weeks": [
-        7,
-        16,
         12,
         8,
         12,
         12,
         11,
-        17
+        17,
+        10,
+        12
       ],
-      "fetchedAt": "2026-11-23T18:32:35.586Z"
+      "fetchedAt": "2026-12-07T19:59:10.669Z"
     },
     "photography": {
-      "recent": 48,
-      "previous": 65,
-      "end": "2026-11-21",
+      "recent": 57,
+      "previous": 39,
+      "end": "2026-12-05",
       "weeks": [
-        18,
-        30,
         10,
         7,
         12,
         10,
         17,
-        9
+        9,
+        18,
+        13
       ],
-      "fetchedAt": "2026-11-23T18:32:37.260Z"
+      "fetchedAt": "2026-12-07T19:59:11.935Z"
     },
     "industrial design": {
-      "recent": 15,
-      "previous": 18,
-      "end": "2026-11-21",
+      "recent": 18,
+      "previous": 17,
+      "end": "2026-12-05",
       "weeks": [
-        10,
-        1,
         2,
         5,
         4,
         6,
         4,
-        1
+        1,
+        8,
+        5
       ],
-      "fetchedAt": "2026-11-23T18:32:52.940Z"
+      "fetchedAt": "2026-12-07T19:59:27.156Z"
     },
     "sculpture": {
-      "recent": 40,
-      "previous": 27,
-      "end": "2026-11-21",
+      "recent": 43,
+      "previous": 35,
+      "end": "2026-12-05",
       "weeks": [
-        3,
-        8,
         12,
         4,
         10,
         9,
         15,
-        6
+        6,
+        14,
+        8
       ],
-      "fetchedAt": "2026-11-23T18:33:04.135Z"
+      "fetchedAt": "2026-12-07T19:59:38.716Z"
     },
     "graphic design": {
-      "recent": 39,
-      "previous": 54,
-      "end": "2026-11-21",
+      "recent": 44,
+      "previous": 44,
+      "end": "2026-12-05",
       "weeks": [
-        18,
-        14,
         10,
         12,
         14,
         8,
         9,
-        8
+        8,
+        14,
+        13
       ],
-      "fetchedAt": "2026-11-23T18:33:12.283Z"
+      "fetchedAt": "2026-12-07T19:59:47.390Z"
     },
     "lightbox": {
-      "recent": 21,
+      "recent": 39,
       "previous": 33,
-      "end": "2026-11-21",
+      "end": "2026-12-05",
       "weeks": [
-        6,
-        6,
         12,
         9,
         3,
         9,
         2,
-        7
+        7,
+        12,
+        18
       ],
-      "fetchedAt": "2026-11-23T18:33:20.944Z"
+      "fetchedAt": "2026-12-07T19:59:55.649Z"
     },
     "modelling": {
-      "recent": 23,
-      "previous": 19,
-      "end": "2026-11-21",
+      "recent": 17,
+      "previous": 25,
+      "end": "2026-12-05",
       "weeks": [
-        2,
-        4,
         8,
         5,
         4,
         8,
         3,
-        8
+        8,
+        2,
+        4
       ],
-      "fetchedAt": "2026-11-23T18:33:33.563Z"
+      "fetchedAt": "2026-12-07T20:00:08.015Z"
     },
     "photoshoot": {
-      "recent": 16,
-      "previous": 26,
-      "end": "2026-11-21",
+      "recent": 20,
+      "previous": 18,
+      "end": "2026-12-05",
       "weeks": [
-        5,
-        12,
         7,
         2,
         4,
         5,
         2,
-        5
+        5,
+        6,
+        7
       ],
-      "fetchedAt": "2026-11-23T18:33:34.778Z"
+      "fetchedAt": "2026-12-07T20:00:09.280Z"
     },
     "portfolio": {
-      "recent": 1728,
-      "previous": 1341,
-      "end": "2026-11-21",
+      "recent": 1493,
+      "previous": 1431,
+      "end": "2026-12-05",
       "weeks": [
-        424,
-        378,
         325,
         214,
         487,
         405,
         427,
-        409
+        409,
+        340,
+        317
       ],
-      "fetchedAt": "2026-11-23T18:33:37.223Z"
+      "fetchedAt": "2026-12-07T20:00:12.200Z"
     },
     "amsterdam": {
-      "recent": 2603,
-      "previous": 2717,
-      "end": "2026-11-21",
+      "recent": 2494,
+      "previous": 2586,
+      "end": "2026-12-05",
       "weeks": [
-        738,
-        768,
         596,
         615,
         741,
         634,
         598,
-        630
+        630,
+        592,
+        674
       ],
-      "fetchedAt": "2026-11-23T18:33:38.885Z"
+      "fetchedAt": "2026-12-07T20:00:13.847Z"
     },
     "decor": {
-      "recent": 38,
-      "previous": 57,
-      "end": "2026-11-21",
+      "recent": 49,
+      "previous": 42,
+      "end": "2026-12-05",
       "weeks": [
-        23,
-        17,
         10,
         7,
         9,
         16,
         5,
-        8
+        8,
+        6,
+        30
       ],
-      "fetchedAt": "2026-11-23T18:33:40.122Z"
+      "fetchedAt": "2026-12-07T20:00:15.524Z"
     },
     "meubilair": {
-      "recent": 90,
-      "previous": 88,
-      "end": "2026-11-21",
+      "recent": 107,
+      "previous": 84,
+      "end": "2026-12-05",
       "weeks": [
-        35,
-        20,
         18,
         15,
         16,
         35,
         16,
-        23
+        23,
+        37,
+        31
       ],
-      "fetchedAt": "2026-11-23T18:33:41.353Z"
+      "fetchedAt": "2026-12-07T20:00:16.783Z"
     },
     "interieur": {
-      "recent": 314,
-      "previous": 287,
-      "end": "2026-11-21",
+      "recent": 294,
+      "previous": 274,
+      "end": "2026-12-05",
       "weeks": [
-        83,
-        90,
         61,
         53,
         84,
         76,
         83,
-        71
+        71,
+        79,
+        61
       ],
-      "fetchedAt": "2026-11-23T18:33:42.558Z"
+      "fetchedAt": "2026-12-07T20:00:18.035Z"
     },
     "fotografie": {
-      "recent": 331,
-      "previous": 393,
-      "end": "2026-11-21",
+      "recent": 301,
+      "previous": 332,
+      "end": "2026-12-05",
       "weeks": [
-        125,
-        115,
         113,
         40,
         104,
         75,
         78,
-        74
+        74,
+        74,
+        75
       ],
-      "fetchedAt": "2026-11-23T18:33:50.689Z"
+      "fetchedAt": "2026-12-07T20:00:27.475Z"
     },
     "podium": {
-      "recent": 244,
-      "previous": 342,
-      "end": "2026-11-21",
+      "recent": 270,
+      "previous": 202,
+      "end": "2026-12-05",
       "weeks": [
-        133,
-        131,
         43,
         35,
         72,
         52,
         64,
-        56
+        56,
+        71,
+        79
       ],
-      "fetchedAt": "2026-11-23T18:33:55.203Z"
+      "fetchedAt": "2026-12-07T20:00:31.996Z"
     },
     "libreoffice": {
-      "recent": 3258,
-      "previous": 3005,
-      "end": "2026-11-21",
+      "recent": 3472,
+      "previous": 2993,
+      "end": "2026-12-05",
       "weeks": [
-        780,
-        792,
         710,
         723,
         826,
         734,
         827,
-        871
+        871,
+        826,
+        948
       ],
-      "fetchedAt": "2026-11-23T18:33:57.624Z"
+      "fetchedAt": "2026-12-07T20:00:34.473Z"
     },
     "formation": {
-      "recent": 8,
-      "previous": 2,
-      "end": "2026-11-21",
+      "recent": 6,
+      "previous": 7,
+      "end": "2026-12-05",
       "weeks": [
-        1,
-        0,
         1,
         0,
         2,
         4,
         2,
+        0,
+        4,
         0
       ],
-      "fetchedAt": "2026-11-23T18:33:59.294Z"
+      "fetchedAt": "2026-12-07T20:00:35.738Z"
     },
     "sketchup": {
-      "recent": 7365,
-      "previous": 6967,
-      "end": "2026-11-21",
+      "recent": 7361,
+      "previous": 6247,
+      "end": "2026-12-05",
       "weeks": [
-        2492,
-        2035,
         1344,
         1096,
         1729,
         2078,
         1832,
-        1726
+        1726,
+        1871,
+        1932
       ],
-      "fetchedAt": "2026-11-23T18:34:00.956Z"
+      "fetchedAt": "2026-12-07T20:00:37.007Z"
     },
     "fashion design": {
-      "recent": 51,
-      "previous": 43,
-      "end": "2026-11-21",
+      "recent": 56,
+      "previous": 49,
+      "end": "2026-12-05",
       "weeks": [
-        17,
-        6,
         10,
         10,
         19,
         10,
         11,
-        11
+        11,
+        13,
+        21
       ],
-      "fetchedAt": "2026-11-23T18:34:05.489Z"
+      "fetchedAt": "2026-12-07T20:00:40.776Z"
     },
     "tinkercad": {
-      "recent": 31523,
-      "previous": 23808,
-      "end": "2026-11-21",
+      "recent": 33386,
+      "previous": 24006,
+      "end": "2026-12-05",
       "weeks": [
-        7807,
-        7473,
         5074,
         3454,
         7667,
         7811,
         8025,
-        8020
+        8020,
+        8390,
+        8951
       ],
-      "fetchedAt": "2026-11-23T18:34:08.361Z"
+      "fetchedAt": "2026-12-07T20:00:43.284Z"
     },
     "thingiverse": {
-      "recent": 3722,
-      "previous": 3443,
-      "end": "2026-11-21",
+      "recent": 3906,
+      "previous": 3370,
+      "end": "2026-12-05",
       "weeks": [
-        959,
-        901,
         781,
         802,
         910,
         877,
         1010,
-        925
+        925,
+        976,
+        995
       ],
-      "fetchedAt": "2026-11-23T18:34:09.603Z"
+      "fetchedAt": "2026-12-07T20:00:44.559Z"
     },
     "startup": {
-      "recent": 94,
-      "previous": 87,
-      "end": "2026-11-21",
+      "recent": 110,
+      "previous": 66,
+      "end": "2026-12-05",
       "weeks": [
-        28,
-        28,
         19,
         12,
         15,
         20,
         29,
-        30
+        30,
+        26,
+        25
       ],
-      "fetchedAt": "2026-11-23T18:34:39.280Z"
+      "fetchedAt": "2026-12-07T20:01:14.600Z"
     },
     "activity": {
-      "recent": 36,
-      "previous": 22,
-      "end": "2026-11-21",
+      "recent": 35,
+      "previous": 24,
+      "end": "2026-12-05",
       "weeks": [
-        9,
-        6,
         3,
         4,
         9,
         8,
         9,
-        10
+        10,
+        11,
+        5
       ],
-      "fetchedAt": "2026-11-23T18:34:45.117Z"
+      "fetchedAt": "2026-12-07T20:01:21.223Z"
     },
     "incoming": {
-      "recent": 17,
+      "recent": 19,
       "previous": 17,
-      "end": "2026-11-21",
+      "end": "2026-12-05",
       "weeks": [
-        6,
-        4,
         3,
         4,
         7,
         3,
         2,
+        5,
+        7,
         5
       ],
-      "fetchedAt": "2026-11-23T18:34:49.793Z"
+      "fetchedAt": "2026-12-07T20:01:26.186Z"
     },
     "bondi sands": {
-      "recent": 43,
-      "previous": 31,
-      "end": "2026-11-21",
+      "recent": 44,
+      "previous": 29,
+      "end": "2026-12-05",
       "weeks": [
-        12,
-        7,
         5,
         7,
         5,
         12,
         15,
-        11
+        11,
+        10,
+        8
       ],
-      "fetchedAt": "2026-11-23T18:34:58.367Z"
+      "fetchedAt": "2026-12-07T20:01:35.245Z"
     },
     "ade": {
-      "recent": 596,
-      "previous": 2915,
-      "end": "2026-11-21",
+      "recent": 232,
+      "previous": 2549,
+      "end": "2026-12-05",
       "weeks": [
-        389,
-        445,
         542,
         1539,
         384,
         84,
         63,
-        65
+        65,
+        42,
+        62
       ],
-      "fetchedAt": "2026-11-23T18:35:02.946Z"
+      "fetchedAt": "2026-12-07T20:01:40.176Z"
     },
     "guns": {
-      "recent": 57,
-      "previous": 63,
-      "end": "2026-11-21",
+      "recent": 72,
+      "previous": 57,
+      "end": "2026-12-05",
       "weeks": [
-        13,
-        17,
         16,
         17,
         10,
         14,
         20,
-        13
+        13,
+        15,
+        24
       ],
-      "fetchedAt": "2026-11-23T18:35:05.825Z"
+      "fetchedAt": "2026-12-07T20:01:42.689Z"
     },
     "edo": {
-      "recent": 46,
-      "previous": 78,
-      "end": "2026-11-21",
+      "recent": 44,
+      "previous": 66,
+      "end": "2026-12-05",
       "weeks": [
-        8,
-        23,
         32,
         15,
         10,
         9,
         17,
-        10
+        10,
+        10,
+        7
       ],
-      "fetchedAt": "2026-11-23T18:35:07.486Z"
+      "fetchedAt": "2026-12-07T20:01:44.345Z"
     },
     "adr": {
-      "recent": 198,
-      "previous": 192,
-      "end": "2026-11-21",
+      "recent": 184,
+      "previous": 188,
+      "end": "2026-12-05",
       "weeks": [
-        55,
-        42,
         49,
         46,
         36,
         57,
         56,
-        49
+        49,
+        40,
+        39
       ],
-      "fetchedAt": "2026-11-23T18:35:13.291Z"
+      "fetchedAt": "2026-12-07T20:01:50.131Z"
     },
     "eda": {
-      "recent": 44,
-      "previous": 26,
-      "end": "2026-11-21",
+      "recent": 41,
+      "previous": 31,
+      "end": "2026-12-05",
       "weeks": [
-        6,
-        9,
         7,
         4,
         7,
         13,
         8,
-        16
+        16,
+        9,
+        8
       ],
-      "fetchedAt": "2026-11-23T18:35:14.944Z"
+      "fetchedAt": "2026-12-07T20:01:51.388Z"
     },
     "damson idris": {
-      "recent": 66,
-      "previous": 48,
-      "end": "2026-11-21",
+      "recent": 45,
+      "previous": 63,
+      "end": "2026-12-05",
       "weeks": [
-        14,
-        12,
         12,
         10,
         34,
         7,
         3,
-        22
+        22,
+        5,
+        15
       ],
-      "fetchedAt": "2026-11-23T18:35:19.115Z"
+      "fetchedAt": "2026-12-07T20:01:56.332Z"
     },
     "anitta": {
-      "recent": 8,
-      "previous": 11,
-      "end": "2026-11-21",
+      "recent": 12,
+      "previous": 9,
+      "end": "2026-12-05",
       "weeks": [
-        2,
-        3,
         2,
         4,
         2,
         1,
         1,
-        4
-      ],
-      "fetchedAt": "2026-11-23T18:35:28.470Z"
-    },
-    "air flow": {
-      "recent": 10,
-      "previous": 3,
-      "end": "2026-11-21",
-      "weeks": [
-        2,
-        1,
-        0,
-        0,
         4,
-        3,
-        3,
-        0
-      ],
-      "fetchedAt": "2026-11-23T18:35:41.045Z"
-    },
-    "muzzle": {
-      "recent": 13,
-      "previous": 14,
-      "end": "2026-11-21",
-      "weeks": [
         4,
-        3,
-        4,
-        3,
-        4,
-        3,
-        3,
         3
       ],
-      "fetchedAt": "2026-11-23T18:35:43.946Z"
+      "fetchedAt": "2026-12-07T20:02:06.406Z"
+    },
+    "air flow": {
+      "recent": 4,
+      "previous": 7,
+      "end": "2026-12-05",
+      "weeks": [
+        0,
+        0,
+        4,
+        3,
+        3,
+        0,
+        0,
+        1
+      ],
+      "fetchedAt": "2026-12-07T20:02:20.396Z"
+    },
+    "muzzle": {
+      "recent": 15,
+      "previous": 14,
+      "end": "2026-12-05",
+      "weeks": [
+        4,
+        3,
+        4,
+        3,
+        3,
+        3,
+        3,
+        6
+      ],
+      "fetchedAt": "2026-12-07T20:02:23.780Z"
     },
     "hamster ball": {
       "recent": 2,
@@ -597,420 +597,420 @@
       "fetchedAt": "2026-11-16T16:14:40.809Z"
     },
     "amfi": {
-      "recent": 102,
-      "previous": 75,
-      "end": "2026-11-21",
+      "recent": 110,
+      "previous": 91,
+      "end": "2026-12-05",
       "weeks": [
-        14,
-        23,
         18,
         20,
         23,
         30,
         25,
-        24
+        24,
+        31,
+        30
       ],
-      "fetchedAt": "2026-11-23T18:35:50.012Z"
+      "fetchedAt": "2026-12-07T20:02:32.093Z"
     },
     "oxford": {
-      "recent": 305,
-      "previous": 278,
-      "end": "2026-11-21",
+      "recent": 295,
+      "previous": 267,
+      "end": "2026-12-05",
       "weeks": [
-        78,
-        87,
         76,
         37,
         88,
         66,
         65,
-        86
+        86,
+        72,
+        72
       ],
-      "fetchedAt": "2026-11-23T18:36:00.436Z"
+      "fetchedAt": "2026-12-07T20:02:43.290Z"
     },
     "rotterdam": {
-      "recent": 1900,
-      "previous": 1784,
-      "end": "2026-11-21",
+      "recent": 1869,
+      "previous": 1732,
+      "end": "2026-12-05",
       "weeks": [
-        494,
-        491,
         438,
         361,
         481,
         452,
         530,
-        437
+        437,
+        448,
+        454
       ],
-      "fetchedAt": "2026-11-23T18:36:02.110Z"
+      "fetchedAt": "2026-12-07T20:02:44.561Z"
     },
     "new amsterdam": {
-      "recent": 586,
-      "previous": 558,
-      "end": "2026-11-21",
+      "recent": 849,
+      "previous": 490,
+      "end": "2026-12-05",
       "weeks": [
-        179,
-        167,
         116,
         96,
         139,
         139,
         137,
-        171
+        171,
+        383,
+        158
       ],
-      "fetchedAt": "2026-11-23T18:36:03.782Z"
+      "fetchedAt": "2026-12-07T20:02:46.213Z"
     },
     "maastricht": {
-      "recent": 1137,
-      "previous": 1256,
-      "end": "2026-11-21",
+      "recent": 1093,
+      "previous": 1207,
+      "end": "2026-12-05",
       "weeks": [
-        317,
-        329,
         319,
         291,
         319,
         278,
         262,
-        278
+        278,
+        284,
+        269
       ],
-      "fetchedAt": "2026-11-23T18:36:04.998Z"
+      "fetchedAt": "2026-12-07T20:02:47.855Z"
     },
     "groningen": {
-      "recent": 1240,
-      "previous": 1192,
-      "end": "2026-11-21",
+      "recent": 1187,
+      "previous": 1222,
+      "end": "2026-12-05",
       "weeks": [
-        304,
-        306,
         270,
         312,
         319,
         321,
         301,
-        299
+        299,
+        292,
+        295
       ],
-      "fetchedAt": "2026-11-23T18:36:07.858Z"
+      "fetchedAt": "2026-12-07T20:02:51.192Z"
     },
     "angle": {
-      "recent": 152,
-      "previous": 59,
-      "end": "2026-11-21",
+      "recent": 158,
+      "previous": 94,
+      "end": "2026-12-05",
       "weeks": [
-        17,
-        10,
         12,
         20,
         28,
         34,
         41,
-        49
+        49,
+        34,
+        34
       ],
-      "fetchedAt": "2026-11-23T18:36:16.944Z"
+      "fetchedAt": "2026-12-07T20:02:59.483Z"
     },
     "architecture": {
-      "recent": 78,
-      "previous": 90,
-      "end": "2026-11-21",
+      "recent": 71,
+      "previous": 65,
+      "end": "2026-12-05",
       "weeks": [
-        24,
-        38,
         11,
         17,
         20,
         17,
         22,
-        19
+        19,
+        23,
+        7
       ],
-      "fetchedAt": "2026-11-23T18:36:22.714Z"
+      "fetchedAt": "2026-12-07T20:03:05.299Z"
     },
     "edifice": {
-      "recent": 11,
-      "previous": 12,
-      "end": "2026-11-21",
+      "recent": 10,
+      "previous": 10,
+      "end": "2026-12-05",
       "weeks": [
         2,
-        5,
-        2,
         3,
         2,
         3,
         3,
-        3
+        3,
+        3,
+        1
       ],
-      "fetchedAt": "2026-11-23T18:36:25.615Z"
+      "fetchedAt": "2026-12-07T20:03:07.836Z"
     },
     "construction": {
-      "recent": 45,
-      "previous": 32,
-      "end": "2026-11-21",
+      "recent": 41,
+      "previous": 33,
+      "end": "2026-12-05",
       "weeks": [
-        10,
-        9,
         3,
         10,
         8,
         12,
         11,
-        14
+        14,
+        7,
+        9
       ],
-      "fetchedAt": "2026-11-23T18:36:26.851Z"
+      "fetchedAt": "2026-12-07T20:03:09.525Z"
     },
     "vestibule": {
-      "recent": 40,
-      "previous": 38,
-      "end": "2026-11-21",
+      "recent": 43,
+      "previous": 28,
+      "end": "2026-12-05",
       "weeks": [
-        13,
-        12,
         6,
         7,
         11,
         4,
         12,
-        13
+        13,
+        11,
+        7
       ],
-      "fetchedAt": "2026-11-23T18:36:30.215Z"
+      "fetchedAt": "2026-12-07T20:03:12.045Z"
     },
     "structure": {
-      "recent": 16,
-      "previous": 19,
-      "end": "2026-11-21",
+      "recent": 19,
+      "previous": 20,
+      "end": "2026-12-05",
       "weeks": [
-        5,
-        4,
         6,
         4,
         6,
         4,
         3,
-        3
+        3,
+        5,
+        8
       ],
-      "fetchedAt": "2026-11-23T18:36:32.403Z"
+      "fetchedAt": "2026-12-07T20:03:13.730Z"
     },
     "arch": {
-      "recent": 72,
-      "previous": 58,
-      "end": "2026-11-21",
+      "recent": 70,
+      "previous": 65,
+      "end": "2026-12-05",
       "weeks": [
-        16,
-        14,
         14,
         14,
         17,
         20,
         16,
-        19
+        19,
+        14,
+        21
       ],
-      "fetchedAt": "2026-11-23T18:36:34.312Z"
+      "fetchedAt": "2026-12-07T20:03:15.405Z"
     },
     "enterprise architecture": {
-      "recent": 32,
-      "previous": 22,
-      "end": "2026-11-21",
+      "recent": 17,
+      "previous": 35,
+      "end": "2026-12-05",
       "weeks": [
-        5,
-        5,
         6,
         6,
         10,
         13,
         4,
+        5,
+        3,
         5
       ],
-      "fetchedAt": "2026-11-23T18:36:36.003Z"
+      "fetchedAt": "2026-12-07T20:03:17.079Z"
     },
     "framework": {
-      "recent": 153,
-      "previous": 107,
-      "end": "2026-11-21",
+      "recent": 151,
+      "previous": 124,
+      "end": "2026-12-05",
       "weeks": [
-        28,
-        29,
         24,
         26,
         35,
         39,
         46,
-        33
+        33,
+        38,
+        34
       ],
-      "fetchedAt": "2026-11-23T18:36:37.688Z"
+      "fetchedAt": "2026-12-07T20:03:18.337Z"
     },
     "area": {
-      "recent": 168,
-      "previous": 183,
-      "end": "2026-11-21",
+      "recent": 154,
+      "previous": 181,
+      "end": "2026-12-05",
       "weeks": [
-        48,
-        49,
         48,
         38,
         40,
         55,
         38,
-        35
+        35,
+        35,
+        46
       ],
-      "fetchedAt": "2026-11-23T18:36:40.614Z"
+      "fetchedAt": "2026-12-07T20:03:21.649Z"
     },
     "metropolitan statistical area": {
       "recent": 32,
-      "previous": 42,
-      "end": "2026-11-21",
+      "previous": 36,
+      "end": "2026-12-05",
       "weeks": [
-        13,
-        10,
         8,
         11,
         11,
         6,
         10,
-        5
+        5,
+        11,
+        6
       ],
-      "fetchedAt": "2026-11-23T18:36:42.289Z"
+      "fetchedAt": "2026-12-07T20:03:23.330Z"
     },
     "country": {
-      "recent": 129,
-      "previous": 131,
-      "end": "2026-11-21",
+      "recent": 171,
+      "previous": 112,
+      "end": "2026-12-05",
       "weeks": [
-        41,
-        31,
         37,
         22,
         25,
         28,
         38,
-        38
+        38,
+        44,
+        51
       ],
-      "fetchedAt": "2026-11-23T18:36:47.988Z"
+      "fetchedAt": "2026-12-07T20:03:30.034Z"
     },
     "region": {
-      "recent": 12,
-      "previous": 22,
-      "end": "2026-11-21",
+      "recent": 18,
+      "previous": 16,
+      "end": "2026-12-05",
       "weeks": [
-        7,
-        7,
         5,
         3,
         4,
         4,
         1,
-        3
+        3,
+        6,
+        8
       ],
-      "fetchedAt": "2026-11-23T18:36:49.237Z"
+      "fetchedAt": "2026-12-07T20:03:31.324Z"
     },
     "google": {
-      "recent": 2276357,
-      "previous": 2159087,
-      "end": "2026-11-21",
+      "recent": 2264120,
+      "previous": 2155550,
+      "end": "2026-12-05",
       "weeks": [
-        566556,
-        568046,
         519429,
         505056,
         566223,
         564842,
         571650,
-        573642
+        573642,
+        557671,
+        561157
       ],
-      "fetchedAt": "2026-11-23T18:34:14.122Z"
+      "fetchedAt": "2026-12-07T20:00:48.371Z"
     },
     "acne": {
-      "recent": 235,
-      "previous": 215,
-      "end": "2026-11-21",
+      "recent": 237,
+      "previous": 204,
+      "end": "2026-12-05",
       "weeks": [
-        84,
-        42,
         49,
         40,
         56,
         59,
         64,
-        56
+        56,
+        55,
+        62
       ],
-      "fetchedAt": "2026-11-23T18:34:21.229Z"
+      "fetchedAt": "2026-12-07T20:00:54.969Z"
     },
     "hidradenitis suppurativa": {
-      "recent": 308,
-      "previous": 337,
-      "end": "2026-11-21",
+      "recent": 295,
+      "previous": 353,
+      "end": "2026-12-05",
       "weeks": [
-        97,
-        72,
         80,
         88,
         96,
         89,
         60,
-        63
+        63,
+        83,
+        89
       ],
-      "fetchedAt": "2026-11-23T18:34:22.897Z"
+      "fetchedAt": "2026-12-07T20:00:56.232Z"
     },
     "rosacea": {
-      "recent": 541,
-      "previous": 526,
-      "end": "2026-11-21",
+      "recent": 558,
+      "previous": 524,
+      "end": "2026-12-05",
       "weeks": [
-        139,
-        123,
         130,
         134,
         128,
         132,
         141,
-        140
+        140,
+        156,
+        121
       ],
-      "fetchedAt": "2026-11-23T18:34:24.125Z"
+      "fetchedAt": "2026-12-07T20:00:57.493Z"
     },
     "pimples": {
-      "recent": 6,
-      "previous": 4,
-      "end": "2026-11-21",
+      "recent": 8,
+      "previous": 6,
+      "end": "2026-12-05",
       "weeks": [
         2,
         0,
         2,
+        2,
         0,
         2,
         2,
-        0,
-        2
+        4
       ],
-      "fetchedAt": "2026-11-23T18:34:25.339Z"
+      "fetchedAt": "2026-12-07T20:00:58.748Z"
     },
     "acne studios": {
-      "recent": 695,
-      "previous": 811,
-      "end": "2026-11-21",
+      "recent": 828,
+      "previous": 654,
+      "end": "2026-12-05",
       "weeks": [
-        261,
-        246,
         165,
         139,
         172,
         178,
         179,
-        166
+        166,
+        281,
+        202
       ],
-      "fetchedAt": "2026-11-23T18:34:26.990Z"
+      "fetchedAt": "2026-12-07T20:01:00.003Z"
     },
     "pomade": {
-      "recent": 14,
+      "recent": 15,
       "previous": 16,
-      "end": "2026-11-21",
+      "end": "2026-12-05",
       "weeks": [
-        6,
-        2,
         4,
         4,
         2,
         6,
         6,
-        0
+        0,
+        6,
+        3
       ],
-      "fetchedAt": "2026-11-23T18:34:28.214Z"
+      "fetchedAt": "2026-12-07T20:01:01.263Z"
     },
     "cutibacterium acnes": {
       "recent": 10,
@@ -1029,20 +1029,20 @@
       "fetchedAt": "2026-11-16T16:13:22.666Z"
     },
     "activation": {
-      "recent": 19,
+      "recent": 16,
       "previous": 15,
-      "end": "2026-11-21",
+      "end": "2026-12-05",
       "weeks": [
-        3,
-        4,
         4,
         4,
         4,
         3,
         5,
-        7
+        7,
+        3,
+        1
       ],
-      "fetchedAt": "2026-11-23T18:34:35.143Z"
+      "fetchedAt": "2026-12-07T20:01:09.481Z"
     },
     "mast cell activation syndrome": {
       "recent": 7,
@@ -1061,522 +1061,522 @@
       "fetchedAt": "2026-11-09T16:43:31.414Z"
     },
     "funhouse": {
-      "recent": 11,
-      "previous": 10,
-      "end": "2026-11-21",
+      "recent": 8,
+      "previous": 11,
+      "end": "2026-12-05",
       "weeks": [
-        6,
-        0,
         2,
         2,
         1,
         6,
         2,
-        2
+        2,
+        1,
+        3
       ],
-      "fetchedAt": "2026-11-23T18:34:56.714Z"
+      "fetchedAt": "2026-12-07T20:01:34.000Z"
     },
     "schengen area": {
-      "recent": 30,
-      "previous": 20,
-      "end": "2026-11-21",
+      "recent": 83,
+      "previous": 27,
+      "end": "2026-12-05",
       "weeks": [
-        5,
-        3,
         2,
         10,
         2,
         13,
         5,
-        10
+        10,
+        9,
+        59
       ],
-      "fetchedAt": "2026-11-23T18:36:43.941Z"
+      "fetchedAt": "2026-12-07T20:03:25.097Z"
     },
     "commencement": {
-      "recent": 3,
-      "previous": 6,
-      "end": "2026-11-21",
+      "recent": 5,
+      "previous": 4,
+      "end": "2026-12-05",
       "weeks": [
-        2,
-        1,
         1,
         2,
         0,
         1,
         2,
-        0
+        0,
+        2,
+        1
       ],
-      "fetchedAt": "2026-11-23T18:34:42.196Z"
+      "fetchedAt": "2026-12-07T20:01:17.945Z"
     },
     "hannah schmitz": {
-      "recent": 60,
-      "previous": 24,
-      "end": "2026-11-21",
+      "recent": 53,
+      "previous": 44,
+      "end": "2026-11-28",
       "weeks": [
-        1,
         16,
         3,
         4,
         21,
         29,
         8,
-        2
+        2,
+        14
       ],
-      "fetchedAt": "2026-11-23T18:33:51.899Z"
+      "fetchedAt": "2026-12-07T20:00:29.115Z"
     }
   },
   "unavailable": {
     "custom signage": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:31.733Z"
+      "checkedAt": "2026-12-07T19:59:06.753Z"
     },
     "stage design": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:34.586Z"
+      "checkedAt": "2026-12-07T19:59:09.668Z"
     },
     "portrait photography": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:39.591Z"
+      "checkedAt": "2026-12-07T19:59:13.847Z"
     },
     "brand activation": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:41.237Z"
+      "checkedAt": "2026-12-07T19:59:15.479Z"
     },
     "event decor": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:42.896Z"
+      "checkedAt": "2026-12-07T19:59:17.116Z"
     },
     "festival decor": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:44.542Z"
+      "checkedAt": "2026-12-07T19:59:18.749Z"
     },
     "exhibition design": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:46.214Z"
+      "checkedAt": "2026-12-07T19:59:20.392Z"
     },
     "exhibition stands": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:47.873Z"
+      "checkedAt": "2026-12-07T19:59:21.637Z"
     },
     "exhibition stand design": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:49.078Z"
+      "checkedAt": "2026-12-07T19:59:23.268Z"
     },
     "furniture design": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:50.726Z"
+      "checkedAt": "2026-12-07T19:59:24.903Z"
     },
     "product design": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:51.940Z"
+      "checkedAt": "2026-12-07T19:59:26.154Z"
     },
     "lighting design": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:54.484Z"
+      "checkedAt": "2026-12-07T19:59:28.663Z"
     },
     "light installations": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:55.685Z"
+      "checkedAt": "2026-12-07T19:59:29.906Z"
     },
     "creative fabrication": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:57.343Z"
+      "checkedAt": "2026-12-07T19:59:31.538Z"
     },
     "custom fabrication": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:32:58.990Z"
+      "checkedAt": "2026-12-07T19:59:32.793Z"
     },
     "custom props": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:00.190Z"
+      "checkedAt": "2026-12-07T19:59:34.423Z"
     },
     "set design": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:01.845Z"
+      "checkedAt": "2026-12-07T19:59:36.065Z"
     },
     "stage lighting": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:03.135Z"
+      "checkedAt": "2026-12-07T19:59:37.716Z"
     },
     "installation art": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:05.557Z"
+      "checkedAt": "2026-12-07T19:59:40.611Z"
     },
     "art installations": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:06.773Z"
+      "checkedAt": "2026-12-07T19:59:41.870Z"
     },
     "festival production": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:08.422Z"
+      "checkedAt": "2026-12-07T19:59:43.515Z"
     },
     "event production": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:09.631Z"
+      "checkedAt": "2026-12-07T19:59:45.146Z"
     },
     "visual design": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:11.283Z"
+      "checkedAt": "2026-12-07T19:59:46.389Z"
     },
     "creative technologist": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:14.656Z"
+      "checkedAt": "2026-12-07T19:59:49.284Z"
     },
     "experiential design": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:15.875Z"
+      "checkedAt": "2026-12-07T19:59:50.528Z"
     },
     "retail design": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:17.091Z"
+      "checkedAt": "2026-12-07T19:59:51.769Z"
     },
     "window display": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:18.737Z"
+      "checkedAt": "2026-12-07T19:59:53.012Z"
     },
     "shop signage": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:19.943Z"
+      "checkedAt": "2026-12-07T19:59:54.649Z"
     },
     "neon signs": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:22.393Z"
+      "checkedAt": "2026-12-07T19:59:57.532Z"
     },
     "sign making": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:24.039Z"
+      "checkedAt": "2026-12-07T19:59:59.165Z"
     },
     "interior architecture": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:25.825Z"
+      "checkedAt": "2026-12-07T20:00:00.802Z"
     },
     "architectural photography": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:27.473Z"
+      "checkedAt": "2026-12-07T20:00:02.470Z"
     },
     "fashion photography": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:29.124Z"
+      "checkedAt": "2026-12-07T20:00:04.116Z"
     },
     "fashion model": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:30.910Z"
+      "checkedAt": "2026-12-07T20:00:05.369Z"
     },
     "male model": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:32.563Z"
+      "checkedAt": "2026-12-07T20:00:07.014Z"
     },
     "video production": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:36.223Z"
+      "checkedAt": "2026-12-07T20:00:11.199Z"
     },
     "lichtinstallatie": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:43.971Z"
+      "checkedAt": "2026-12-07T20:00:20.330Z"
     },
     "kunstinstallatie": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:45.625Z"
+      "checkedAt": "2026-12-07T20:00:21.576Z"
     },
     "merkactivatie": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:46.831Z"
+      "checkedAt": "2026-12-07T20:00:23.210Z"
     },
     "beursstand": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:48.481Z"
+      "checkedAt": "2026-12-07T20:00:24.844Z"
     },
     "festivaldecor": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:49.688Z"
+      "checkedAt": "2026-12-07T20:00:26.475Z"
     },
     "gabriel gomez": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:54.203Z"
+      "checkedAt": "2026-12-07T20:00:30.996Z"
     },
     "the podium": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:33:56.624Z"
+      "checkedAt": "2026-12-07T20:00:33.473Z"
     },
     "three-dimensional integrated circuit": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:02.841Z"
+      "checkedAt": "2026-12-07T20:00:38.530Z"
     },
     "computer-aided design": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:04.490Z"
+      "checkedAt": "2026-12-07T20:00:39.775Z"
     },
     "digital fashion": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:07.361Z"
+      "checkedAt": "2026-12-07T20:00:42.283Z"
     },
     "vidal golosinas": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:11.469Z"
+      "checkedAt": "2026-12-07T20:00:46.085Z"
     },
     "about sufficient": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:13.122Z"
+      "checkedAt": "2026-12-07T20:00:47.371Z"
     },
     "sufficient statistic": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:16.182Z"
+      "checkedAt": "2026-12-07T20:00:50.239Z"
     },
     "self-sustainability": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:17.376Z"
+      "checkedAt": "2026-12-07T20:00:51.490Z"
     },
     "nuisance parameter": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:18.570Z"
+      "checkedAt": "2026-12-07T20:00:52.730Z"
     },
     "necessary but not sufficient": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:20.229Z"
+      "checkedAt": "2026-12-07T20:00:53.969Z"
     },
     "pomade acne": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:30.818Z"
+      "checkedAt": "2026-12-07T20:01:05.182Z"
     },
     "conglobate": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:32.492Z"
+      "checkedAt": "2026-12-07T20:01:06.841Z"
     },
     "papulopustular": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:34.142Z"
+      "checkedAt": "2026-12-07T20:01:08.481Z"
     },
     "energizing": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:37.053Z"
+      "checkedAt": "2026-12-07T20:01:11.958Z"
     },
     "activation function": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:41.195Z"
+      "checkedAt": "2026-12-07T20:01:16.945Z"
     },
     "activation energy": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:44.117Z"
+      "checkedAt": "2026-12-07T20:01:20.223Z"
     },
     "neutron activation": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:47.145Z"
+      "checkedAt": "2026-12-07T20:01:23.553Z"
     },
     "entropy of activation": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:48.792Z"
+      "checkedAt": "2026-12-07T20:01:25.185Z"
     },
     "actuation": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:51.662Z"
+      "checkedAt": "2026-12-07T20:01:28.461Z"
     },
     "activation fun": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:53.308Z"
+      "checkedAt": "2026-12-07T20:01:30.092Z"
     },
     "wharfie time": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:54.509Z"
+      "checkedAt": "2026-12-07T20:01:31.348Z"
     },
     "list of ssshhhh...koi hai episodes": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:55.714Z"
+      "checkedAt": "2026-12-07T20:01:32.999Z"
     },
     "list of ax men episodes": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:00.299Z"
+      "checkedAt": "2026-12-07T20:01:37.539Z"
     },
     "activation guerillia": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:01.947Z"
+      "checkedAt": "2026-12-07T20:01:39.175Z"
     },
     "adrian edmondson": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:04.826Z"
+      "checkedAt": "2026-12-07T20:01:41.689Z"
     },
     "fruit drink": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:09.435Z"
+      "checkedAt": "2026-12-07T20:01:46.625Z"
     },
     "ade adepitan": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:10.646Z"
+      "checkedAt": "2026-12-07T20:01:47.876Z"
     },
     "adunni ade": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:12.291Z"
+      "checkedAt": "2026-12-07T20:01:49.130Z"
     },
     "-ade": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:16.467Z"
+      "checkedAt": "2026-12-07T20:01:53.701Z"
     },
     "ade lights": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:18.115Z"
+      "checkedAt": "2026-12-07T20:01:55.332Z"
     },
     "purdue boilermakers football": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:20.562Z"
+      "checkedAt": "2026-12-07T20:01:58.231Z"
     },
     "arie luyendyk jr.": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:21.767Z"
+      "checkedAt": "2026-12-07T20:01:59.475Z"
     },
     "ross–ade stadium": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:23.410Z"
+      "checkedAt": "2026-12-07T20:02:01.124Z"
     },
     "thomas adès": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:24.627Z"
+      "checkedAt": "2026-12-07T20:02:02.488Z"
     },
     "ade octostrip": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:26.275Z"
+      "checkedAt": "2026-12-07T20:02:03.730Z"
     },
     "adnight": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:27.470Z"
+      "checkedAt": "2026-12-07T20:02:05.405Z"
     },
     "list of talk show hosts": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:30.719Z"
+      "checkedAt": "2026-12-07T20:02:08.700Z"
     },
     "marília gabriela": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:32.367Z"
+      "checkedAt": "2026-12-07T20:02:10.336Z"
     },
     "tv globo df": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:33.574Z"
+      "checkedAt": "2026-12-07T20:02:11.978Z"
     },
     "adnight ade": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:35.220Z"
+      "checkedAt": "2026-12-07T20:02:13.614Z"
     },
     "air holes": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:36.427Z"
+      "checkedAt": "2026-12-07T20:02:15.247Z"
     },
     "fallstreak hole": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:37.627Z"
+      "checkedAt": "2026-12-07T20:02:16.881Z"
     },
     "apertures": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:38.829Z"
+      "checkedAt": "2026-12-07T20:02:18.148Z"
     },
     "air duct": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:40.045Z"
+      "checkedAt": "2026-12-07T20:02:19.395Z"
     },
     "sound hole": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:42.946Z"
+      "checkedAt": "2026-12-07T20:02:22.780Z"
     },
     "photonic-crystal fiber": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:46.600Z"
+      "checkedAt": "2026-12-07T20:02:27.706Z"
     },
     "charcoal pile": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:47.804Z"
+      "checkedAt": "2026-12-07T20:02:28.957Z"
     },
     "air pocket": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:49.012Z"
+      "checkedAt": "2026-12-07T20:02:31.093Z"
     },
     "cc amfi": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:51.876Z"
+      "checkedAt": "2026-12-07T20:02:34.455Z"
     },
     "nye jordal amfi": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:53.082Z"
+      "checkedAt": "2026-12-07T20:02:36.101Z"
     },
     "sparta amfi": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:54.937Z"
+      "checkedAt": "2026-12-07T20:02:37.343Z"
     },
     "jordal amfi": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:56.584Z"
+      "checkedAt": "2026-12-07T20:02:38.985Z"
     },
     "adastra minerals": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:58.236Z"
+      "checkedAt": "2026-12-07T20:02:40.645Z"
     },
     "varden amfi": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:59.436Z"
+      "checkedAt": "2026-12-07T20:02:42.290Z"
     },
     "morey amsterdam": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:36:06.858Z"
+      "checkedAt": "2026-12-07T20:02:50.191Z"
     },
     "capital of the netherlands": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:36:10.169Z"
+      "checkedAt": "2026-12-07T20:02:52.694Z"
     },
     "robert amsterdam": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:36:11.374Z"
+      "checkedAt": "2026-12-07T20:02:53.944Z"
     },
     "angle positioning": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:36:13.035Z"
+      "checkedAt": "2026-12-07T20:02:55.575Z"
     },
     "global positioning system": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:36:14.730Z"
+      "checkedAt": "2026-12-07T20:02:57.214Z"
     },
     "euler angles": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:36:15.944Z"
+      "checkedAt": "2026-12-07T20:02:58.482Z"
     },
     "dynamic positioning": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:36:18.856Z"
+      "checkedAt": "2026-12-07T20:03:01.388Z"
     },
     "low-angle shot": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:36:20.059Z"
+      "checkedAt": "2026-12-07T20:03:03.038Z"
     },
     "position angle": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:36:21.714Z"
+      "checkedAt": "2026-12-07T20:03:04.298Z"
     },
     "gothic architecture": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:36:24.615Z"
+      "checkedAt": "2026-12-07T20:03:06.836Z"
     },
     "neoclassical architecture": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:36:29.215Z"
+      "checkedAt": "2026-12-07T20:03:11.045Z"
     },
     "open architecture": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:36:39.614Z"
+      "checkedAt": "2026-12-07T20:03:20.649Z"
     },
     "metropolitan area": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:36:45.795Z"
+      "checkedAt": "2026-12-07T20:03:27.403Z"
     },
     "raaf area commands": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:36:46.988Z"
+      "checkedAt": "2026-12-07T20:03:29.033Z"
     },
     "mast cell activation syndrome": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:38.280Z"
+      "checkedAt": "2026-12-07T20:01:13.600Z"
     },
     "cutibacterium acnes": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:34:29.624Z"
+      "checkedAt": "2026-12-07T20:01:03.538Z"
     },
     "hamster ball": {
       "reason": "no-recent-series",
-      "checkedAt": "2026-11-23T18:35:45.368Z"
+      "checkedAt": "2026-12-07T20:02:26.064Z"
     }
   }
 }
